@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 연말정산 절세 계산기 | 연금저축·IRP·고향사랑기부금</title>
+<meta name="description" content="2026년 연말정산 예상 세액공제액을 무료로 계산하세요. 연금저축, IRP, 고향사랑기부금의 공제 한도와 추가 납입 여력, 기부 실부담액을 한눈에 확인할 수 있습니다.">
+<link rel="canonical" href="https://david7645.github.io/tax-calculator-kr/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="김도현">
+<meta name="theme-color" content="#0f3d4c">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="연말정산 절세 계산기">
+<meta property="og:title" content="2026 연말정산 절세 계산기 | 연금저축·IRP·고향사랑기부금">
+<meta property="og:description" content="연금저축·IRP 900만원 한도와 고향사랑기부금 세액공제를 한 번에 계산합니다. 2026년 기부분부터 10만원까지 100%, 10~20만원 44% 적용.">
+<meta property="og:url" content="https://david7645.github.io/tax-calculator-kr/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{
+  --ink:#1f2a30; --sub:#5a6a70; --muted:#86979d;
+  --deep:#0f3d4c; --deep2:#16566a; --accent:#176d86; --accent-l:#2e93ae;
+  --warm:#b4652b; --warm-l:#fbf5ef;
+  --panel:#f2f7f8; --rule:#dce6e9; --bg:#ffffff; --zebra:#f7fafb;
+  --good:#0f7a5a; --good-bg:#eaf6f1; --warn:#a8641a; --warn-bg:#fdf3e7;
+  --radius:14px;
+  --shadow:0 1px 2px rgba(15,61,76,.06), 0 8px 24px rgba(15,61,76,.07);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR",sans-serif;
+  line-height:1.65; font-size:16px;
+}
+a{color:var(--accent); text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:920px; margin:0 auto; padding:0 20px}
+header.site{background:var(--deep); color:#fff; padding:14px 0}
+header.site .wrap{display:flex; align-items:center; justify-content:space-between; gap:12px}
+.brand{font-weight:700; letter-spacing:-.02em}
+.brand span{color:#9fc3d0; font-weight:500; font-size:13px}
+header.site nav a{color:#cfe4ea; font-size:14px; margin-left:16px}
+.hero{padding:40px 0 8px}
+.hero .kicker{color:var(--accent); font-size:13px; font-weight:700; letter-spacing:.08em}
+.hero h1{font-size:clamp(24px,5.2vw,38px); line-height:1.28; letter-spacing:-.03em; margin:10px 0 12px; color:var(--deep)}
+.hero p.lead{color:var(--sub); font-size:16px; max-width:680px; margin:0}
+.badges{display:flex; flex-wrap:wrap; gap:8px; margin:18px 0 0}
+.badge{background:var(--panel); border:1px solid var(--rule); color:var(--deep2); font-size:13px; padding:5px 11px; border-radius:999px}
+main{padding-bottom:56px}
+.card{background:#fff; border:1px solid var(--rule); border-radius:var(--radius); box-shadow:var(--shadow); padding:22px; margin-top:24px}
+.card h2{font-size:18px; margin:0 0 4px; letter-spacing:-.02em; color:var(--deep)}
+.card h2 .num{color:var(--accent-l); font-size:14px; margin-right:8px}
+.card p.hint{color:var(--muted); font-size:13.5px; margin:0 0 18px}
+.grid2{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+.field{margin-bottom:16px}
+.field label{display:block; font-size:14px; font-weight:700; color:var(--deep2); margin-bottom:6px}
+.field .help{display:block; color:var(--muted); font-size:12.5px; font-weight:400; margin-top:2px; line-height:1.5}
+.inputwrap{position:relative}
+input[type=text].money{
+  width:100%; padding:12px 46px 12px 13px; font-size:17px; font-weight:700; color:var(--ink);
+  border:1px solid var(--rule); border-radius:10px; background:#fff; letter-spacing:.01em;
+  font-variant-numeric:tabular-nums;
+}
+input[type=text].money:focus{outline:none; border-color:var(--accent-l); box-shadow:0 0 0 3px rgba(46,147,174,.15)}
+.inputwrap .unit{position:absolute; right:13px; top:50%; transform:translateY(-50%); color:var(--muted); font-size:13px}
+.switch{display:flex; align-items:flex-start; gap:10px; background:var(--panel); border:1px solid var(--rule); border-radius:10px; padding:12px 14px}
+.switch input{width:18px; height:18px; margin-top:2px; accent-color:var(--accent)}
+.switch label{font-size:14px; font-weight:700; color:var(--deep2); margin:0}
+.switch .sub{display:block; font-size:12.5px; color:var(--muted); font-weight:400}
+.actions{display:flex; flex-wrap:wrap; gap:10px; margin-top:6px}
+button{font:inherit; cursor:pointer}
+.btn-primary{background:var(--deep); color:#fff; border:0; border-radius:10px; padding:13px 22px; font-weight:700; font-size:16px}
+.btn-primary:hover{background:var(--deep2)}
+.btn-ghost{background:#fff; color:var(--deep2); border:1px solid var(--rule); border-radius:10px; padding:13px 18px; font-weight:600}
+/* results */
+.result-head{display:flex; flex-wrap:wrap; align-items:baseline; gap:10px; justify-content:space-between}
+.total{font-size:clamp(28px,7vw,40px); font-weight:800; letter-spacing:-.03em; color:var(--deep); font-variant-numeric:tabular-nums}
+.total small{font-size:15px; font-weight:600; color:var(--sub); margin-left:4px}
+.rescards{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:18px}
+.rescard{background:var(--panel); border:1px solid var(--rule); border-radius:12px; padding:16px}
+.rescard .t{font-size:13px; font-weight:700; color:var(--accent); margin-bottom:6px}
+.rescard .v{font-size:22px; font-weight:800; letter-spacing:-.02em; color:var(--deep); font-variant-numeric:tabular-nums}
+.rescard .d{font-size:12.5px; color:var(--sub); margin-top:6px; line-height:1.55}
+.rescard.warm{background:var(--warm-l); border-color:#efdfcd}
+.rescard.warm .t{color:var(--warm)}
+table.calc{width:100%; border-collapse:collapse; margin-top:16px; font-size:14px}
+table.calc th,table.calc td{padding:10px 8px; border-bottom:1px solid var(--rule); text-align:right; font-variant-numeric:tabular-nums}
+table.calc th:first-child,table.calc td:first-child{text-align:left; color:var(--sub); font-weight:500}
+table.calc thead th{background:var(--panel); color:var(--deep); font-size:12.5px; text-align:right}
+table.calc thead th:first-child{text-align:left}
+table.calc tr.sum td{font-weight:800; color:var(--deep); border-bottom:0}
+.msg{margin-top:16px; border-radius:10px; padding:13px 15px; font-size:14px; line-height:1.6}
+.msg.ok{background:var(--good-bg); color:#0b5a43; border:1px solid #cbe8dc}
+.msg.warn{background:var(--warn-bg); color:#7a4a10; border:1px solid #f0dcbe}
+.msg b{font-weight:800}
+.note{font-size:12.5px; color:var(--muted); margin-top:12px; line-height:1.6}
+.ad-slot{margin:26px 0; padding:16px; border:1px dashed var(--rule); border-radius:12px; background:var(--zebra); text-align:center; color:var(--muted); font-size:12.5px; min-height:96px; display:flex; align-items:center; justify-content:center}
+.cta-partner{border:1px solid #efdfcd; background:var(--warm-l); border-radius:12px; padding:18px; margin-top:24px}
+.cta-partner h3{margin:0 0 6px; font-size:16px; color:#7a4a10}
+.cta-partner p{margin:0; font-size:13.5px; color:#8a6134}
+.faq details{border-bottom:1px solid var(--rule); padding:14px 0}
+.faq details:last-of-type{border-bottom:0}
+.faq summary{font-weight:700; color:var(--deep2); cursor:pointer; font-size:15px; list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"Q "; color:var(--accent-l); font-weight:800}
+.faq details p{margin:8px 0 0; color:var(--sub); font-size:14px}
+.table-wrap{overflow-x:auto}
+.disclosure{font-size:12.5px; color:var(--muted); border-top:1px solid var(--rule); padding-top:16px; margin-top:34px; line-height:1.7}
+footer.site{background:var(--deep); color:#9fc3d0; font-size:13px; padding:22px 0}
+footer.site a{color:#cfe4ea}
+@media (max-width:640px){
+  .grid2,.rescards{grid-template-columns:1fr}
+  .card{padding:18px; border-radius:12px}
+  .hero{padding:28px 0 4px}
+  table.calc{font-size:13px}
+  table.calc th,table.calc td{padding:9px 5px}
+}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <div class="brand">연말정산 절세 계산기 <span>2026</span></div>
+    <nav><a href="#calc">계산하기</a><a href="#faq">자주 묻는 질문</a></nav>
+  </div>
+</header>
+
+<div class="wrap hero">
+  <div class="kicker">2026년 귀속 · 무료 계산기</div>
+  <h1>2026 연말정산·고향사랑기부 절세 계산기</h1>
+  <p class="lead">연금저축과 IRP 납입액, 고향사랑기부금을 입력하고 예상 세액공제 혜택을 확인해 보세요. 소득과 공제 한도, 예상 결정세액을 고려하여 연말 추가 납입 및 기부 계획을 세울 수 있습니다.</p>
+  <div class="badges">
+    <span class="badge">연금저축 600만원 · IRP 합산 900만원</span>
+    <span class="badge">고향사랑기부 10만원까지 100%</span>
+    <span class="badge">특별재난지역 33% 반영</span>
+    <span class="badge">서버 저장 없음</span>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- 계산기 -->
+  <section class="card" id="calc">
+    <h2><span class="num">01</span>내 숫자 입력</h2>
+    <p class="hint">모르는 항목은 비워 두어도 됩니다. 금액은 원 단위로 입력하면 자동으로 계산됩니다.</p>
+
+    <div class="grid2">
+      <div class="field">
+        <label for="salary">총급여
+          <span class="help">연간 근로소득에서 비과세소득을 제외한 총급여액. 실수령액과는 다릅니다.</span>
+        </label>
+        <div class="inputwrap">
+          <input type="text" class="money" id="salary" inputmode="numeric" placeholder="50,000,000" value="50,000,000" aria-describedby="salary-help">
+          <span class="unit">원</span>
+        </div>
+      </div>
+      <div class="field">
+        <label for="pension">연금저축 납입액
+          <span class="help">올해 연금저축계좌에 본인이 납입했거나 납입할 금액의 합계.</span>
+        </label>
+        <div class="inputwrap">
+          <input type="text" class="money" id="pension" inputmode="numeric" placeholder="0" value="4,000,000" aria-describedby="pension-help">
+          <span class="unit">원</span>
+        </div>
+      </div>
+      <div class="field">
+        <label for="irp">IRP·DC 추가납입액
+          <span class="help">IRP와 확정기여형(DC) 퇴직연금에 본인이 추가로 납입한 금액. 회사 부담금은 제외.</span>
+        </label>
+        <div class="inputwrap">
+          <input type="text" class="money" id="irp" inputmode="numeric" placeholder="0" value="3,000,000" aria-describedby="irp-help">
+          <span class="unit">원</span>
+        </div>
+      </div>
+      <div class="field">
+        <label for="donation">고향사랑기부금
+          <span class="help">올해 고향사랑기부제로 기부했거나 기부할 금액의 합계(연 2,000만원 한도).</span>
+        </label>
+        <div class="inputwrap">
+          <input type="text" class="money" id="donation" inputmode="numeric" placeholder="0" value="200,000" aria-describedby="donation-help">
+          <span class="unit">원</span>
+        </div>
+      </div>
+      <div class="field">
+        <label for="tax">올해 예상 결정세액 (선택)
+          <span class="help">다른 공제를 반영한 뒤, 이 계산기의 공제를 적용하기 전 남은 세액. 모르면 비워 두세요.</span>
+        </label>
+        <div class="inputwrap">
+          <input type="text" class="money" id="tax" inputmode="numeric" placeholder="모르면 비워 두세요" value="">
+          <span class="unit">원</span>
+        </div>
+      </div>
+      <div class="field">
+        <div class="switch">
+          <input type="checkbox" id="disaster">
+          <label for="disaster">특별재난지역 기부
+            <span class="sub">선포일부터 3개월 이내 기부한 20만원 초과분에 33% 적용</span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn-primary" id="go" type="button">세액공제 계산하기</button>
+      <button class="btn-ghost" id="reset" type="button">초기화</button>
+    </div>
+  </section>
+
+  <!-- 결과 -->
+  <section class="card" id="result" aria-live="polite">
+    <div class="result-head">
+      <h2 style="margin:0"><span class="num">02</span>예상 세액공제 결과</h2>
+    </div>
+    <p class="hint" style="margin-top:6px">지방소득세를 포함한 체감 공제액입니다. 실제 환급액은 기납부세액과 결정세액에 따라 달라집니다.</p>
+
+    <div class="total" id="totalCredit">-<small>원</small></div>
+
+    <div class="rescards">
+      <div class="rescard">
+        <div class="t">연금계좌 세액공제</div>
+        <div class="v" id="pensionCredit">-</div>
+        <div class="d" id="pensionDetail">-</div>
+      </div>
+      <div class="rescard warm">
+        <div class="t">고향사랑기부금 세액공제</div>
+        <div class="v" id="donationCredit">-</div>
+        <div class="d" id="donationDetail">-</div>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table class="calc">
+        <thead>
+          <tr><th>구분</th><th>금액</th><th>비고</th></tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+
+    <div id="messages"></div>
+    <p class="note">※ 이 계산기는 2026년 귀속 기준 세액공제율·한도로 계산한 참고용 결과입니다. 고향사랑기부금 공제는 이월되지 않으며, 두 공제 모두 해당 연도 산출세액을 한도로 합니다.</p>
+  </section>
+
+  <!-- 광고 자리 -->
+  <div class="ad-slot" aria-hidden="true">광고 영역 (애드센스 승인 후 게재)</div>
+
+  <!-- 기준표 -->
+  <section class="card" id="rates">
+    <h2><span class="num">03</span>2026년 기준 공제율·한도</h2>
+    <p class="hint">아래 수치는 이 계산기에 그대로 적용된 값입니다.</p>
+    <div class="grid2">
+      <div>
+        <h3 style="font-size:15px;color:var(--deep2);margin:0 0 8px">연금계좌 세액공제</h3>
+        <div class="table-wrap">
+          <table class="calc">
+            <thead><tr><th>총급여</th><th>공제율</th><th>900만원 납입 시</th></tr></thead>
+            <tbody>
+              <tr><td>5,500만원 이하</td><td>16.5%</td><td>1,485,000원</td></tr>
+              <tr><td>5,500만원 초과</td><td>13.2%</td><td>1,188,000원</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">연금저축 단독 600만원, IRP·DC 합산 900만원까지. 연금저축에만 900만원을 넣어도 공제 대상은 600만원입니다.</p>
+      </div>
+      <div>
+        <h3 style="font-size:15px;color:var(--deep2);margin:0 0 8px">고향사랑기부금 세액공제</h3>
+        <div class="table-wrap">
+          <table class="calc">
+            <thead><tr><th>기부금 구간</th><th>공제율</th><th>예시</th></tr></thead>
+            <tbody>
+              <tr><td>10만원 이하</td><td>100%</td><td>10만원 → 10만원</td></tr>
+              <tr><td>10만원 초과 ~ 20만원</td><td>44%</td><td>20만원 → 14.4만원</td></tr>
+              <tr><td>20만원 초과분</td><td>16.5%</td><td>100만원 → 27.6만원</td></tr>
+              <tr><td>특별재난지역 20만원 초과분</td><td>33%</td><td>100만원 → 40.8만원</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">2026년 기부분부터 10만원 초과~20만원 이하 구간 44%가 신설되었습니다. 답례품은 기부액의 30% 한도로 별도 제공됩니다(세액공제와 별개).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 제휴 -->
+  <section class="cta-partner">
+    <h3>연말정산 준비, 이어서 확인하세요</h3>
+    <p>공제 항목을 하나씩 점검할 때 쓰는 정리 노트와 가계부 템플릿을 모아 두었습니다. 아래 링크는 제휴 링크이며, 이용 시 운영자가 일정 수수료를 받을 수 있습니다. 가격과 조건은 링크에서 직접 확인해 주세요.</p>
+    <p style="margin-top:10px">
+      <a href="#faq" rel="nofollow">공제 항목 체크 방법 보기</a> ·
+      <a href="#rates" rel="nofollow">공제율 표 다시 보기</a>
+    </p>
+  </section>
+
+  <!-- FAQ -->
+  <section class="card faq" id="faq">
+    <h2><span class="num">04</span>자주 묻는 질문</h2>
+    <p class="hint">계산 결과를 해석할 때 가장 많이 나오는 질문입니다.</p>
+
+    <details open>
+      <summary>연금저축과 IRP는 동시에 세액공제를 받을 수 있나요?</summary>
+      <p>네. 각 계좌의 공제 대상 한도와 연금계좌 합산 한도 내에서 세액공제를 받을 수 있습니다. 적용 공제율은 총급여 등 소득 요건에 따라 달라집니다.</p>
+    </details>
+    <details>
+      <summary>세액공제 한도를 채우면 계산된 금액을 모두 환급받나요?</summary>
+      <p>반드시 그렇지는 않습니다. 실제 환급액은 결정세액과 이미 납부한 세금, 다른 공제 항목 등을 종합하여 결정됩니다.</p>
+    </details>
+    <details>
+      <summary>고향사랑기부금과 연금계좌 세액공제를 함께 받을 수 있나요?</summary>
+      <p>각 제도의 적용 요건을 충족하면 함께 세액공제를 받을 수 있습니다. 다만 공제에 사용할 수 있는 세액이 부족하면 실제 절세 효과가 제한될 수 있습니다.</p>
+    </details>
+    <details>
+      <summary>특별재난지역에 기부하면 세액공제 혜택이 달라지나요?</summary>
+      <p>특별재난지역으로 선포된 지방자치단체에 선포일부터 3개월 이내 기부한 금액의 20만원 초과분에는 33%의 공제율이 적용됩니다. 대상 지역과 기간은 기부 전에 공식 안내에서 확인하세요.</p>
+    </details>
+    <details>
+      <summary>연말정산 혜택을 받으려면 언제까지 납입하거나 기부해야 하나요?</summary>
+      <p>원칙적으로 해당 과세연도 안에 납입이나 기부가 끝나야 합니다. 연금계좌는 12월 31일까지 납입한 금액이 그해 공제 대상이고, 고향사랑기부금은 결제 마감 시간이 플랫폼마다 다를 수 있어 미리 확인하는 편이 안전합니다.</p>
+    </details>
+    <details>
+      <summary>계산기 결과를 실제 연말정산이나 세무 자문의 근거로 사용해도 되나요?</summary>
+      <p>이 계산기는 일반적인 세액공제 기준에 따른 예상 금액을 제공하는 참고용 도구이며, 전문적인 세무 자문을 제공하지 않습니다. 정확한 공제 가능 여부와 최종 세액은 국세청 홈택스나 세무 전문가를 통해 확인하시기 바랍니다.</p>
+    </details>
+  </section>
+
+  <p class="disclosure">
+    본 페이지는 무료로 제공되며, 운영비 충당을 위해 광고 또는 제휴 링크가 포함될 수 있습니다. 제휴 링크를 통한 서비스 이용이나 상품 가입 시 운영자가 수수료를 받을 수 있으며, 광고 및 제휴 관계는 계산 결과에 영향을 미치지 않습니다.
+    모든 계산은 사용자의 브라우저 안에서만 이루어지고 입력값은 서버로 전송되지 않습니다.
+    최종 갱신 2026-12-15.
+  </p>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    연말정산 절세 계산기 · 참고용 도구이며 세무 자문이 아닙니다 · <a href="#calc">맨 위로</a>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"WebApplication",
+      "name":"2026 연말정산·고향사랑기부 절세 계산기",
+      "url":"https://david7645.github.io/tax-calculator-kr/",
+      "applicationCategory":"FinanceApplication",
+      "operatingSystem":"All",
+      "inLanguage":"ko-KR",
+      "offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},
+      "description":"연금저축·IRP 세액공제 한도와 고향사랑기부금 세액공제를 계산하는 무료 도구."
+    },
+    {
+      "@type":"FAQPage",
+      "mainEntity":[
+        {"@type":"Question","name":"연금저축과 IRP는 동시에 세액공제를 받을 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"네. 각 계좌의 공제 대상 한도와 연금계좌 합산 한도 내에서 세액공제를 받을 수 있습니다. 적용 공제율은 총급여 등 소득 요건에 따라 달라집니다."}},
+        {"@type":"Question","name":"세액공제 한도를 채우면 계산된 금액을 모두 환급받나요?","acceptedAnswer":{"@type":"Answer","text":"반드시 그렇지는 않습니다. 실제 환급액은 결정세액과 이미 납부한 세금, 다른 공제 항목 등을 종합하여 결정됩니다."}},
+        {"@type":"Question","name":"고향사랑기부금과 연금계좌 세액공제를 함께 받을 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"각 제도의 적용 요건을 충족하면 함께 세액공제를 받을 수 있습니다. 다만 공제에 사용할 수 있는 세액이 부족하면 실제 절세 효과가 제한될 수 있습니다."}},
+        {"@type":"Question","name":"특별재난지역에 기부하면 세액공제 혜택이 달라지나요?","acceptedAnswer":{"@type":"Answer","text":"특별재난지역으로 선포된 지방자치단체에 선포일부터 3개월 이내 기부한 금액의 20만원 초과분에는 33%의 공제율이 적용됩니다."}},
+        {"@type":"Question","name":"연말정산 혜택을 받으려면 언제까지 납입하거나 기부해야 하나요?","acceptedAnswer":{"@type":"Answer","text":"원칙적으로 해당 과세연도 안에 납입이나 기부가 끝나야 합니다. 연금계좌는 12월 31일까지 납입한 금액이 그해 공제 대상입니다."}},
+        {"@type":"Question","name":"계산기 결과를 실제 연말정산이나 세무 자문의 근거로 사용해도 되나요?","acceptedAnswer":{"@type":"Answer","text":"참고용 도구이며 전문적인 세무 자문이 아닙니다. 정확한 공제 가능 여부와 최종 세액은 국세청 홈택스나 세무 전문가를 통해 확인하시기 바랍니다."}}
+      ]
+    }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+  var LIM_PENSION = 6000000;      // 연금저축 단독 한도
+  var LIM_TOTAL   = 9000000;      // 연금저축+IRP 합산 한도
+  var LIM_DONATION_YEAR = 20000000; // 고향사랑기부 연 한도
+  var RATE_HIGH = 0.165;          // 총급여 5,500만 이하 (지방소득세 포함)
+  var RATE_LOW  = 0.132;          // 총급여 5,500만 초과
+  var SALARY_CUT = 55000000;
+
+  var $ = function(id){ return document.getElementById(id); };
+  var money = function(v){ return Math.round(v).toLocaleString("ko-KR"); };
+  var won = function(v){ return money(v) + "원"; };
+
+  function readNum(el){
+    var raw = String(el.value || "").replace(/[^0-9]/g, "");
+    if(!raw) return 0;
+    return Math.min(parseInt(raw, 10) || 0, 1000000000000);
+  }
+
+  function fmtInput(el){
+    var v = readNum(el);
+    el.value = v ? v.toLocaleString("ko-KR") : "";
+  }
+
+  function donationCredit(amount, disaster){
+    var capped = Math.min(amount, LIM_DONATION_YEAR);
+    if(capped <= 0) return {credit:0, c1:0, c2:0, c3:0, capped:capped};
+    var c1 = Math.min(capped, 100000) * 1.0;
+    var c2 = Math.max(0, Math.min(capped, 200000) - 100000) * 0.44;
+    var over = Math.max(0, capped - 200000);
+    var c3 = over * (disaster ? 0.33 : 0.165);
+    return {credit: c1 + c2 + c3, c1: c1, c2: c2, c3: c3, capped: capped};
+  }
+
+  function calc(){
+    var salary   = readNum($("salary"));
+    var pension  = readNum($("pension"));
+    var irp      = readNum($("irp"));
+    var donation = readNum($("donation"));
+    var taxLimit = readNum($("tax"));   // 0 = 미입력
+    var disaster = $("disaster").checked;
+
+    var rate = salary > SALARY_CUT ? RATE_LOW : RATE_HIGH;
+
+    // 연금계좌
+    var pTarget = Math.min(pension, LIM_PENSION);
+    var iTarget = Math.min(irp, Math.max(0, LIM_TOTAL - pTarget));
+    var pBase   = pTarget + iTarget;
+    var pCredit = pBase * rate;
+    var pExcess = Math.max(0, (pension + irp) - pBase);
+    var pRoom   = Math.max(0, LIM_TOTAL - pBase);
+
+    // 고향사랑기부금
+    var d = donationCredit(donation, disaster);
+
+    var totalCredit = pCredit + d.credit;
+
+    // 결정세액 한도
+    var applied = totalCredit;
+    var cut = 0;
+    if(taxLimit > 0){
+      applied = Math.min(totalCredit, taxLimit);
+      cut = totalCredit - applied;
+    }
+    // 기부 실부담 (공제 반영, 답례품 제외)
+    var dApplied = taxLimit > 0
+      ? Math.min(d.credit, Math.max(0, applied - Math.min(pCredit, applied)))
+      : d.credit;
+    var outOfPocket = Math.max(0, d.capped - dApplied);
+    var reward = d.capped * 0.3;
+
+    // 화면
+    $("totalCredit").innerHTML = money(applied) + "<small>원</small>";
+    $("pensionCredit").textContent = won(pCredit);
+    $("donationCredit").textContent = won(d.credit);
+
+    $("pensionDetail").textContent =
+      "공제 대상 " + money(pBase) + "원 × " + (rate * 100).toFixed(1) + "%" +
+      (pRoom > 0 ? " · 한도까지 " + money(pRoom) + "원 남음" : " · 한도 소진") +
+      (pExcess > 0 ? " · 초과 " + money(pExcess) + "원" : "");
+
+    $("donationDetail").textContent = d.capped > 0
+      ? "기부 " + money(d.capped) + "원 기준 · 답례품 최대 " + money(reward) + "원 별도"
+      : "기부금을 입력하면 계산됩니다.";
+
+    var rows = [
+      ["총급여", won(salary), salary > SALARY_CUT ? "5,500만원 초과 · 13.2%" : "5,500만원 이하 · 16.5%"],
+      ["연금저축 납입", won(pension), "공제 대상 " + won(pTarget)],
+      ["IRP·DC 추가납입", won(irp), "공제 대상 " + won(iTarget)],
+      ["연금계좌 공제 대상", won(pBase), "합산 한도 900만원"],
+      ["연금계좌 세액공제", won(pCredit), (rate * 100).toFixed(1) + "% 적용"],
+      ["고향사랑기부금", won(d.capped), donation > LIM_DONATION_YEAR ? "연 2,000만원까지만 인정" : "연 한도 2,000만원"],
+      ["고향사랑기부 세액공제", won(d.credit), disaster ? "특별재난지역 33% 포함" : "일반 16.5%"],
+      ["공제 합계", won(totalCredit), taxLimit > 0 ? "예상 세액 " + won(taxLimit) + " 기준" : "세액 한도 미적용"],
+      ["실제 적용 공제액", won(applied), cut > 0 ? "세액 부족으로 " + won(cut) + "원 미적용" : "전액 적용"],
+      ["기부 실부담(답례품 제외)", won(outOfPocket), dApplied > 0 ? "기부 " + won(d.capped) + " − 공제 " + won(dApplied) : "공제 미적용 · 기부 " + won(d.capped)]
+    ];
+    var html = "";
+    for(var i = 0; i < rows.length; i++){
+      var cls = (i === rows.length - 2) ? ' class="sum"' : "";
+      html += "<tr" + cls + "><td>" + rows[i][0] + "</td><td>" + rows[i][1] + "</td><td style='text-align:left;color:var(--muted);font-size:12.5px'>" + rows[i][2] + "</td></tr>";
+    }
+    $("rows").innerHTML = html;
+
+    var msgs = [];
+    if(taxLimit > 0 && cut > 0){
+      msgs.push(["warn", "<b>세액 한도로 공제가 잘렸습니다.</b> 계산된 공제액 " + won(totalCredit) + " 중 " + won(cut) + "원은 적용되지 않습니다. 공제에 쓸 세액이 남아 있는지 홈택스 연말정산 미리보기로 먼저 확인하세요."]);
+    } else if(taxLimit > 0){
+      msgs.push(["ok", "<b>입력한 예상 세액 안에서 전액 적용됩니다.</b> 세액공제는 낸 세금을 줄이는 제도이므로, 실제 환급액은 기납부세액과 결정세액의 차이로 정해집니다."]);
+    }
+    if(pRoom > 0){
+      msgs.push(["ok", "<b>연금계좌 한도가 " + money(pRoom) + "원 남아 있습니다.</b> 추가 납입 시 최대 " + won(pRoom * rate) + "의 공제가 더해집니다. 다만 넣은 돈은 연금으로 묶이므로 여유자금과 함께 판단하세요."]);
+    } else if(pExcess > 0){
+      msgs.push(["warn", "<b>연금계좌 한도를 넘은 납입액이 " + money(pExcess) + "원 있습니다.</b> 초과분은 올해 공제되지 않습니다. 연금저축에만 900만원을 넣었다면 600만원까지만 인정됩니다."]);
+    }
+    if(d.capped > 0){
+      msgs.push(["ok", "<b>기부 실부담은 " + won(outOfPocket) + "입니다.</b> 세액공제 " + won(dApplied) + "을 빼고 계산한 금액이며, 답례품(최대 " + won(reward) + ")은 포함하지 않았습니다. 고향사랑기부금 공제는 다음 해로 이월되지 않습니다."]);
+    }
+    var mhtml = "";
+    for(var j = 0; j < msgs.length; j++){
+      mhtml += '<div class="msg ' + msgs[j][0] + '">' + msgs[j][1] + "</div>";
+    }
+    $("messages").innerHTML = mhtml;
+  }
+
+  ["salary","pension","irp","donation","tax"].forEach(function(id){
+    var el = $(id);
+    el.addEventListener("input", function(){
+      var caretEnd = this.selectionStart === this.value.length;
+      fmtInput(this);
+      if(!caretEnd){ try{ this.setSelectionRange(this.value.length, this.value.length); }catch(e){} }
+      calc();
+    });
+  });
+  $("disaster").addEventListener("change", calc);
+
+  $("go").addEventListener("click", function(){
+    calc();
+    $("result").scrollIntoView({behavior:"smooth", block:"start"});
+  });
+
+  $("reset").addEventListener("click", function(){
+    $("salary").value = ""; $("pension").value = ""; $("irp").value = "";
+    $("donation").value = ""; $("tax").value = ""; $("disaster").checked = false;
+    calc();
+  });
+
+  calc();
+})();
+</script>
+</body>
+</html>
