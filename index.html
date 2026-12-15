@@ -459,7 +459,7 @@ footer.site a{color:#cfe4ea}
       ["고향사랑기부금", won(d.capped), donation > LIM_DONATION_YEAR ? "연 2,000만원까지만 인정" : "연 한도 2,000만원"],
       ["고향사랑기부 세액공제", won(d.credit), disaster ? "특별재난지역 33% 포함" : "일반 16.5%"],
       ["공제 합계", won(totalCredit), taxLimit > 0 ? "예상 세액 " + won(taxLimit) + " 기준" : "세액 한도 미적용"],
-      ["실제 적용 공제액", won(applied), cut > 0 ? "세액 부족으로 " + won(cut) + "원 미적용" : "전액 적용"],
+      ["실제 적용 공제액", won(applied), cut > 0 ? "세액 부족으로 " + won(cut) + " 미적용" : "전액 적용"],
       ["기부 실부담(답례품 제외)", won(outOfPocket), dApplied > 0 ? "기부 " + won(d.capped) + " − 공제 " + won(dApplied) : "공제 미적용 · 기부 " + won(d.capped)]
     ];
     var html = "";
@@ -471,7 +471,7 @@ footer.site a{color:#cfe4ea}
 
     var msgs = [];
     if(taxLimit > 0 && cut > 0){
-      msgs.push(["warn", "<b>세액 한도로 공제가 잘렸습니다.</b> 계산된 공제액 " + won(totalCredit) + " 중 " + won(cut) + "원은 적용되지 않습니다. 공제에 쓸 세액이 남아 있는지 홈택스 연말정산 미리보기로 먼저 확인하세요."]);
+      msgs.push(["warn", "<b>세액 한도로 공제가 잘렸습니다.</b> 계산된 공제액 " + won(totalCredit) + " 중 " + won(cut) + "은 적용되지 않습니다. 공제에 쓸 세액이 남아 있는지 홈택스 연말정산 미리보기로 먼저 확인하세요."]);
     } else if(taxLimit > 0){
       msgs.push(["ok", "<b>입력한 예상 세액 안에서 전액 적용됩니다.</b> 세액공제는 낸 세금을 줄이는 제도이므로, 실제 환급액은 기납부세액과 결정세액의 차이로 정해집니다."]);
     }
