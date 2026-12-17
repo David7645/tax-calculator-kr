@@ -596,17 +596,20 @@ footer.site .wrap{display:flex; flex-wrap:wrap; gap:10px; justify-content:space-
     if(el && el.addEventListener) el.addEventListener("input", function(){ fmtMoney(el); });
   }
 
-  function boot(){
-    bindMoney("pay3m");
-    bindMoney("bonus");
-    bindMoney("annualLeave");
-    bindMoney("dailyOrdinary");
+  function onField(id){
+    var el = $(id);
+    if(!el || !el.addEventListener) return;
+    var isMoney = (id === "pay3m" || id === "bonus" || id === "annualLeave" || id === "dailyOrdinary");
+    el.addEventListener("input", function(){
+      if(isMoney) fmtMoney(el);
+      calc();
+    });
+    el.addEventListener("change", calc);
+  }
 
+  function boot(){
     var ids = ["startDate","endDate","pay3m","bonus","annualLeave","weeklyHours","dailyOrdinary"];
-    for(var i = 0; i < ids.length; i++){
-      var el = $(ids[i]);
-      if(el && el.addEventListener) el.addEventListener("change", calc);
-    }
+    for(var i = 0; i < ids.length; i++) onField(ids[i]);
     if($("go") && $("go").addEventListener) $("go").addEventListener("click", calc);
     if($("reset") && $("reset").addEventListener){
       $("reset").addEventListener("click", function(){
