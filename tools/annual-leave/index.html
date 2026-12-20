@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>연차수당 계산기 2027 | 연차 발생일수·미사용 연차수당 계산 (통상임금 209시간)</title>
+  <meta name="description" content="입사일·기준일·통상임금으로 입사일 기준 및 회계연도 기준 연차 발생일수, 미사용 연차일수, 1일 통상임금, 예상 연차수당(세전)을 계산하는 무료 웹 도구입니다. 월급제(209시간), 시급제(2027년 최저임금 10,700원), 단시간 근로자 비례 보정을 지원합니다.">
+  <link rel="canonical" href="https://david7645.github.io/tax-calculator-kr/tools/annual-leave/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="김도현">
+  <meta name="theme-color" content="#0f3d4c">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="한국 세무·노무 계산기">
+  <meta property="og:title" content="연차수당 계산기 2027 | 연차 발생일수·미사용 연차수당 계산">
+  <meta property="og:description" content="입사일·기준일·통상임금으로 연차 발생일수, 미사용 연차일수, 1일 통상임금, 예상 연차수당(세전)을 간편하게 계산해 보세요.">
+  <meta property="og:url" content="https://david7645.github.io/tax-calculator-kr/tools/annual-leave/">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    :root {
+      --primary: #0f3d4c;
+      --accent: #0d7a8a;
+      --bg: #ffffff;
+      --sub: #f6f9fb;
+      --border: #d7e2e8;
+      --text: #1e293b;
+      --muted: #526374;
+      --danger: #b42318;
+      --danger-bg: #fef3f2;
+      --danger-border: #fecdca;
+      --success: #067647;
+      --success-bg: #ecfdf3;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 4px 16px rgba(15, 61, 76, 0.06);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--sub);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+      word-break: keep-all;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    header.site-header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+      color: #ffffff;
+      padding: 28px 24px;
+      border-radius: var(--radius);
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    header.site-header h1 {
+      margin: 0 0 8px;
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    header.site-header p {
+      margin: 0;
+      font-size: 0.95rem;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-title {
+      margin: 0 0 18px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .hint {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    input[type="date"],
+    input[type="text"],
+    select {
+      width: 100%;
+      padding: 11px 12px;
+      font-size: 1rem;
+      font-family: inherit;
+      color: var(--text);
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input[type="date"]:focus,
+    input[type="text"]:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(13, 122, 138, 0.15);
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .chip {
+      appearance: none;
+      background: var(--sub);
+      border: 1px solid var(--border);
+      color: var(--primary);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip:hover {
+      background: #e6f2f5;
+      border-color: var(--accent);
+    }
+
+    .chip:active {
+      transform: scale(0.98);
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      background: var(--sub);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .checkbox-row label {
+      margin: 0;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 13px 18px;
+      font-size: 1rem;
+      font-weight: 700;
+      font-family: inherit;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--sub);
+      border-color: var(--muted);
+    }
+
+    /* Warning Box */
+    .warning-box {
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: var(--danger);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .warning-box ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .warning-box li + li {
+      margin-top: 4px;
+    }
+
+    /* Result Highlight */
+    .result-hero {
+      background: linear-gradient(135deg, #f0f8fa 0%, #e4f2f5 100%);
+      border: 1px solid #b8d8e0;
+      border-radius: var(--radius);
+      padding: 22px 20px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .result-hero .label {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .result-hero .value {
+      font-size: 2.25rem;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .result-hero .subnote {
+      margin-top: 8px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .kpi-item {
+      background: var(--sub);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+    }
+
+    .kpi-item .k-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .kpi-item .k-val {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .kpi-item.highlight .k-val {
+      color: var(--success);
+    }
+
+    .part-time-note {
+      background: var(--sub);
+      border-left: 4px solid var(--accent);
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      color: var(--text);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      margin-bottom: 18px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      background: var(--bg);
+    }
+
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--sub);
+      color: var(--primary);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Content SEO Sections */
+    .content-section h2 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 0 0 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--sub);
+    }
+
+    .content-section h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 18px 0 6px;
+    }
+
+    .content-section p,
+    .content-section li {
+      font-size: 0.94rem;
+      color: var(--text);
+    }
+
+    .content-section ol,
+    .content-section ul {
+      padding-left: 20px;
+      margin: 8px 0 0;
+    }
+
+    .content-section li + li {
+      margin-top: 6px;
+    }
+
+    .formula-box {
+      background: var(--sub);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      font-size: 0.92rem;
+      margin: 10px 0;
+    }
+
+    .disclaimer {
+      font-size: 0.85rem;
+      color: var(--muted);
+      background: var(--sub);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      margin-top: 12px;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 24px;
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 14px 12px 36px;
+      }
+      header.site-header {
+        padding: 20px 18px;
+      }
+      header.site-header h1 {
+        font-size: 1.38rem;
+      }
+      .card {
+        padding: 18px 16px;
+      }
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .result-hero .value {
+        font-size: 1.8rem;
+      }
+      .actions {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="site-header">
+      <h1>연차수당 계산기 2027</h1>
+      <p>입사일·기준일·통상임금으로 ① 발생 연차일수 ② 미사용 연차일수 ③ 1일 통상임금 ④ 예상 연차수당(세전)을 계산합니다.</p>
+    </header>
+
+    <main>
+      <!-- 입력 카드 -->
+      <section class="card" aria-label="연차수당 계산 입력">
+        <h2 class="card-title">1. 계산 조건 입력</h2>
+        <div class="grid">
+          <div class="field">
+            <label for="hireDate">입사일</label>
+            <input type="date" id="hireDate" value="2023-03-02">
+          </div>
+          <div class="field">
+            <label for="baseDate">기준일</label>
+            <input type="date" id="baseDate" value="2026-12-20">
+          </div>
+
+          <div class="field">
+            <label for="basisType">연차 산정 기준</label>
+            <select id="basisType">
+              <option value="hire" selected>입사일 기준 (법정 원칙)</option>
+              <option value="fiscal">회계연도 기준 (1.1~12.31, 참고)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="payType">임금 유형</label>
+            <select id="payType">
+              <option value="monthly" selected>월급제 (월 통상임금)</option>
+              <option value="hourly">시급제 (시급)</option>
+            </select>
+          </div>
+
+          <div class="field full" id="monthlyPayField">
+            <label for="monthlyPay">월 통상임금(원)</label>
+            <input type="text" id="monthlyPay" inputmode="numeric" value="3,000,000">
+            <div class="chips" id="payChips">
+              <button type="button" class="chip" data-val="2500000">250만</button>
+              <button type="button" class="chip" data-val="3000000">300만</button>
+              <button type="button" class="chip" data-val="4000000">400만</button>
+              <button type="button" class="chip" data-val="5000000">500만</button>
+              <button type="button" class="chip" data-val="6000000">600만</button>
+            </div>
+          </div>
+
+          <div class="field full" id="hourlyPayField" style="display: none;">
+            <label for="hourlyPay">시급(원)</label>
+            <input type="text" id="hourlyPay" inputmode="numeric" value="10,700">
+            <div class="chips" id="hourlyChips">
+              <button type="button" class="chip" data-val="10320">2026 최저임금 10,320원</button>
+              <button type="button" class="chip" data-val="10700">2027 최저임금 10,700원</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="weeklyHours">주 소정근로시간</label>
+            <select id="weeklyHours">
+              <option value="40" selected>주 40시간 (주 5일×8시간)</option>
+              <option value="35">주 35시간</option>
+              <option value="30">주 30시간</option>
+              <option value="25">주 25시간</option>
+              <option value="20">주 20시간</option>
+              <option value="15">주 15시간</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="dailyHours">1일 소정근로시간</label>
+            <select id="dailyHours">
+              <option value="8" selected>8시간</option>
+              <option value="7">7시간</option>
+              <option value="6">6시간</option>
+              <option value="5">5시간</option>
+              <option value="4">4시간</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="usedDays">이미 사용한 연차일수</label>
+            <input type="text" id="usedDays" inputmode="decimal" value="0">
+            <span class="hint">반차(0.5), 반반차(0.25) 등 소수 입력 가능</span>
+          </div>
+
+          <div class="field" style="justify-content: flex-end;">
+            <div class="checkbox-row">
+              <input type="checkbox" id="smallBiz">
+              <label for="smallBiz">상시 5인 미만 사업장</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="calcBtn">계산하기</button>
+          <button type="button" class="btn btn-secondary" id="resetBtn">초기화</button>
+        </div>
+      </section>
+
+      <!-- 결과 카드 -->
+      <section class="card" aria-live="polite" aria-label="연차수당 계산 결과">
+        <h2 class="card-title">2. 계산 결과</h2>
+
+        <div id="resWarning" class="warning-box" style="display: none;"></div>
+
+        <div class="result-hero">
+          <div class="label">예상 연차수당 (세전)</div>
+          <div class="value" id="resAnnualPay">0원</div>
+          <div class="subnote">세전 금액이며 근로소득으로 과세됩니다.</div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-item">
+            <div class="k-label">발생 연차일수</div>
+            <div class="k-val" id="resTotalDays">0일</div>
+          </div>
+          <div class="kpi-item">
+            <div class="k-label">사용 연차일수</div>
+            <div class="k-val" id="resUsedDays">0일</div>
+          </div>
+          <div class="kpi-item highlight">
+            <div class="k-label">미사용 연차일수</div>
+            <div class="k-val" id="resUnusedDays">0일</div>
+          </div>
+          <div class="kpi-item">
+            <div class="k-label">1일 통상임금</div>
+            <div class="k-val" id="resDailyWage">0원</div>
+          </div>
+          <div class="kpi-item">
+            <div class="k-label">통상시급</div>
+            <div class="k-val" id="resHourlyWage">0원</div>
+          </div>
+          <div class="kpi-item">
+            <div class="k-label">월 소정근로시간</div>
+            <div class="k-val" id="resMonthlyHours">209시간</div>
+          </div>
+          <div class="kpi-item">
+            <div class="k-label">근속 기간</div>
+            <div class="k-val" id="resService">0년 0개월</div>
+          </div>
+          <div class="kpi-item">
+            <div class="k-label">기본 연차일수</div>
+            <div class="k-val" id="resBaseDays">0일</div>
+          </div>
+          <div class="kpi-item">
+            <div class="k-label">가산 연차일수</div>
+            <div class="k-val" id="resAddedDays">0일</div>
+          </div>
+        </div>
+
+        <div id="resPartTimeNote" class="part-time-note">주 40시간 기준 그대로 적용</div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>항목</th>
+                <th>계산 과정</th>
+                <th class="num">결과</th>
+              </tr>
+            </thead>
+            <tbody id="formulaTableBody">
+              <tr>
+                <td>근속 기간</td>
+                <td id="fService">-</td>
+                <td class="num" id="fServiceVal">-</td>
+              </tr>
+              <tr>
+                <td>법정 발생 연차</td>
+                <td id="fTotalDays">-</td>
+                <td class="num" id="fTotalDaysVal">-</td>
+              </tr>
+              <tr>
+                <td>통상시급</td>
+                <td id="fHourlyWage">-</td>
+                <td class="num" id="fHourlyWageVal">-</td>
+              </tr>
+              <tr>
+                <td>1일 통상임금</td>
+                <td id="fDailyWage">-</td>
+                <td class="num" id="fDailyWageVal">-</td>
+              </tr>
+              <tr>
+                <td>미사용 연차수당</td>
+                <td id="fAnnualPay">-</td>
+                <td class="num" id="fAnnualPayVal">-</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SEO 본문 -->
+      <article class="card content-section">
+        <h2>사용법</h2>
+        <ol>
+          <li><strong>입사일과 기준일</strong>을 선택합니다. 연차수당 정산 시점 또는 퇴사일을 기준일로 입력하면 근속 기간이 자동 계산됩니다.</li>
+          <li><strong>연차 산정 기준</strong>에서 법정 원칙인 <em>입사일 기준</em> 또는 회사 규정에 따른 <em>회계연도 기준(1.1~12.31)</em>을 선택합니다.</li>
+          <li><strong>임금 유형</strong>(월급제 또는 시급제)을 고르고 월 통상임금이나 시급을 입력합니다. 빠른 입력 칩 버튼을 눌러 쉽게 적용할 수 있습니다.</li>
+          <li><strong>주 소정근로시간</strong>과 <strong>1일 소정근로시간</strong>, <strong>이미 사용한 연차일수</strong>를 입력합니다. 상시 5인 미만 사업장이라면 체크박스를 선택해 적용 제외 여부를 확인합니다.</li>
+          <li>입력값이 바뀔 때마다 자동으로 재계산되며, <strong>예상 연차수당(세전)</strong>과 항목별 계산 산식 표를 즉시 확인할 수 있습니다.</li>
+        </ol>
+
+        <h2 style="margin-top: 28px;">근속연수별 연차 발생일수 표</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>근속연수</th>
+                <th class="num">발생 연차일수</th>
+                <th>비고</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>1년 미만</td><td class="num">최대 11일</td><td>1개월 개근 시 1일 발생</td></tr>
+              <tr><td>1년</td><td class="num">15일</td><td>기본 15일</td></tr>
+              <tr><td>2년</td><td class="num">15일</td><td>기본 15일</td></tr>
+              <tr><td>3년</td><td class="num">16일</td><td>기본 15일 + 가산 1일</td></tr>
+              <tr><td>4년</td><td class="num">16일</td><td>기본 15일 + 가산 1일</td></tr>
+              <tr><td>5년</td><td class="num">17일</td><td>기본 15일 + 가산 2일</td></tr>
+              <tr><td>6년</td><td class="num">17일</td><td>기본 15일 + 가산 2일</td></tr>
+              <tr><td>7년</td><td class="num">18일</td><td>기본 15일 + 가산 3일</td></tr>
+              <tr><td>8년</td><td class="num">18일</td><td>기본 15일 + 가산 3일</td></tr>
+              <tr><td>9년</td><td class="num">19일</td><td>기본 15일 + 가산 4일</td></tr>
+              <tr><td>10년</td><td class="num">19일</td><td>기본 15일 + 가산 4일</td></tr>
+              <tr><td>11년</td><td class="num">20일</td><td>기본 15일 + 가산 5일</td></tr>
+              <tr><td>13년</td><td class="num">21일</td><td>기본 15일 + 가산 6일</td></tr>
+              <tr><td>15년</td><td class="num">22일</td><td>기본 15일 + 가산 7일</td></tr>
+              <tr><td>17년</td><td class="num">23일</td><td>기본 15일 + 가산 8일</td></tr>
+              <tr><td>19년</td><td class="num">24일</td><td>기본 15일 + 가산 9일</td></tr>
+              <tr><td>20년</td><td class="num">24일</td><td>기본 15일 + 가산 9일</td></tr>
+              <tr><td>21년 이상</td><td class="num">25일</td><td>법정 상한 25일</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 style="margin-top: 28px;">계산 원리</h2>
+        <div class="formula-box">
+          <p style="margin: 0 0 8px;"><strong>① 월 소정근로시간 (209시간)</strong><br>
+          주 40시간 근로자(주 5일×8시간, 주휴 8시간 포함)는 <code>(40 + 8) × 365 ÷ 7 ÷ 12 ≈ 208.57</code>을 반올림한 <strong>209시간</strong>을 적용합니다.</p>
+          <p style="margin: 0 0 8px;"><strong>② 월급제·시급제 통상임금</strong><br>
+          월급제: <code>통상시급 = 월 통상임금 ÷ 월 소정근로시간</code><br>
+          시급제: <code>통상시급 = 입력 시급</code><br>
+          <code>1일 통상임금 = 통상시급 × 1일 소정근로시간</code> (원 단위 반올림)</p>
+          <p style="margin: 0;"><strong>③ 단시간 근로자 비례 보정 (주 40시간 미만)</strong><br>
+          <code>발생 연차시간 = 올림(통상근로자 연차일수 × (주 소정근로시간 ÷ 40) × 8)</code> (시행령 제9조 별표2: 1시간 미만은 1시간으로 계산)<br>
+          표시 일수 = <code>발생 연차시간 ÷ 1일 소정근로시간</code> (소수 둘째 자리 반올림)</p>
+        </div>
+
+        <h2 style="margin-top: 28px;">자주 묻는 질문</h2>
+
+        <h3>① 연차수당 지급 시기는 언제인가요?</h3>
+        <p>미사용 연차수당은 연차권이 소멸한 날의 다음 날에 발생합니다. 별도 정함이 없으면 연차기간이 끝난 뒤 첫 임금 정기지급일에 지급합니다(고용노동부 행정해석 근로개선정책과-4218). 퇴직자는 퇴직일부터 14일 이내에 지급해야 합니다(근로기준법 제36조).</p>
+
+        <h3>② 통상임금과 평균임금 중 무엇으로 계산하나요?</h3>
+        <p>근로기준법 제60조는 취업규칙 등에서 정한 통상임금 또는 평균임금으로 지급하도록 규정합니다. 별도 규정이 없으면 통상임금을 기준으로 하며, 휴가청구권이 있는 마지막 달의 통상임금을 적용합니다.</p>
+
+        <h3>③ 1년 미만 근로자의 연차는 어떻게 계산하나요?</h3>
+        <p>계속하여 근로한 기간이 1년 미만인 경우 1개월 개근 시 1일의 유급휴가가 발생합니다(최대 11일). 이후 1년간 80% 이상 출근하면 다음 해부터 15일이 부여됩니다.</p>
+
+        <h3>④ 회계연도 기준으로 운영하다 퇴사하면 어떻게 정산하나요?</h3>
+        <p>회계연도 기준은 취업규칙이나 단체협약으로 운영할 수 있으나, 퇴직 시점의 총 휴가일수가 입사일 기준 법정 일수에 미달하면 그 차이를 연차수당으로 정산해야 합니다(고용노동부 1350 상담). 회계연도 기준 첫해는 15일 × 재직일수 ÷ 365로 비례 부여하는 방식이 많이 쓰입니다(고용노동부 1350 상담 예시: 5월 10일 입사 → 12월 31일까지 236일 → 9.7일). 회사 취업규칙에 따라 절사·반올림과 이후 연도 부여 시점이 다를 수 있습니다.</p>
+
+        <h3>⑤ 연차 사용촉진제도(제61조)란 무엇인가요?</h3>
+        <p>연차 사용 기간이 끝나기 6개월 전 기준으로 10일 이내에 회사가 근로자에게 서면으로 사용을 촉구하고, 근로자가 10일 내에 사용 시기를 통보하지 않으면 2개월 전까지 회사가 시기를 정해 서면 통보하는 절차입니다. 이 절차를 거친 뒤 근로자가 사용하지 않으면 보상 의무가 없습니다(1년 미만 연차는 3개월 전 기준).</p>
+
+        <h3>⑥ 5인 미만 사업장이나 주 15시간 미만 근로자도 연차수당을 받나요?</h3>
+        <p>상시 5인 미만 사업장은 근로기준법 제11조 및 시행령 제7조 별표1에 따라 제60조(연차 유급휴가)가 적용되지 않습니다. 또한 4주 평균 1주 소정근로시간이 15시간 미만인 근로자는 제18조 제3항에 따라 제60조가 적용되지 않습니다.</p>
+
+        <h3>⑦ 연차수당도 세금을 떼나요?</h3>
+        <p>네, 연차수당은 근로소득으로 과세됩니다. 본 계산기의 결과는 세전 금액입니다.</p>
+
+        <h3>⑧ 못 받은 연차수당의 청구 기한은 얼마인가요?</h3>
+        <p>임금채권의 소멸시효는 3년입니다(근로기준법 제49조).</p>
+
+        <h3>⑨ 2027년 6월 10일부터 달라지는 연차 규정은 무엇인가요?</h3>
+        <p>법률 제21784호(2026.6.9. 공포)로 제60조 제5항(대통령령이 정하는 시간단위·일수 범위에서 분할 청구 시 부여 의무)과 제9항(연차 청구·사용을 이유로 해고·불리한 처우 금지)이 2027.6.10. 시행 예정입니다. 다만 분할 단위·일수는 2026.12.20. 기준 시행령이 아직 공포되지 않았습니다.</p>
+
+        <h2 style="margin-top: 28px;">출처 및 면책</h2>
+        <ul>
+          <li>법령: 근로기준법 제60조·제61조·제49조·제18조·제36조, 근로기준법 시행령 제6조·제9조 별표2</li>
+          <li>행정해석: 고용노동부 1350 상담·행정해석(근로개선정책과-4218, 임금근로시간과-2754)</li>
+          <li>최저임금: 2027년 최저임금 고용노동부 고시 제2026-60호(10,700원)·2026년 최저임금(10,320원)</li>
+        </ul>
+        <div class="disclaimer">
+          참고용 추정치이며 법률·노무 자문이 아닙니다. 실제 지급액은 취업규칙·회사 기준에 따라 다를 수 있습니다. 기준일 2026.12.20.
+        </div>
+      </article>
+    </main>
+
+    <footer>
+      <nav aria-label="관련 계산기" style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px;margin-bottom:10px;">
+        <a href="https://david7645.github.io/tax-calculator-kr/">세금 계산기 홈</a>
+        <a href="https://david7645.github.io/tax-calculator-kr/tools/min-wage-2027/">2027년 최저임금·주휴수당 계산기</a>
+        <a href="https://david7645.github.io/tax-calculator-kr/tools/severance-pay/">퇴직금 계산기</a>
+        <a href="https://david7645.github.io/tax-calculator-kr/tools/unemployment-benefit/">실업급여 계산기</a>
+        <a href="https://david7645.github.io/tax-calculator-kr/tools/net-salary-2027/">2027년 연봉 실수령액 계산기</a>
+      </nav>
+      <p>© 2026 김도현 · 연차수당 계산기 2027</p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const DEFAULTS = {
+        hireDate: "2023-03-02",
+        baseDate: "2026-12-20",
+        basisType: "hire",
+        payType: "monthly",
+        monthlyPay: "3,000,000",
+        hourlyPay: "10,700",
+        weeklyHours: "40",
+        dailyHours: "8",
+        usedDays: "0",
+        smallBiz: false
+      };
+
+      const $ = (id) => document.getElementById(id);
+
+      const els = {
+        hireDate: $("hireDate"),
+        baseDate: $("baseDate"),
+        basisType: $("basisType"),
+        payType: $("payType"),
+        monthlyPayField: $("monthlyPayField"),
+        monthlyPay: $("monthlyPay"),
+        payChips: $("payChips"),
+        hourlyPayField: $("hourlyPayField"),
+        hourlyPay: $("hourlyPay"),
+        hourlyChips: $("hourlyChips"),
+        weeklyHours: $("weeklyHours"),
+        dailyHours: $("dailyHours"),
+        usedDays: $("usedDays"),
+        smallBiz: $("smallBiz"),
+        calcBtn: $("calcBtn"),
+        resetBtn: $("resetBtn"),
+        resWarning: $("resWarning"),
+        resAnnualPay: $("resAnnualPay"),
+        resTotalDays: $("resTotalDays"),
+        resUsedDays: $("resUsedDays"),
+        resUnusedDays: $("resUnusedDays"),
+        resDailyWage: $("resDailyWage"),
+        resHourlyWage: $("resHourlyWage"),
+        resMonthlyHours: $("resMonthlyHours"),
+        resService: $("resService"),
+        resBaseDays: $("resBaseDays"),
+        resAddedDays: $("resAddedDays"),
+        resPartTimeNote: $("resPartTimeNote"),
+        fService: $("fService"),
+        fServiceVal: $("fServiceVal"),
+        fTotalDays: $("fTotalDays"),
+        fTotalDaysVal: $("fTotalDaysVal"),
+        fHourlyWage: $("fHourlyWage"),
+        fHourlyWageVal: $("fHourlyWageVal"),
+        fDailyWage: $("fDailyWage"),
+        fDailyWageVal: $("fDailyWageVal"),
+        fAnnualPay: $("fAnnualPay"),
+        fAnnualPayVal: $("fAnnualPayVal")
+      };
+
+      function parseLocalDate(str) {
+        if (!str) return null;
+        const parts = str.split("-").map(Number);
+        if (parts.length !== 3 || parts.some(isNaN)) return null;
+        return new Date(parts[0], parts[1] - 1, parts[2]);
+      }
+
+      function formatDateYMD(d) {
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, "0");
+        const day = String(d.getDate()).padStart(2, "0");
+        return `${y}-${m}-${day}`;
+      }
+
+      function addYears(date, k) {
+        const y = date.getFullYear() + k;
+        const m = date.getMonth();
+        let day = date.getDate();
+        if (m === 1 && day === 29) {
+          const isLeap = (y % 4 === 0 && y % 100 !== 0) || (y % 400 === 0);
+          if (!isLeap) day = 28;
+        }
+        return new Date(y, m, day);
+      }
+
+      function addMonths(date, m) {
+        const totalM = date.getMonth() + m;
+        const y = date.getFullYear() + Math.floor(totalM / 12);
+        const targetM = ((totalM % 12) + 12) % 12;
+        const lastDay = new Date(y, targetM + 1, 0).getDate();
+        const day = Math.min(date.getDate(), lastDay);
+        return new Date(y, targetM, day);
+      }
+
+      function diffDaysInclusive(d1, d2) {
+        const utc1 = Date.UTC(d1.getFullYear(), d1.getMonth(), d1.getDate());
+        const utc2 = Date.UTC(d2.getFullYear(), d2.getMonth(), d2.getDate());
+        return Math.floor((utc2 - utc1) / 86400000) + 1;
+      }
+
+      function round2(n) {
+        return Math.round(n * 100) / 100;
+      }
+
+      function formatNum(n) {
+        return Number(n).toLocaleString("ko-KR");
+      }
+
+      function formatWon(n) {
+        return `${Math.round(n).toLocaleString("ko-KR")}원`;
+      }
+
+      function formatDays(n) {
+        const rounded = round2(n);
+        return `${rounded.toLocaleString("ko-KR", { maximumFractionDigits: 2 })}일`;
+      }
+
+      function parseNumericInput(val) {
+        const cleaned = String(val || "").replace(/[^\d]/g, "");
+        return cleaned ? parseInt(cleaned, 10) : 0;
+      }
+
+      function formatCurrencyInput(inputEl) {
+        const raw = inputEl.value.replace(/[^\d]/g, "");
+        if (!raw) {
+          inputEl.value = "";
+          return;
+        }
+        inputEl.value = Number(raw).toLocaleString("ko-KR");
+      }
+
+      function parseDecimalInput(val) {
+        const cleaned = String(val || "").replace(/[^0-9.]/g, "");
+        const num = parseFloat(cleaned);
+        return isNaN(num) || num < 0 ? 0 : num;
+      }
+
+      function togglePayFields() {
+        if (els.payType.value === "monthly") {
+          els.monthlyPayField.style.display = "";
+          els.hourlyPayField.style.display = "none";
+        } else {
+          els.monthlyPayField.style.display = "none";
+          els.hourlyPayField.style.display = "";
+        }
+      }
+
+      function calculate() {
+        const hireDate = parseLocalDate(els.hireDate.value);
+        const baseDate = parseLocalDate(els.baseDate.value);
+        const basisType = els.basisType.value;
+        const payType = els.payType.value;
+        const monthlyPay = parseNumericInput(els.monthlyPay.value);
+        const hourlyPayInput = parseNumericInput(els.hourlyPay.value);
+        const weeklyHours = Number(els.weeklyHours.value);
+        const dailyHours = Number(els.dailyHours.value);
+        const usedDays = parseDecimalInput(els.usedDays.value);
+        const smallBiz = els.smallBiz.checked;
+
+        const warnings = [];
+        let invalidRange = false;
+
+        if (!hireDate || !baseDate || baseDate < hireDate) {
+          warnings.push("기준일은 입사일 이후여야 합니다.");
+          invalidRange = true;
+        }
+        if (smallBiz) {
+          warnings.push("상시 5인 미만 사업장은 근로기준법 제60조(연차 유급휴가)가 원칙적으로 적용되지 않습니다.");
+        }
+        if (weeklyHours < 15) {
+          warnings.push("4주 평균 주 15시간 미만은 연차 규정 적용 제외");
+        }
+
+        // 월 소정근로시간 계산
+        let monthlyHours = 0;
+        if (weeklyHours < 15) {
+          monthlyHours = 0;
+        } else if (weeklyHours === 40) {
+          monthlyHours = 209;
+        } else {
+          const juhu = Math.min(weeklyHours, 40) / 5;
+          monthlyHours = Math.round(((weeklyHours + juhu) * 365 / 7 / 12) * 10) / 10;
+        }
+
+        // 통상시급 및 1일 통상임금
+        let hourlyWage = 0;
+        if (payType === "monthly") {
+          hourlyWage = monthlyHours > 0 ? monthlyPay / monthlyHours : 0;
+        } else {
+          hourlyWage = hourlyPayInput;
+        }
+        const dailyWage = Math.round(hourlyWage * dailyHours);
+
+        if (invalidRange || weeklyHours < 15) {
+          renderWarnings(warnings);
+          els.resAnnualPay.textContent = "0원";
+          els.resTotalDays.textContent = "0일";
+          els.resUsedDays.textContent = formatDays(usedDays);
+          els.resUnusedDays.textContent = "0일";
+          els.resDailyWage.textContent = formatWon(dailyWage);
+          els.resHourlyWage.textContent = formatWon(hourlyWage);
+          els.resMonthlyHours.textContent = `${monthlyHours}시간`;
+          els.resService.textContent = "0년 0개월";
+          els.resBaseDays.textContent = "0일";
+          els.resAddedDays.textContent = "0일";
+          els.resPartTimeNote.textContent = weeklyHours < 15
+            ? "주 15시간 미만으로 연차 규정이 적용되지 않습니다."
+            : "기준일이 입사일보다 이전이어서 0으로 처리되었습니다.";
+          els.fService.textContent = "-";
+          els.fServiceVal.textContent = "0년 0개월";
+          els.fTotalDays.textContent = "-";
+          els.fTotalDaysVal.textContent = "0일";
+          els.fHourlyWage.textContent = payType === "monthly" ? `${formatNum(monthlyPay)}원 ÷ ${monthlyHours || 0}시간` : "입력 시급 그대로 적용";
+          els.fHourlyWageVal.textContent = formatWon(hourlyWage);
+          els.fDailyWage.textContent = `${formatWon(hourlyWage)} × ${dailyHours}시간`;
+          els.fDailyWageVal.textContent = formatWon(dailyWage);
+          els.fAnnualPay.textContent = "0일 × 1일 통상임금";
+          els.fAnnualPayVal.textContent = "0원";
+          return;
+        }
+
+        // 완성 연수 years
+        let years = 0;
+        for (let k = 0; k <= 60; k++) {
+          if (addYears(hireDate, k) <= baseDate) {
+            years = k;
+          } else {
+            break;
+          }
+        }
+
+        // 완성 개월 months (years 이후 잔여 개월 계산)
+        const baseYearDate = addYears(hireDate, years);
+        let months = 0;
+        for (let m = 0; m <= 11; m++) {
+          if (addMonths(baseYearDate, m) <= baseDate) {
+            months = m;
+          } else {
+            break;
+          }
+        }
+
+        // 법정 연차일수 (통상근로자 기준)
+        let baseDays = 0;
+        let addedDays = 0;
+        let rawTotalDays = 0;
+        let formulaTotalDesc = "";
+
+        if (basisType === "fiscal" && years < 1) {
+          const yearEnd = new Date(hireDate.getFullYear(), 11, 31);
+          const workedDays = diffDaysInclusive(hireDate, yearEnd);
+          rawTotalDays = round2(15 * workedDays / 365);
+          baseDays = rawTotalDays;
+          addedDays = 0;
+          formulaTotalDesc = `회계연도 첫해 비례: 15일 × (${workedDays}일 ÷ 365일)`;
+        } else if (years < 1) {
+          rawTotalDays = Math.min(11, months);
+          baseDays = rawTotalDays;
+          addedDays = 0;
+          formulaTotalDesc = `1년 미만: 1개월 개근 시 1일 (최대 11일, ${months}개월 완료)`;
+        } else {
+          baseDays = 15;
+          addedDays = years >= 3 ? Math.floor((years - 1) / 2) : 0;
+          rawTotalDays = Math.min(25, baseDays + addedDays);
+          formulaTotalDesc = `기본 15일 + 가산 ${addedDays}일 (최대 25일 한도)`;
+        }
+
+        // 단시간 보정
+        let totalDays = rawTotalDays;
+        let partTimeNote = "주 40시간 기준 그대로 적용";
+        if (weeklyHours < 40) {
+          const leaveHours = Math.ceil(rawTotalDays * (weeklyHours / 40) * 8);
+          totalDays = round2(leaveHours / dailyHours);
+          partTimeNote = `단시간 보정: ${rawTotalDays}일 × (${weeklyHours}/40) × 8 = ${leaveHours}시간 → 1일 ${dailyHours}시간 기준 ${totalDays}일`;
+          formulaTotalDesc += ` → 단시간 보정 ${leaveHours}시간 ÷ ${dailyHours}시간`;
+        }
+
+        if (usedDays > totalDays) {
+          warnings.push(`사용 연차(${formatDays(usedDays)})가 발생 연차(${formatDays(totalDays)})를 초과하여 미사용 연차일수는 0일로 처리됩니다.`);
+        }
+
+        const unusedDays = round2(Math.max(0, totalDays - usedDays));
+        const annualPay = Math.round(unusedDays * dailyWage);
+
+        renderWarnings(warnings);
+
+        els.resAnnualPay.textContent = formatWon(annualPay);
+        els.resTotalDays.textContent = formatDays(totalDays);
+        els.resUsedDays.textContent = formatDays(usedDays);
+        els.resUnusedDays.textContent = formatDays(unusedDays);
+        els.resDailyWage.textContent = formatWon(dailyWage);
+        els.resHourlyWage.textContent = formatWon(hourlyWage);
+        els.resMonthlyHours.textContent = `${monthlyHours}시간`;
+        els.resService.textContent = `${years}년 ${months}개월`;
+        els.resBaseDays.textContent = formatDays(baseDays);
+        els.resAddedDays.textContent = formatDays(addedDays);
+        els.resPartTimeNote.textContent = partTimeNote;
+
+        els.fService.textContent = `${els.hireDate.value} ~ ${els.baseDate.value}`;
+        els.fServiceVal.textContent = `${years}년 ${months}개월`;
+        els.fTotalDays.textContent = formulaTotalDesc;
+        els.fTotalDaysVal.textContent = formatDays(totalDays);
+        els.fHourlyWage.textContent = payType === "monthly"
+          ? `${formatNum(monthlyPay)}원 ÷ ${monthlyHours}시간`
+          : "입력 시급 그대로 적용";
+        els.fHourlyWageVal.textContent = formatWon(hourlyWage);
+        els.fDailyWage.textContent = `${formatWon(hourlyWage)} × ${dailyHours}시간`;
+        els.fDailyWageVal.textContent = formatWon(dailyWage);
+        els.fAnnualPay.textContent = `${formatDays(unusedDays)} × ${formatWon(dailyWage)}`;
+        els.fAnnualPayVal.textContent = formatWon(annualPay);
+      }
+
+      function renderWarnings(warnings) {
+        if (!warnings.length) {
+          els.resWarning.style.display = "none";
+          els.resWarning.innerHTML = "";
+          return;
+        }
+        els.resWarning.style.display = "block";
+        els.resWarning.innerHTML = "<ul>" + warnings.map((w) => `<li>${w}</li>`).join("") + "</ul>";
+      }
+
+      function resetAll() {
+        els.hireDate.value = DEFAULTS.hireDate;
+        els.baseDate.value = DEFAULTS.baseDate;
+        els.basisType.value = DEFAULTS.basisType;
+        els.payType.value = DEFAULTS.payType;
+        els.monthlyPay.value = DEFAULTS.monthlyPay;
+        els.hourlyPay.value = DEFAULTS.hourlyPay;
+        els.weeklyHours.value = DEFAULTS.weeklyHours;
+        els.dailyHours.value = DEFAULTS.dailyHours;
+        els.usedDays.value = DEFAULTS.usedDays;
+        els.smallBiz.checked = DEFAULTS.smallBiz;
+        togglePayFields();
+        calculate();
+      }
+
+      // 이벤트 바인딩
+      els.payType.addEventListener("change", () => {
+        togglePayFields();
+        calculate();
+      });
+
+      els.monthlyPay.addEventListener("input", () => {
+        formatCurrencyInput(els.monthlyPay);
+        calculate();
+      });
+
+      els.hourlyPay.addEventListener("input", () => {
+        formatCurrencyInput(els.hourlyPay);
+        calculate();
+      });
+
+      els.payChips.addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-val]");
+        if (!btn) return;
+        els.monthlyPay.value = Number(btn.dataset.val).toLocaleString("ko-KR");
+        calculate();
+      });
+
+      els.hourlyChips.addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-val]");
+        if (!btn) return;
+        els.hourlyPay.value = Number(btn.dataset.val).toLocaleString("ko-KR");
+        calculate();
+      });
+
+      [
+        els.hireDate,
+        els.baseDate,
+        els.basisType,
+        els.weeklyHours,
+        els.dailyHours,
+        els.usedDays,
+        els.smallBiz
+      ].forEach((el) => {
+        el.addEventListener("input", calculate);
+        el.addEventListener("change", calculate);
+      });
+
+      els.calcBtn.addEventListener("click", calculate);
+      els.resetBtn.addEventListener("click", resetAll);
+
+      // 페이지 로드 시 기준일이 비어 있을 때만 오늘 날짜로 채우기
+      if (!els.baseDate.value) {
+        els.baseDate.value = formatDateYMD(new Date());
+      }
+
+      togglePayFields();
+      calculate();
+    })();
+  </script>
+</body>
+</html>
