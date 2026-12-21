@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<title>post12 복사용 (임시)</title>
+<style>body{margin:20px;font-family:sans-serif} textarea{width:100%;height:70vh;font-family:monospace;font-size:13px}</style>
+</head><body>
+<h1>티스토리 12호 HTML 복사용 (임시 · 21:00 정리 대상)</h1>
+<p>아래 상자 안을 클릭한 뒤 Ctrl+A → Ctrl+C 하면 본문 HTML 10243자가 복사됩니다.</p>
+<textarea id="src" spellcheck="false"><p>사업을 운영하거나 견적서·세금계산서를 주고받을 때 가장 자주 헷갈리는 부분이 부가가치세 10% 계산과 부가세 포함 금액에서의 공급가액 역산입니다. 아래 계산기에 금액과 과세 유형을 입력하면 공급가액·부가세·합계는 물론 일반과세자와 간이과세자의 예상 납부세액까지 바로 확인할 수 있으며, 2027년 1월 확정신고 일정과 가산세 기준까지 한곳에 정리했습니다.</p>
+<p><strong>▶ 새 창에서 크게 보기:</strong> <a href="https://david7645.github.io/tax-calculator-kr/tools/vat-calculator/" target="_blank" rel="noopener">부가가치세 계산기 2027</a></p>
+<p><iframe src="https://david7645.github.io/tax-calculator-kr/tools/vat-calculator/" width="100%" height="2400" frameborder="0" style="width:100%;max-width:100%;border:0;border-radius:8px;" title="부가가치세 계산기 2027" loading="lazy"></iframe></p>
+<p style="font-size:13px;color:#777;">화면이 잘리거나 휴대폰에서 스크롤이 불편하면 위 링크로 새 창에서 열어 주세요.</p>
+
+<h2>부가세 계산기 사용법</h2>
+<ol>
+  <li>계산기 첫 번째 카드에서 계산 방식을 고릅니다. <strong>공급가액 → 부가세·합계(부가세 별도)</strong>, <strong>합계(부가세 포함) → 공급가액·부가세(역산)</strong>, <strong>부가세만 입력 → 공급가액·합계</strong> 중 원하는 방식을 선택할 수 있습니다.</li>
+  <li>금액을 입력하거나 빠른 선택 칩(<strong>100만·500만·1,000만·5,000만</strong>)을 누릅니다. 금액을 입력하면 천단위 콤마가 자동으로 붙으며, 기본 예시는 공급가액 1,000,000원 → 부가세 100,000원, 합계 1,100,000원입니다.</li>
+  <li>두 번째 카드에서 과세 유형(<strong>일반과세자</strong> 또는 <strong>간이과세자</strong>)을 선택합니다.</li>
+  <li>일반과세자는 <strong>매출 공급가액 합계</strong>, <strong>매입 공급가액 합계</strong>, <strong>이미 낸 세액</strong>을 입력해 매출세액·매입세액·납부할 세액(음수면 환급 예상)을 확인합니다.</li>
+  <li>간이과세자는 <strong>연간 공급대가 합계</strong>, <strong>업종별 부가가치율(15·20·25·30·40%)</strong>, <strong>매입세액 공제액</strong>을 입력해 과세표준·부가가치율·납부세액과 4,800만 원 미만 면제 안내를 확인합니다.</li>
+  <li>입력값을 바꾸면 즉시 재계산되며, 처음부터 다시 계산하려면 <strong>초기화</strong> 버튼을 누르면 됩니다.</li>
+</ol>
+
+<h2>부가가치세 10% 계산 공식</h2>
+<p>부가가치세 세율은 10%(부가가치세법 제30조)입니다. 계산 편의상 10원 미만은 버림 처리합니다(국고금 관리법 제47조 제1항 — 국고금 수입·지출의 10원 미만 끝수는 계산하지 않음). 세금계산서의 부가세액은 공급가액의 10%를 기재합니다.</p>
+<table style="border-collapse:collapse;width:100%">
+  <thead>
+    <tr>
+      <th style="border:1px solid #ddd;padding:9px;">구분</th>
+      <th style="border:1px solid #ddd;padding:9px;">공식</th>
+      <th style="border:1px solid #ddd;padding:9px;">예시</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border:1px solid #ddd;padding:9px;">공급가액에서 부가세</td>
+      <td style="border:1px solid #ddd;padding:9px;">부가세 = 공급가액 × 10%, 합계 = 공급가액 + 부가세</td>
+      <td style="border:1px solid #ddd;padding:9px;">공급가액 1,000,000원 → 부가세 100,000원, 합계 1,100,000원</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid #ddd;padding:9px;">부가세 포함 금액에서 역산</td>
+      <td style="border:1px solid #ddd;padding:9px;">합계 ÷ 11 = 부가세, 합계 − 부가세 = 공급가액</td>
+      <td style="border:1px solid #ddd;padding:9px;">합계 1,100,000원 → 부가세 100,000원, 공급가액 1,000,000원</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid #ddd;padding:9px;">부가세에서 공급가액</td>
+      <td style="border:1px solid #ddd;padding:9px;">공급가액 = 부가세 × 10, 합계 = 공급가액 + 부가세</td>
+      <td style="border:1px solid #ddd;padding:9px;">부가세 100,000원 → 공급가액 1,000,000원, 합계 1,100,000원</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>일반과세자 납부세액 계산법</h2>
+<p><strong>일반과세자 납부세액 = 매출세액 − 매입세액 − 기납부세액(예정고지·예정신고로 이미 낸 세액)</strong></p>
+<p>예를 들어 매출 공급가액이 3,000만 원이면 매출세액은 300만 원이고, 매입 공급가액이 1,200만 원이면 매입세액은 120만 원입니다. 이미 낸 세액이 없다면 납부할 세액은 180만 원입니다. 계산 결과가 음수이면 환급 예상 금액입니다.</p>
+<p><strong>예정고지 안내:</strong> 개인 일반과세자와 직전 과세기간 공급가액 1억 5천만 원 미만 법인은 4월·10월에 직전 과세기간 납부세액의 50%를 고지받습니다. 징수할 금액이 50만 원 미만이거나 과세기간 개시일 현재 일반과세자로 전환된 사업자는 예정고지에서 제외됩니다. 예정고지 세액은 다음 확정신고 때 기납부세액으로 차감합니다.</p>
+<table style="border-collapse:collapse;width:100%">
+  <thead>
+    <tr>
+      <th style="border:1px solid #ddd;padding:9px;">구분</th>
+      <th style="border:1px solid #ddd;padding:9px;">과세대상기간</th>
+      <th style="border:1px solid #ddd;padding:9px;">신고·납부기간</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border:1px solid #ddd;padding:9px;">법인 예정신고 제1기</td>
+      <td style="border:1px solid #ddd;padding:9px;">1.1 ~ 3.31</td>
+      <td style="border:1px solid #ddd;padding:9px;">4.1 ~ 4.25</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid #ddd;padding:9px;">법인 예정신고 제2기</td>
+      <td style="border:1px solid #ddd;padding:9px;">7.1 ~ 9.30</td>
+      <td style="border:1px solid #ddd;padding:9px;">10.1 ~ 10.25</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid #ddd;padding:9px;">개인 일반과세자 확정신고 제1기</td>
+      <td style="border:1px solid #ddd;padding:9px;">1.1 ~ 6.30</td>
+      <td style="border:1px solid #ddd;padding:9px;">7.1 ~ 7.25</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid #ddd;padding:9px;">개인 일반과세자 확정신고 제2기</td>
+      <td style="border:1px solid #ddd;padding:9px;">7.1 ~ 12.31</td>
+      <td style="border:1px solid #ddd;padding:9px;">다음 해 1.1 ~ 1.25</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>간이과세자 부가세 계산법</h2>
+<p><strong>간이과세자 납부세액 = 과세표준(공급대가) × 업종별 부가가치율 × 10% − 공제세액</strong>(부가가치세법 제63조)</p>
+<p>간이과세자 기준은 직전 연도 공급대가 합계 <strong>1억 400만 원 미만</strong> 개인사업자입니다(부가가치세법 제61조, 시행령 제109조). 해당 과세기간 공급대가 합계가 <strong>4,800만 원 미만</strong>이면 납부의무가 면제되지만(법 제69조), <strong>신고 의무는 있습니다</strong>(법 제67조).</p>
+<p>계산 예시로 소매업 공급대가가 3,000만 원이면 3,000만 원 × 15% × 10% = <strong>450,000원</strong>이 산출됩니다(공제세액 차감 전).</p>
+<table style="border-collapse:collapse;width:100%">
+  <thead>
+    <tr>
+      <th style="border:1px solid #ddd;padding:9px;">업종(부가가치세법 시행령 제111조 제2항)</th>
+      <th style="border:1px solid #ddd;padding:9px;">부가가치율</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border:1px solid #ddd;padding:9px;">소매업·재생용 재료수집 및 판매업·음식점업</td>
+      <td style="border:1px solid #ddd;padding:9px;">15%</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid #ddd;padding:9px;">제조업·농업·임업 및 어업·소화물 전문 운송업</td>
+      <td style="border:1px solid #ddd;padding:9px;">20%</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid #ddd;padding:9px;">숙박업</td>
+      <td style="border:1px solid #ddd;padding:9px;">25%</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid #ddd;padding:9px;">건설업·운수 및 창고업(소화물 전문 운송업 제외)·정보통신업</td>
+      <td style="border:1px solid #ddd;padding:9px;">30%</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid #ddd;padding:9px;">금융 및 보험 관련 서비스업·전문·과학 및 기술서비스업(인물사진 및 행사용 영상 촬영업 제외)·사업시설관리·사업지원 및 임대서비스업·부동산 관련 서비스업·부동산임대업</td>
+      <td style="border:1px solid #ddd;padding:9px;">40%</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid #ddd;padding:9px;">그 밖의 서비스업</td>
+      <td style="border:1px solid #ddd;padding:9px;">30%</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>2027년 1월 부가세 확정신고 일정</h2>
+<p>2026년 제2기 확정신고·납부 기간은 <strong>2027년 1월 1일 ~ 1월 25일(월)</strong>입니다. 2027년 1월 25일은 월요일이라 기한 연장은 없습니다.</p>
+<table style="border-collapse:collapse;width:100%">
+  <thead>
+    <tr>
+      <th style="border:1px solid #ddd;padding:9px;">사업자 유형</th>
+      <th style="border:1px solid #ddd;padding:9px;">과세기간</th>
+      <th style="border:1px solid #ddd;padding:9px;">신고·납부 기간</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border:1px solid #ddd;padding:9px;">개인 일반과세자</td>
+      <td style="border:1px solid #ddd;padding:9px;">2026.7.1 ~ 12.31</td>
+      <td style="border:1px solid #ddd;padding:9px;">2027.1.1 ~ 1.25</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid #ddd;padding:9px;">간이과세자</td>
+      <td style="border:1px solid #ddd;padding:9px;">2026.1.1 ~ 12.31</td>
+      <td style="border:1px solid #ddd;padding:9px;">2027.1.1 ~ 1.25</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid #ddd;padding:9px;">법인(10월 예정신고)</td>
+      <td style="border:1px solid #ddd;padding:9px;">2026.10.1 ~ 12.31</td>
+      <td style="border:1px solid #ddd;padding:9px;">2027.1.1 ~ 1.25</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid #ddd;padding:9px;">법인(예정고지 대상)</td>
+      <td style="border:1px solid #ddd;padding:9px;">2026.7.1 ~ 12.31</td>
+      <td style="border:1px solid #ddd;padding:9px;">2027.1.1 ~ 1.25</td>
+    </tr>
+  </tbody>
+</table>
+<p><strong>폐업자:</strong> 폐업일이 속한 달의 다음 달 25일까지 신고합니다(예: 2026년 11월 폐업 → 2026년 12월 28일(월)까지, 12월 25일 성탄절·주말 반영).</p>
+<p><strong>신규사업자·면세사업자:</strong> 신규사업자는 사업 개시일부터 그 해 12월 31일까지가 과세기간이며 신고·납부 기간은 같습니다. 면세사업만 하는 사업자는 부가세 신고·납부 의무가 없습니다.</p>
+<p><strong>세금계산서 발급·전송:</strong> 세금계산서는 재화·용역의 공급시기가 속하는 달의 다음 달 10일까지 발급합니다(부가가치세법 제34조). 전자세금계산서 의무 발급 대상은 법인과 직전 연도 사업장별 공급가액(면세공급가액 포함) 합계 8,000만 원 이상 개인사업자이며(법 제32조 제2항, 시행령 제68조), 발급명세는 발급일 다음 날까지 전송해야 합니다.</p>
+<p><strong>신고·납부 경로:</strong> 홈택스 [세금신고] → [부가가치세 신고], 손택스 [전체메뉴] → [세금신고] → [부가가치세 신고]에서 신고하며, 납부는 [납부·고지·환급] → [세금납부] → [납부할세액 조회납부]에서 진행합니다.</p>
+
+<h2>신고를 놓치면 붙는 가산세</h2>
+<ul>
+  <li><strong>무신고가산세:</strong> 납부할 세액의 20%(부정행위 40%, 역외거래 60%, 영세율 과세표준 0.5% 추가)가 부과됩니다.</li>
+  <li><strong>납부지연가산세:</strong> 하루 22/100,000(0.022%)이 붙으며, 2027년 1월 1일 이후 납부기한이 도래하는 세액부터 납부일 당일까지 계산됩니다.</li>
+  <li><strong>기한 후 신고 감면:</strong> 1주일 이내 75%·1개월 이내 50%·3개월 이내 30%·6개월 이내 20%가 감면됩니다(2027년 1월 1일 이후 기한 후 신고부터 1주일 이내 75% 적용). 감면은 무신고가산세에만 적용되고 납부지연가산세는 줄지 않습니다.</li>
+</ul>
+
+<h2>자주 묻는 질문</h2>
+<p><strong>Q. 합계금액(부가세 포함)으로 공급가액과 부가세는 어떻게 계산하나요?</strong></p>
+<p>A. 부가세 포함 합계금액을 11로 나누면 부가세가 나오고, 합계에서 부가세를 빼면 공급가액입니다. 예를 들어 합계 1,100,000원이라면 부가세 100,000원, 공급가액 1,000,000원입니다.</p>
+<p><strong>Q. 부가세 10% 계산은 어떻게 하나요?</strong></p>
+<p>A. 공급가액에 10%를 곱해 부가세를 구하고, 공급가액과 부가세를 더하면 합계금액이 됩니다. 계산 편의상 10원 미만은 버림 처리합니다.</p>
+<p><strong>Q. 간이과세자도 부가세 신고를 해야 하나요?</strong></p>
+<p>A. 네, 해야 합니다. 해당 과세기간 공급대가 합계가 4,800만 원 미만이면 납부의무는 면제되지만(부가가치세법 제69조), 신고 의무는 있습니다(법 제67조).</p>
+<p><strong>Q. 간이과세자 기준 금액은 얼마인가요?</strong></p>
+<p>A. 직전 연도 공급대가 합계가 1억 400만 원 미만인 개인사업자입니다(부가가치세법 제61조, 시행령 제109조).</p>
+<p><strong>Q. 간이과세자 부가세 계산식은 어떻게 되나요?</strong></p>
+<p>A. 과세표준(공급대가) × 업종별 부가가치율 × 10% − 공제세액으로 계산합니다(부가가치세법 제63조).</p>
+<p><strong>Q. 2027년 1월 부가세 확정신고 기한은 언제까지인가요?</strong></p>
+<p>A. 2027년 1월 1일부터 1월 25일(월)까지입니다. 1월 25일이 월요일이라 별도 연장은 없습니다.</p>
+<p><strong>Q. 예정고지로 이미 낸 세액은 어떻게 처리하나요?</strong></p>
+<p>A. 다음 확정신고 때 기납부세액으로 차감합니다. 일반과세자 납부세액 계산식(매출세액 − 매입세액 − 기납부세액)에 반영하면 됩니다.</p>
+<p><strong>Q. 신고 기한을 놓치면 가산세가 얼마나 붙나요?</strong></p>
+<p>A. 무신고가산세 20%(부정행위 40%, 역외거래 60%, 영세율 과세표준 0.5% 추가)와 납부지연가산세 하루 22/100,000(0.022%)이 붙습니다. 기한 후 신고 시 무신고가산세는 1주일 이내 75%·1개월 이내 50%·3개월 이내 30%·6개월 이내 20% 감면되지만, 납부지연가산세는 줄지 않습니다.</p>
+
+<h2>출처</h2>
+<ul>
+  <li>부가가치세법 제5조·제30조·제32조·제34조·제49조·제61조·제63조·제67조·제69조</li>
+  <li>부가가치세법 시행령 제68조·제109조·제111조</li>
+  <li>국세기본법 제47조의2·제47조의4·제48조</li>
+  <li>국고금 관리법 제47조</li>
+  <li>국세청 신고납부기한 안내·2027년 세무일정</li>
+</ul>
+<p style="font-size:13px;color:#777;">참고용 계산이며 세무 자문이 아닙니다. 실제 납부세액은 홈택스 신고서와 관할 세무서 안내를 확인하세요. 기준 2026.12.21.</p></textarea>
+<script>
+document.getElementById('src').addEventListener('click', function(){ this.focus(); this.select(); });
+</script>
+</body></html>
