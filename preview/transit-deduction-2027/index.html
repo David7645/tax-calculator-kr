@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>붙여넣기 · 2027년 1월 1일부터 대중교통 소득공제 40% 폐지…신용 15%·체크 30%</title>
+<style>
+  :root { --ink:#1f2328; --muted:#6b7280; --line:#e5e7eb; }
+  * { box-sizing: border-box; }
+  body {
+    margin:0; background:#f6f7f9; color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR",sans-serif;
+    -webkit-text-size-adjust:100%;
+  }
+  #toolbar {
+    position:sticky; top:0; z-index:10;
+    background:#ffffff; border-bottom:1px solid var(--line);
+    padding:12px 16px 14px;
+    -webkit-user-select:none; -moz-user-select:none; -ms-user-select:none; user-select:none;
+  }
+  #toolbar .wrap { max-width:760px; margin:0 auto; }
+  #toolbar .tag { font-size:12px; color:var(--muted); letter-spacing:.02em; }
+  #toolbar h1 { font-size:15px; margin:4px 0 8px; line-height:1.4; font-weight:700; }
+  #toolbar .how { font-size:13px; line-height:1.6; color:#374151; margin:0 0 10px; }
+  #toolbar .how b { color:#111827; }
+  #toolbar .btns { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  button {
+    font:inherit; font-size:13px; font-weight:600; cursor:pointer;
+    border:1px solid #d1d5db; background:#fff; color:#111827;
+    border-radius:8px; padding:8px 14px;
+  }
+  button.primary { background:#03c75a; border-color:#03c75a; color:#fff; }
+  button:active { transform:translateY(1px); }
+  #toolbar .note { font-size:12px; color:var(--muted); margin:8px 0 0; line-height:1.5; }
+  #toolbar .note b { color:#374151; }
+  main { padding:18px 16px 60px; }
+  #post {
+    max-width:720px; margin:0 auto; background:#fff; border:1px solid var(--line);
+    border-radius:12px; padding:28px 26px 10px;
+  }
+  #post p { font-size:16px; line-height:1.85; margin:0 0 18px; word-break:keep-all; }
+  #post h2 {
+    font-size:19px; line-height:1.45; font-weight:700;
+    margin:34px 0 14px; padding-top:6px; color:#111827;
+  }
+  #post p.b { margin:0 0 8px; padding-left:2px; }
+  #post p.num { margin:0 0 28px; }
+  #post p.gap { margin:0; line-height:1.2; font-size:16px; }
+  #post p.shot { margin:26px 0 8px; text-align:center; }
+  #post p.shot img { max-width:100%; height:auto; border-radius:6px; display:block; margin:0 auto; }
+  #post p.cap { font-size:14px; color:#6b7280; line-height:1.6; margin:0 0 26px; text-align:center; }
+  #post p.note { font-size:14px; color:#6b7280; line-height:1.75; }
+  #post p.url { font-size:14px; color:#2563eb; line-height:1.75; word-break:break-all; }
+  #post p.tags {
+    font-size:14px; line-height:1.9; color:#0b7a3b; margin:22px 0 24px;
+    padding-top:16px; border-top:1px dashed #d1d5db; word-break:keep-all;
+  }
+  #toast {
+    position:fixed; left:50%; bottom:26px; transform:translateX(-50%);
+    background:#111827; color:#fff; font-size:13px; padding:10px 16px; border-radius:999px;
+    opacity:0; pointer-events:none; transition:opacity .18s; z-index:30;
+    -webkit-user-select:none; user-select:none;
+  }
+  #toast.on { opacity:1; }
+  @media print { #toolbar, #toast { display:none; } body { background:#fff; } #post { border:0; } }
+</style>
+</head>
+<body>
+
+<div id="toolbar">
+  <div class="wrap">
+    <div class="tag">네이버 블로그 붙여넣기 · 2027년 대중교통 소득공제 40% 폐지 · 2026-12-23</div>
+    <h1>2027년 1월 1일부터 대중교통 소득공제 40% 폐지…신용 15%·체크 30%</h1>
+    <p class="how">
+      <b>1</b> <b>본문+태그 전체 복사</b> 버튼 &nbsp;→&nbsp; <b>2</b> 네이버 스마트에디터에서 <b>Cmd</b>+<b>V</b>
+      &nbsp;(버튼 없이 하려면 본문 클릭 후 <b>Cmd</b>+<b>A</b> → <b>Cmd</b>+<b>C</b>, Windows는 <b>Ctrl</b>)
+    </p>
+    <div class="btns">
+      <button class="primary" id="copyPost">본문+태그 전체 복사</button>
+      <button id="copyTitle">제목 복사</button>
+      <button id="copyTags">태그만 복사</button>
+    </div>
+    <p class="note">
+      본문 맨 끝 <b>#태그 30개</b>까지 함께 복사됩니다. 붙여넣은 뒤 태그 줄은 네이버 태그 입력칸에 넣고 본문에서는 지우면 됩니다.
+      이미지는 실제 PNG 주소로 들어가고, 위 안내·버튼은 복사되지 않습니다.
+    </p>
+  </div>
+</div>
+
+<main>
+<article id="post">
+<p>2027년 <strong>1월 1일</strong> 사용분부터 대중교통이용분에 적용되던 별도 <strong>40%</strong> 소득공제가 폐지됩니다. 그동안 출퇴근길 버스나 지하철 요금을 카드로 결제하면 연말정산에서 높은 공제율을 적용받을 수 있었지만, 조세특례제한법 개정으로 내년부터는 일반 결제수단별 공제율이 적용됩니다. 다만 당장 다가오는 2027년 초 연말정산(2026년 귀속)이 아니라 2028년 초 연말정산(2027년 사용분)부터 달라지는 만큼, 적용 시점과 바뀐 규정을 정확히 살펴보겠습니다.</p>
+<p class="shot"><img src="https://david7645.github.io/tax-calculator-kr/preview/transit-deduction-2027/img/transit-deduction-2027-01.png" alt="대표 인포그래픽: 2027년 대중교통 소득공제 40% 폐지 및 결제수단별 공제율·추가공제 한도 요약" width="1200" height="675" style="max-width:100%;height:auto"></p>
+<p class="cap">대표 인포그래픽: 2027년 대중교통 소득공제 40% 폐지 및 결제수단별 공제율·추가공제 한도 요약</p>
+<h2>법 개정 근거와 시행 일정</h2>
+<p>이번 개정은 <strong>2026년 12월 2일</strong> 국회 본회의를 통과하고 <strong>2026년 12월 22일</strong> 공포된 조세특례제한법 일부개정(<strong>법률 제22152호</strong>) 제126조의2(신용카드 등 사용금액에 대한 소득공제)에 근거합니다. 시행일은 <strong>2027년 1월 1일</strong>입니다.</p>
+<p class="shot"><img src="https://david7645.github.io/tax-calculator-kr/preview/transit-deduction-2027/img/transit-deduction-2027-03.png" alt="국가법령정보센터 조세특례제한법(시행 2027. 1. 1.) 제126조의2 조문 화면" width="1000" height="571" style="max-width:100%;height:auto"></p>
+<p class="cap">국가법령정보센터 조세특례제한법(시행 2027. 1. 1.) 제126조의2 조문 화면</p>
+<p class="note">※ 세부 기준은 향후 시행령 개정과 국세청의 2027년 안내를 통해 최종 확정될 예정입니다.</p>
+<p>공식 법령 출처:</p>
+<p class="url">https://www.law.go.kr</p>
+<h2>2027년부터 달라지는 대중교통 소득공제 내용</h2>
+<p>가장 큰 변화는 대중교통비에 대한 별도 <strong>40%</strong> 우대 공제율이 사라진다는 점입니다. 그렇다고 대중교통비가 소득공제 대상에서 완전히 빠지는 것은 아니며, 앞으로는 일반 사용분과 동일하게 결제수단별 공제율로 계산됩니다.</p>
+<p class="num">1. 결제수단별 공제율 적용: <strong>2027년 1월 1일</strong> 이후 사용분부터 대중교통비는 신용카드 <strong>15%</strong>, 체크카드·직불카드·기명식 선불카드·현금영수증 <strong>30%</strong> 공제율을 적용받습니다.</p>
+<p class="gap">&nbsp;</p>
+<p class="gap">&nbsp;</p>
+<p class="num">2. 추가공제 대상 제외 및 한도 축소: 추가공제 대상에서 대중교통이 빠지고 전통시장과 문화체육 사용분만 남게 됩니다. 이에 따라 추가공제 한도도 총급여 7천만원 이하는 <strong>300만원</strong>에서 <strong>200만원</strong>으로, 총급여 7천만원 초과는 <strong>200만원</strong>에서 <strong>100만원</strong>으로 줄어듭니다.</p>
+<p class="gap">&nbsp;</p>
+<p class="gap">&nbsp;</p>
+<p class="num">3. 문화체육 사용분 소득요건 폐지: 도서·신문·공연, 박물관·미술관, 영화관람료, 수영장·체력단련장 시설이용료 등 문화체육 사용분의 <strong>30%</strong> 공제에서 '총급여 7천만원 이하' 요건이 폐지됩니다. 이제 소득과 관계없이 <strong>30%</strong>가 적용되며 추가공제 대상에도 포함됩니다. 체육시설은 문화체육관광부장관이 지정한 사업자만 해당하고 개인강습비나 회원권 등은 제외되는 등 현행 요건은 그대로 유지됩니다.</p>
+<p class="note">※ 전통시장 <strong>40%</strong> 공제와 기본공제 한도는 변동이 없습니다. 기본공제 한도는 총급여 7천만원 이하 <strong>300만원</strong>(자녀 1명 <strong>350만원</strong>, 자녀 2명 이상 <strong>400만원</strong>), 총급여 7천만원 초과 <strong>250만원</strong>(자녀 1명 <strong>275만원</strong>, 자녀 2명 이상 <strong>300만원</strong>)입니다. 카드 소득공제 적용기한은 <strong>2028년 12월 31일</strong> 사용분까지입니다.</p>
+<p class="shot"><img src="https://david7645.github.io/tax-calculator-kr/preview/transit-deduction-2027/img/transit-deduction-2027-02.png" alt="국가법령정보센터 조세특례제한법 개정이유 화면(법률 제22152호, 제126조의2 대중교통이용분 별도 공제 미적용 문구)" width="1350" height="168" style="max-width:100%;height:auto"></p>
+<p class="cap">국가법령정보센터 조세특례제한법 개정이유 화면(법률 제22152호, 제126조의2 대중교통이용분 별도 공제 미적용 문구)</p>
+<h2>적용 시점: 연말정산 날짜가 아닌 '카드 사용승인일' 기준</h2>
+<p>제도가 바뀌는 기준은 연말정산을 진행하는 시점이 아니라 카드를 실제로 긁은 날(사용승인일)입니다.</p>
+<p class="b">· <strong>2026년 12월 31일</strong>까지 사용한 대중교통비: 종전처럼 <strong>40%</strong> 공제 적용 (2027년 초 연말정산 반영)</p>
+<p class="b">· <strong>2027년 1월 1일</strong> 이후 사용한 대중교통비: 새 규정 적용 (2028년 초 연말정산 반영)</p>
+<p class="shot"><img src="https://david7645.github.io/tax-calculator-kr/preview/transit-deduction-2027/img/transit-deduction-2027-04.png" alt="국세청 연말정산 종합 안내의 기존 대중교통이용분 40% 적용 화면" width="1000" height="212" style="max-width:100%;height:auto"></p>
+<p class="cap">국세청 연말정산 종합 안내의 기존 대중교통이용분 40% 적용 화면</p>
+<p>기존에 <strong>40%</strong> 공제가 적용되던 대중교통 대상은 다음과 같습니다.</p>
+<p class="b">· 노선버스(시내·광역·고속버스 등)</p>
+<p class="b">· 도시철도(지하철)</p>
+<p class="b">· 여객철도(KTX·SRT 포함)</p>
+<p class="b">· 내항 정기 여객선</p>
+<p class="note">※ 택시와 항공권은 원래 <strong>40%</strong> 공제 대상이 아니었으며, 하이패스와 도로통행료는 카드 소득공제 대상 자체에서 제외됩니다.</p>
+<p>국세청 연말정산 종합 안내:</p>
+<p class="url">https://www.nts.go.kr</p>
+<h2>대중교통비 소득공제액 얼마나 달라질까? (계산 예시)</h2>
+<p>총급여 <strong>5,000만원</strong>인 직장인이 대중교통비로 매달 <strong>10만원</strong>, 1년에 <strong>120만원</strong>을 사용한다고 가정해 보겠습니다. 기본공제 한도에 여유가 있다면 연도별 공제액은 아래와 같이 달라집니다.</p>
+<p class="b">· 2026년 사용분(<strong>40%</strong>): <strong>48만원</strong></p>
+<p class="b">· 2027년 사용분(신용카드 <strong>15%</strong>): <strong>18만원</strong></p>
+<p class="b">· 2027년 사용분(체크카드·현금영수증 <strong>30%</strong>): <strong>36만원</strong></p>
+<p class="note">※ 이 예시는 이해를 돕기 위해 가정에 따라 계산한 금액입니다. 만약 이미 기본공제 한도를 모두 채운 직장인이라면, 2027년부터 대중교통이 추가공제 대상에서 제외되므로 교통비로 인한 추가 공제를 받기 어렵습니다.</p>
+<h2>세제 지원 대신 '모두의카드' 재정 지원 확대</h2>
+<p>정부는 대중교통에 대한 세제 지원을 재정 지원으로 전환하는 방향을 선택했습니다. <strong>2026년 12월 2일</strong> 국회 본회의에서 확정된 내용에 따르면, <strong>2027년</strong> 모두의카드(옛 K-패스) 예산은 2026년 <strong>5,580억원</strong>에서 2027년 <strong>8,720억원</strong>으로 <strong>3,140억원</strong>(<strong>55%</strong>) 늘었습니다.</p>
+<p>청소년 유형 신설과 지방권 혜택 강화를 추진하고 있으나, 2027년 환급률이나 기준금액 같은 세부 기준은 아직 공고 전입니다.</p>
+<p>연말정산 전략을 세우실 때에는 내년부터 신용카드 대신 체크카드나 기명식 선불카드를 활용해 대중교통비 공제율을 높이는 방안을 고려해 보실 수 있습니다. 또한 추가공제 한도가 줄어드는 만큼 전통시장과 문화체육 사용분을 함께 챙기시고, 추후 발표될 모두의카드 세부 기준과 시행령 개정 안내도 꼼꼼히 확인해 보시기 바랍니다.</p>
+<h2>함께 보면 좋은 글</h2>
+<p>2026년 귀속 연말정산 신용카드·체크카드·현금영수증 소득공제율 및 자녀별 한도 최대 400만원 정리</p>
+<p class="url">https://myview64954.tistory.com/7</p>
+<p class="tags">#대중교통소득공제 #대중교통소득공제40폐지 #조세특례제한법개정 #2027년연말정산 #2026년귀속연말정산 #연말정산 #연말정산소득공제 #신용카드소득공제 #체크카드소득공제 #직불카드공제 #기명식선불카드 #현금영수증소득공제 #추가공제한도 #추가공제한도축소 #전통시장소득공제 #문화체육소득공제 #문화비소득공제 #체육시설소득공제 #모두의카드 #K패스 #대중교통비절약 #직장인연말정산 #절세팁 #생활정보 #국가법령정보센터 #국세청연말정산 #법률제22152호 #제126조의2 #카드소득공제 #세제개편</p>
+</article>
+</main>
+
+<div id="toast"></div>
+
+<script>
+(function () {
+  var post = document.getElementById('post');
+  var toastEl = document.getElementById('toast');
+  var timer = null;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('on');
+    clearTimeout(timer);
+    timer = setTimeout(function () { toastEl.classList.remove('on'); }, 3200);
+  }
+  function postHtml() { return '<div>' + post.innerHTML + '</div>'; }
+  function postText() { return post.innerText || post.textContent || ''; }
+
+  document.addEventListener('copy', function (e) {
+    var sel = window.getSelection();
+    if (!sel || sel.rangeCount === 0 || sel.isCollapsed) return;
+    var r = sel.getRangeAt(0);
+    if (!r.intersectsNode(post)) return;
+    if (post.contains(r.startContainer) && post.contains(r.endContainer)) return;
+    if (!e.clipboardData) return;
+    e.clipboardData.setData('text/html', postHtml());
+    e.clipboardData.setData('text/plain', postText());
+    e.preventDefault();
+    toast('본문+태그 30개를 복사했습니다. 네이버 블로그에 붙여넣으세요.');
+  });
+
+  function fallbackCopy(el) {
+    var r = document.createRange();
+    r.selectNodeContents(el);
+    var s = window.getSelection();
+    s.removeAllRanges();
+    s.addRange(r);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+    s.removeAllRanges();
+    return ok;
+  }
+
+  function copyRich(htmlStr, plainStr, okMsg) {
+    if (navigator.clipboard && window.ClipboardItem) {
+      try {
+        var item = new ClipboardItem({
+          'text/html': new Blob([htmlStr], { type: 'text/html' }),
+          'text/plain': new Blob([plainStr], { type: 'text/plain' })
+        });
+        navigator.clipboard.write([item]).then(function () {
+          toast(okMsg);
+        }).catch(function () {
+          if (fallbackCopy(post)) toast(okMsg);
+          else toast('복사가 막혔습니다. 본문을 직접 Cmd+A, Cmd+C 해 주세요.');
+        });
+        return;
+      } catch (err) { }
+    }
+    if (fallbackCopy(post)) toast(okMsg);
+    else toast('복사가 막혔습니다. 본문을 직접 Cmd+A, Cmd+C 해 주세요.');
+  }
+
+  function copyPlain(text, okMsg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { toast(okMsg); })
+        .catch(function () { toast('직접 복사해 주세요'); });
+      return;
+    }
+    var ta = document.createElement('textarea');
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); toast(okMsg); } catch (err) {}
+    document.body.removeChild(ta);
+  }
+
+  document.getElementById('copyPost').addEventListener('click', function () {
+    copyRich(postHtml(), postText(), '본문+태그 30개를 복사했습니다. 네이버 블로그에 붙여넣으세요.');
+  });
+
+  document.getElementById('copyTitle').addEventListener('click', function () {
+    copyPlain("2027년 1월 1일부터 대중교통 소득공제 40% 폐지…신용 15%·체크 30%", '제목을 복사했습니다.');
+  });
+
+  document.getElementById('copyTags').addEventListener('click', function () {
+    copyPlain("#대중교통소득공제 #대중교통소득공제40폐지 #조세특례제한법개정 #2027년연말정산 #2026년귀속연말정산 #연말정산 #연말정산소득공제 #신용카드소득공제 #체크카드소득공제 #직불카드공제 #기명식선불카드 #현금영수증소득공제 #추가공제한도 #추가공제한도축소 #전통시장소득공제 #문화체육소득공제 #문화비소득공제 #체육시설소득공제 #모두의카드 #K패스 #대중교통비절약 #직장인연말정산 #절세팁 #생활정보 #국가법령정보센터 #국세청연말정산 #법률제22152호 #제126조의2 #카드소득공제 #세제개편", '태그 30개를 복사했습니다. 태그 입력칸에 붙여넣으세요.');
+  });
+})();
+</script>
+</body>
+</html>
