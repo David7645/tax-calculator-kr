@@ -4,7 +4,7 @@
 빌드 없이 `index.html` 하나로 동작하며, 모든 계산은 브라우저 안에서만 이루어집니다.
 
 - 공개 주소: https://david7645.github.io/tax-calculator-kr/
-- 함께 제공하는 도구: [2027년 최저임금·주휴수당 계산기](https://david7645.github.io/tax-calculator-kr/tools/min-wage-2027/) · [퇴직금 계산기](https://david7645.github.io/tax-calculator-kr/tools/severance-pay/) · [실업급여(구직급여) 계산기](https://david7645.github.io/tax-calculator-kr/tools/unemployment-benefit/) · [2027년 연봉 실수령액 계산기](https://david7645.github.io/tax-calculator-kr/tools/net-salary-2027/) · [연차수당 계산기](https://david7645.github.io/tax-calculator-kr/tools/annual-leave/) · [부가가치세 계산기](https://david7645.github.io/tax-calculator-kr/tools/vat-calculator/)
+- 함께 제공하는 도구: [2027년 최저임금·주휴수당 계산기](https://david7645.github.io/tax-calculator-kr/tools/min-wage-2027/) · [퇴직금 계산기](https://david7645.github.io/tax-calculator-kr/tools/severance-pay/) · [실업급여(구직급여) 계산기](https://david7645.github.io/tax-calculator-kr/tools/unemployment-benefit/) · [2027년 연봉 실수령액 계산기](https://david7645.github.io/tax-calculator-kr/tools/net-salary-2027/) · [연차수당 계산기](https://david7645.github.io/tax-calculator-kr/tools/annual-leave/) · [부가가치세 계산기](https://david7645.github.io/tax-calculator-kr/tools/vat-calculator/) · [육아휴직 급여 계산기](https://david7645.github.io/tax-calculator-kr/tools/parental-leave-pay/)
 - 기준: 2026년 귀속 (연금계좌 600만/900만원 한도, 고향사랑기부 10만원 100% · 10~20만원 44% · 20만원 초과 16.5%, 특별재난지역 33%)
 - 문의·오류 제보: 저장소 이슈
 

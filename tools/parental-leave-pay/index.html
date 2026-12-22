@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>육아휴직 급여 계산기 2027 | 월별 지급액·6+6 부모육아휴직제·한부모</title>
+  <meta name="description" content="2027년 기준 육아휴직 급여 월별 지급액과 총액을 계산하세요. 일반, 6+6 부모육아휴직제(부부 합산 최대 4,000만원), 한부모 근로자 상한·하한 및 신청 기준을 한눈에 확인할 수 있습니다.">
+  <link rel="canonical" href="https://david7645.github.io/tax-calculator-kr/tools/parental-leave-pay/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="김도현">
+  <meta name="theme-color" content="#0f3d4c">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="육아휴직 급여 계산기">
+  <meta property="og:title" content="육아휴직 급여 계산기 2027 | 월별 지급액·6+6 부모육아휴직제·한부모">
+  <meta property="og:description" content="2027년 기준 육아휴직 급여 월별 지급액과 부부 합산 6+6 부모육아휴직제 금액을 간편하게 계산해 보세요.">
+  <meta property="og:url" content="https://david7645.github.io/tax-calculator-kr/tools/parental-leave-pay/">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    :root {
+      --primary: #0f3d4c;
+      --accent: #0d7a8a;
+      --bg: #ffffff;
+      --sub: #f6f9fb;
+      --border: #d7e2e8;
+      --text: #1e293b;
+      --muted: #526374;
+      --danger: #b42318;
+      --success: #067647;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(15, 61, 76, 0.06);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--sub);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", "맑은 고딕", sans-serif;
+      line-height: 1.65;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 16px 48px;
+    }
+
+    header.site-header {
+      background-color: var(--primary);
+      color: #ffffff;
+      padding: 14px 16px;
+      margin-bottom: 24px;
+    }
+
+    .header-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .brand {
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand:hover {
+      text-decoration: none;
+      opacity: 0.92;
+    }
+
+    .top-nav {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+    }
+
+    .top-nav a {
+      color: #e2eff3;
+    }
+
+    .top-nav a:hover {
+      color: #ffffff;
+    }
+
+    .hero {
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.75rem;
+      line-height: 1.3;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+    }
+
+    .lead {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-title {
+      margin: 0 0 16px;
+      font-size: 1.18rem;
+      color: var(--primary);
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .field {
+      margin-bottom: 16px;
+    }
+
+    .field:last-child {
+      margin-bottom: 0;
+    }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    select {
+      width: 100%;
+      padding: 11px 12px;
+      font-size: 1rem;
+      font-family: inherit;
+      color: var(--text);
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input[type="text"]:focus,
+    select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(13, 122, 138, 0.15);
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .chip {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--sub);
+      color: var(--primary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .chip:hover {
+      background: #e6f2f4;
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 11px 20px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: opacity 0.15s ease, background-color 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      flex: 1 1 160px;
+    }
+
+    .btn-primary:hover {
+      background: #144f62;
+    }
+
+    .btn-secondary {
+      background: var(--bg);
+      color: var(--muted);
+      border-color: var(--border);
+      flex: 0 1 120px;
+    }
+
+    .btn-secondary:hover {
+      background: var(--sub);
+      color: var(--text);
+    }
+
+    .result-box {
+      margin-top: 20px;
+      padding: 18px;
+      background: var(--sub);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .result-label {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .result-total {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .result-note {
+      margin: 6px 0 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .case-note {
+      margin: 12px 0 0;
+      padding: 12px 14px;
+      background: var(--bg);
+      border-left: 3px solid var(--accent);
+      border-radius: 4px;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .case-note:empty {
+      display: none;
+    }
+
+    .table-wrap {
+      margin-top: 14px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      text-align: right;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    th:first-child,
+    td:first-child {
+      text-align: left;
+    }
+
+    thead th {
+      background: #eef4f7;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .family-summary {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .mini-stat {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+
+    .mini-stat .k {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .mini-stat .v {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .family-total-wrap {
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .family-total-wrap .result-total {
+      color: var(--success);
+    }
+
+    .content-section {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-top: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .content-section h2 {
+      margin: 28px 0 12px;
+      font-size: 1.25rem;
+      color: var(--primary);
+      padding-bottom: 6px;
+      border-bottom: 2px solid #e6eff3;
+    }
+
+    .content-section h2:first-child {
+      margin-top: 0;
+    }
+
+    .content-section h3 {
+      margin: 18px 0 6px;
+      font-size: 1.02rem;
+      color: var(--primary);
+    }
+
+    .content-section p {
+      margin: 0 0 10px;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    .content-section ol,
+    .content-section ul {
+      margin: 0 0 12px;
+      padding-left: 20px;
+      font-size: 0.95rem;
+    }
+
+    .content-section li {
+      margin-bottom: 6px;
+    }
+
+    .example-box {
+      background: var(--sub);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin: 12px 0;
+      font-size: 0.92rem;
+    }
+
+    .example-box strong {
+      color: var(--primary);
+    }
+
+    .info-table td,
+    .info-table th {
+      text-align: left;
+      white-space: normal;
+    }
+
+    .disclaimer {
+      margin-top: 14px;
+      padding: 12px 14px;
+      background: #fdf4f3;
+      border: 1px solid #f2cfc9;
+      border-radius: 8px;
+      color: var(--danger);
+      font-size: 0.88rem;
+    }
+
+    .other-tools {
+      margin-top: 20px;
+      padding: 18px 22px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .other-tools h2 {
+      margin: 0 0 12px;
+      font-size: 1.05rem;
+      color: var(--primary);
+    }
+
+    .tool-links {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 10px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .tool-links a {
+      display: block;
+      padding: 10px 12px;
+      background: var(--sub);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .tool-links a:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    @media (max-width: 640px) {
+      h1 {
+        font-size: 1.45rem;
+      }
+
+      .card,
+      .content-section {
+        padding: 18px 14px;
+      }
+
+      .grid-2,
+      .family-summary {
+        grid-template-columns: 1fr;
+      }
+
+      .result-total {
+        font-size: 1.65rem;
+      }
+
+      th, td {
+        padding: 8px 9px;
+        font-size: 0.86rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="https://david7645.github.io/tax-calculator-kr/">세금·급여 계산기</a>
+      <nav class="top-nav" aria-label="주요 계산기 메뉴">
+        <a href="/tools/net-salary-2027/">연봉 실수령액</a>
+        <a href="/tools/unemployment-benefit/">실업급여 계산기</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1>육아휴직 급여 계산기 2027</h1>
+      <p class="lead">월 통상임금과 휴직 기간을 입력하면 일반·6+6 부모육아휴직제·한부모 기준 월별 지급액과 부부 합산 금액을 바로 계산합니다.</p>
+    </section>
+
+    <section class="card" aria-labelledby="card1-title">
+      <h2 class="card-title" id="card1-title">내 육아휴직 급여 월별 계산</h2>
+
+      <div class="field">
+        <label for="monthlyWage">월 통상임금(원)</label>
+        <input type="text" id="monthlyWage" inputmode="numeric" value="3,000,000" placeholder="예: 3,000,000">
+        <div class="chips" id="wageChips" aria-label="월 통상임금 빠른 선택">
+          <button type="button" class="chip" data-val="2000000">200만</button>
+          <button type="button" class="chip" data-val="2500000">250만</button>
+          <button type="button" class="chip" data-val="3000000">300만</button>
+          <button type="button" class="chip" data-val="4500000">450만</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="leaveMonths">총 휴직 기간</label>
+          <select id="leaveMonths">
+            <option value="1">1개월</option>
+            <option value="2">2개월</option>
+            <option value="3">3개월</option>
+            <option value="4">4개월</option>
+            <option value="5">5개월</option>
+            <option value="6">6개월</option>
+            <option value="7">7개월</option>
+            <option value="8">8개월</option>
+            <option value="9">9개월</option>
+            <option value="10">10개월</option>
+            <option value="11">11개월</option>
+            <option value="12" selected>12개월</option>
+            <option value="13">13개월</option>
+            <option value="14">14개월</option>
+            <option value="15">15개월</option>
+            <option value="16">16개월</option>
+            <option value="17">17개월</option>
+            <option value="18">18개월</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="caseType">적용 유형</label>
+          <select id="caseType">
+            <option value="normal" selected>일반 (기본)</option>
+            <option value="both6">6+6 부모육아휴직제 (생후 18개월 내 부모 모두 휴직)</option>
+            <option value="single">한부모 근로자</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field" id="bothWrap" style="display:none;">
+        <label for="bothMonths">부모가 함께 육아휴직한 기간(각각)</label>
+        <select id="bothMonths">
+          <option value="1">부모 각각 1개월</option>
+          <option value="2">부모 각각 2개월</option>
+          <option value="3">부모 각각 3개월</option>
+          <option value="4">부모 각각 4개월</option>
+          <option value="5">부모 각각 5개월</option>
+          <option value="6" selected>부모 각각 6개월</option>
+        </select>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn btn-primary" id="calcBtn">계산하기</button>
+        <button type="button" class="btn btn-secondary" id="resetBtn">초기화</button>
+      </div>
+
+      <div class="result-box" aria-live="polite">
+        <div class="result-label">예상 총 지급액</div>
+        <div class="result-total" id="resTotal">0원</div>
+        <p class="result-note" id="resTotalNote"></p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>월차</th>
+                <th>지급률</th>
+                <th>월 상한</th>
+                <th>월 지급액</th>
+              </tr>
+            </thead>
+            <tbody id="resTable"></tbody>
+          </table>
+        </div>
+        <p class="case-note" id="resCaseNote"></p>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="card2-title">
+      <h2 class="card-title" id="card2-title">부부 합산 6+6 부모육아휴직제</h2>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="momWage">엄마 월 통상임금(원)</label>
+          <input type="text" id="momWage" inputmode="numeric" value="3,000,000" placeholder="예: 3,000,000">
+        </div>
+        <div class="field">
+          <label for="dadWage">아빠 월 통상임금(원)</label>
+          <input type="text" id="dadWage" inputmode="numeric" value="3,000,000" placeholder="예: 3,000,000">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="familyMonths">부모 각각 사용 기간</label>
+        <select id="familyMonths">
+          <option value="1">부모 각각 1개월</option>
+          <option value="2">부모 각각 2개월</option>
+          <option value="3">부모 각각 3개월</option>
+          <option value="4">부모 각각 4개월</option>
+          <option value="5">부모 각각 5개월</option>
+          <option value="6" selected>부모 각각 6개월</option>
+        </select>
+      </div>
+
+      <div class="result-box" aria-live="polite">
+        <div class="family-summary">
+          <div class="mini-stat">
+            <div class="k">엄마 합계</div>
+            <div class="v" id="resMomTotal">0원</div>
+          </div>
+          <div class="mini-stat">
+            <div class="k">아빠 합계</div>
+            <div class="v" id="resDadTotal">0원</div>
+          </div>
+        </div>
+        <div class="family-total-wrap">
+          <div class="result-label">부부 합계</div>
+          <div class="result-total" id="resFamilyTotal">0원</div>
+          <p class="result-note" id="resFamilyNote"></p>
+        </div>
+      </div>
+    </section>
+
+    <article class="content-section">
+      <h2>육아휴직 급여 계산기 사용법</h2>
+      <ol>
+        <li>카드 1에서 <strong>월 통상임금(원)</strong>을 입력하거나 200만·250만·300만·450만 빠른 선택 칩을 누릅니다.</li>
+        <li><strong>총 휴직 기간</strong>(1개월~18개월)을 선택합니다.</li>
+        <li><strong>적용 유형</strong>에서 일반, 6+6 부모육아휴직제, 한부모 근로자 중 본인에게 맞는 항목을 고릅니다. 6+6 선택 시 부모가 함께 휴직한 기간(각각 1~6개월)을 추가로 지정할 수 있습니다.</li>
+        <li>입력값이 바뀔 때마다 예상 총 지급액과 월별 지급액 표가 즉시 갱신됩니다.</li>
+        <li>맞벌이 부부의 6+6 부모육아휴직제 합산 금액은 아래 카드 2에서 엄마·아빠 월 통상임금과 사용 기간을 입력해 확인합니다.</li>
+      </ol>
+
+      <h2>2027년 육아휴직 급여 상한·하한 기준표</h2>
+      <div class="table-wrap">
+        <table class="info-table">
+          <thead>
+            <tr>
+              <th>휴직 기간</th>
+              <th>지급률</th>
+              <th>월 상한</th>
+              <th>월 하한</th>
+              <th>근거</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1~3개월</td>
+              <td>100%</td>
+              <td>250만원</td>
+              <td>70만원</td>
+              <td>고용보험법 시행령 제95조 제1항 제1호</td>
+            </tr>
+            <tr>
+              <td>4~6개월</td>
+              <td>100%</td>
+              <td>200만원</td>
+              <td>70만원</td>
+              <td>고용보험법 시행령 제95조 제1항 제2호</td>
+            </tr>
+            <tr>
+              <td>7개월~종료</td>
+              <td>80%</td>
+              <td>160만원</td>
+              <td>70만원</td>
+              <td>고용보험법 시행령 제95조 제1항 제3호</td>
+            </tr>
+            <tr>
+              <td>한부모 1~3개월</td>
+              <td>100%</td>
+              <td>300만원</td>
+              <td>70만원</td>
+              <td>고용보험법 시행령 제95조의3 제3항 제1호</td>
+            </tr>
+            <tr>
+              <td>한부모 4~6개월</td>
+              <td>100%</td>
+              <td>200만원</td>
+              <td>70만원</td>
+              <td>고용보험법 시행령 제95조의3 제3항 제2호</td>
+            </tr>
+            <tr>
+              <td>한부모 7개월~종료</td>
+              <td>80%</td>
+              <td>160만원</td>
+              <td>70만원</td>
+              <td>고용보험법 시행령 제95조의3 제3항 제3호</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="example-box">
+        <p><strong>계산 예시 ① 월 통상임금 300만원·12개월(일반):</strong> 1~3개월 250만원×3=750만원, 4~6개월 200만원×3=600만원, 7~12개월 160만원×6=960만원 → <strong>합계 2,310만원</strong></p>
+        <p style="margin-bottom:0;"><strong>계산 예시 ② 월 통상임금 180만원·12개월(일반):</strong> 1~6개월 180만원×6=1,080만원, 7~12개월 144만원×6=864만원 → <strong>합계 1,944만원</strong></p>
+      </div>
+
+      <h2>6+6 부모육아휴직제 월 상한</h2>
+      <div class="table-wrap">
+        <table class="info-table">
+          <thead>
+            <tr>
+              <th>부모 각각 사용 기간</th>
+              <th>월 상한</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1개월</td><td>250만원</td></tr>
+            <tr><td>2개월</td><td>250만원</td></tr>
+            <tr><td>3개월</td><td>300만원</td></tr>
+            <tr><td>4개월</td><td>350만원</td></tr>
+            <tr><td>5개월</td><td>400만원</td></tr>
+            <tr><td>6개월</td><td>450만원</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>통상임금 100%, 월 하한 70만원이 적용되며 7개월부터는 통상임금 80%·월 상한 160만원이 적용됩니다. 부모가 각각 6개월을 사용하고 통상임금이 월 450만원 이상이면 한 사람당 250+250+300+350+400+450=<strong>2,000만원</strong>, 부부 합계 <strong>4,000만원</strong>을 받을 수 있습니다. 같은 자녀에 대해 자녀 출생 후 18개월이 될 때까지 부모가 모두 육아휴직을 하면 되고(동시 사용이 아니어도 됨), 2026.8.18. 개정으로 임신 중 태아도 자녀로 보고 임신 중 육아휴직을 한 경우도 포함됩니다.</p>
+
+      <h2>한부모 근로자 육아휴직 급여</h2>
+      <p>한부모 근로자는 1~3개월 통상임금 100%·월 상한 300만원, 4~6개월 100%·월 상한 200만원, 7개월부터 통상임금 80%·월 상한 160만원이 적용되며 모든 구간의 월 하한은 70만원입니다(고용보험법 시행령 제95조의3 제3항).</p>
+
+      <h2>육아휴직 기간과 신청 자격·방법</h2>
+      <ul>
+        <li><strong>대상 자녀:</strong> 만 8세 이하 또는 초등학교 2학년 이하 자녀</li>
+        <li><strong>기간:</strong> 부모 각각 1년이며, 부모가 모두 각 3개월 이상 사용·한부모·장애아동 부모는 6개월 추가로 최대 1년 6개월(남녀고용평등법 제19조 제2항)</li>
+        <li><strong>분할 사용:</strong> 육아휴직은 3회 분할 사용 가능(제19조의4)</li>
+        <li><strong>단기 육아휴직:</strong> 1년에 1회 1주 또는 2주(제19조 제6항·제7항, 2026.8.20. 시행)이고, 사용 기간은 육아휴직 기간에 포함</li>
+        <li><strong>자격 요건:</strong> 고용보험 피보험 단위기간 180일 이상(고용보험법 제70조 제1항), 육아휴직 30일 이상 부여(단기 육아휴직은 7일 이상)</li>
+        <li><strong>신청 시기·방법:</strong> 육아휴직을 시작한 날 이후 1개월부터 육아휴직이 끝난 날 이후 12개월 이내(제70조 제2항). 고용24 온라인, 관할 고용센터 방문 또는 우편으로 신청하며 급여는 매월 단위로 신청·지급</li>
+      </ul>
+
+      <h2>일할 계산·사후지급금 폐지·통상임금</h2>
+      <ul>
+        <li><strong>일할 계산:</strong> 한 달을 채우지 못한 달은 그 달에 휴직한 일수에 비례하여 계산합니다(시행령 제95조 제3항). 월 중간에 시작하거나 종료하면 그 달 지급액이 적어집니다.</li>
+        <li><strong>분할 합산:</strong> 분할 사용 시 각 휴직기간을 합산한 기간을 기준으로 지급률과 상한을 산정합니다(제95조 제2항).</li>
+        <li><strong>사후지급금 폐지:</strong> 복직 후 25%를 지급하던 사후지급금 규정은 2024.12.24. 개정으로 삭제되어 2025.1.1. 이후 휴직기간부터 매달 전액 지급됩니다.</li>
+        <li><strong>통상임금:</strong> 휴직 시작일 기준 월 통상임금을 적용하며, 성과급·연장수당 등 매월 변동되는 항목은 제외됩니다.</li>
+      </ul>
+
+      <h2>2027년 변경 사항</h2>
+      <ul>
+        <li>육아휴직 급여 상한·하한은 250만·200만·160만원, 하한 70만원 그대로입니다. 2026.12.22. 기준 상한을 바꾸는 개정은 공포 전이며, 시행 중인 고용보험법 시행령(대통령령 제36588호, 2026.9.18. 시행) 기준입니다.</li>
+        <li>2027년 6월 시행 예정인 고용보험 미적용자 육아수당: 1인당 총 150만원(정부안 기준 월 50만원×3개월), 0세 자녀를 둔 여성(출산 전년도 소득 240만원 이상), 고용보험 가입 노무제공자·예술인은 남녀 모두 대상이며 2027년 예산은 93억원(6,100명)+23억원(1,500명)입니다. 세부 기준과 신청 방법은 2027년 사업 공고를 확인해야 합니다.</li>
+        <li>고용보험 실업급여 보험료율 1.8%→2.0%(노사 각 0.1%p) 시행령 개정안은 2026.9.22. 입법예고 후 2026.12.22. 기준 공포 전입니다.</li>
+      </ul>
+
+      <h2>자주 묻는 질문</h2>
+      <h3>2027년 육아휴직 급여 월 상한은 얼마인가요?</h3>
+      <p>일반 기준 1~3개월 월 250만원(통상임금 100%), 4~6개월 월 200만원(100%), 7개월 이후 월 160만원(80%)이며 모든 구간의 월 하한은 70만원입니다.</p>
+
+      <h3>6+6 부모육아휴직제는 어떤 조건일 때 받나요?</h3>
+      <p>같은 자녀에 대해 자녀 출생 후 18개월이 될 때까지 부모가 모두 육아휴직을 하면 첫 6개월 상한이 상향됩니다. 2026.8.18. 개정으로 임신 중 태아도 자녀로 보아 임신 중 육아휴직을 한 경우도 포함됩니다.</p>
+
+      <h3>부모가 동시에 쉬지 않고 순차적으로 써도 6+6이 적용되나요?</h3>
+      <p>네, 동시 사용이 아니어도 자녀 출생 후 18개월 이내에 부모가 모두 육아휴직을 사용하면 적용됩니다.</p>
+
+      <h3>한부모 근로자는 얼마를 받나요?</h3>
+      <p>1~3개월은 통상임금 100%(월 상한 300만원), 4~6개월은 100%(월 상한 200만원), 7개월부터는 80%(월 상한 160만원)이며 하한은 월 70만원입니다.</p>
+
+      <h3>사후지급금 25%는 아직 있나요?</h3>
+      <p>아니요. 사후지급금 규정은 2024.12.24. 개정으로 삭제되어 2025.1.1. 이후 휴직기간부터 매달 전액 지급됩니다.</p>
+
+      <h3>육아휴직 급여 신청 기한은 언제까지인가요?</h3>
+      <p>육아휴직을 시작한 날 이후 1개월부터 육아휴직이 끝난 날 이후 12개월 이내에 신청해야 합니다(고용보험법 제70조 제2항).</p>
+
+      <h3>육아휴직을 나누어 쓸 수 있나요?</h3>
+      <p>네, 육아휴직은 3회 분할하여 사용할 수 있으며 분할 사용 시 각 기간을 합산해 급여를 계산합니다.</p>
+
+      <h3>단기 육아휴직이란 무엇인가요?</h3>
+      <p>1년에 1회 1주 또는 2주 단위로 사용할 수 있는 제도로(2026.8.20. 시행), 단기 육아휴직 기간은 전체 육아휴직 기간에 포함되며 급여는 7일 이상 부여 시 신청할 수 있습니다.</p>
+
+      <h3>월 중간에 휴직을 시작하면 급여는 어떻게 되나요?</h3>
+      <p>한 달을 채우지 못한 달은 그 달에 휴직한 일수에 비례하여 일할 계산되므로 월 지급액이 적어집니다.</p>
+
+      <h3>육아휴직 급여에 소득세가 붙나요?</h3>
+      <p>고용보험법에 따라 받는 육아휴직 급여는 소득세법 제12조 제3호 마목에 따라 비과세됩니다(국세청 상담사례).</p>
+
+      <h3>육아휴직 급여는 언제 어디서 신청하나요?</h3>
+      <p>고용24 온라인, 관할 고용센터 방문 또는 우편으로 매월 신청할 수 있으며 문의는 고용노동부 고객상담센터 1350에서 가능합니다.</p>
+
+      <h2>출처 및 면책</h2>
+      <ul>
+        <li>고용보험법 제70조(법률 제21699호, 2026.11.27. 시행)</li>
+        <li>고용보험법 시행령 제95조·제95조의3(대통령령 제36588호, 2026.9.18. 시행)</li>
+        <li>남녀고용평등과 일·가정 양립 지원에 관한 법률 제19조·제19조의4(법률 제21700호, 2026.11.27. 시행)</li>
+        <li>소득세법 제12조 제3호 마목</li>
+        <li>고용노동부 2027년도 예산 국회 의결 보도참고자료(2026.12.3.)·정책브리핑(2026.12.10.)</li>
+        <li>고용산재보험료징수법 시행령 일부개정령안 입법예고(고용노동부공고 제2026-450호, 2026.9.22.)</li>
+        <li>정부24·고용24 안내</li>
+      </ul>
+      <div class="disclaimer">참고용 계산이며 확정 지급액은 고용센터 심사로 정해집니다. 실제 지급액은 고용24와 관할 고용센터에서 확인하세요. 기준 2026.12.22.</div>
+    </article>
+
+    <nav class="other-tools" aria-label="다른 계산기">
+      <h2>다른 계산기</h2>
+      <ul class="tool-links">
+        <li><a href="/tools/net-salary-2027/">2027년 연봉 실수령액 계산기</a></li>
+        <li><a href="/tools/min-wage-2027/">2027년 최저임금·주휴수당 계산기</a></li>
+        <li><a href="/tools/unemployment-benefit/">실업급여 계산기</a></li>
+        <li><a href="/tools/annual-leave/">연차수당 계산기</a></li>
+        <li><a href="/tools/severance-pay/">퇴직금 계산기</a></li>
+        <li><a href="/tools/vat-calculator/">부가가치세 계산기</a></li>
+      </ul>
+    </nav>
+  </main>
+
+  <script>
+    (function () {
+      var BOTH6_CAPS = [2500000, 2500000, 3000000, 3500000, 4000000, 4500000];
+      var CASE_LABELS = {
+        normal: "일반",
+        both6: "6+6 부모육아휴직제",
+        single: "한부모"
+      };
+
+      var monthlyWageEl = document.getElementById("monthlyWage");
+      var leaveMonthsEl = document.getElementById("leaveMonths");
+      var caseTypeEl = document.getElementById("caseType");
+      var bothWrapEl = document.getElementById("bothWrap");
+      var bothMonthsEl = document.getElementById("bothMonths");
+      var wageChipsEl = document.getElementById("wageChips");
+
+      var resTotalEl = document.getElementById("resTotal");
+      var resTotalNoteEl = document.getElementById("resTotalNote");
+      var resTableEl = document.getElementById("resTable");
+      var resCaseNoteEl = document.getElementById("resCaseNote");
+
+      var momWageEl = document.getElementById("momWage");
+      var dadWageEl = document.getElementById("dadWage");
+      var familyMonthsEl = document.getElementById("familyMonths");
+      var resMomTotalEl = document.getElementById("resMomTotal");
+      var resDadTotalEl = document.getElementById("resDadTotal");
+      var resFamilyTotalEl = document.getElementById("resFamilyTotal");
+      var resFamilyNoteEl = document.getElementById("resFamilyNote");
+
+      var calcBtn = document.getElementById("calcBtn");
+      var resetBtn = document.getElementById("resetBtn");
+
+      function parseWon(str) {
+        if (str === null || str === undefined) return NaN;
+        var cleaned = String(str).replace(/[,\s원]/g, "");
+        if (!/^\d+$/.test(cleaned)) return NaN;
+        var num = parseInt(cleaned, 10);
+        return num > 0 ? num : NaN;
+      }
+
+      function formatCommaInput(el) {
+        var digits = el.value.replace(/[^\d]/g, "");
+        if (!digits) {
+          el.value = "";
+          return;
+        }
+        el.value = parseInt(digits, 10).toLocaleString("ko-KR");
+      }
+
+      function formatMan(won) {
+        return Math.round(won / 10000) + "만원";
+      }
+
+      function monthlyPay(wage, m, caseType, bothMonths) {
+        var ratePct = (m >= 7) ? 80 : 100;
+        var candidate = ratePct === 100 ? wage : Math.floor(wage * 80 / 100);
+        var cap = 1600000;
+
+        if (caseType === "normal") {
+          cap = m <= 3 ? 2500000 : (m <= 6 ? 2000000 : 1600000);
+        } else if (caseType === "single") {
+          cap = m <= 3 ? 3000000 : (m <= 6 ? 2000000 : 1600000);
+        } else if (caseType === "both6") {
+          if (m <= 6 && m <= bothMonths) {
+            cap = BOTH6_CAPS[m - 1];
+          } else if (m <= 6 && m > bothMonths) {
+            cap = 2000000;
+          } else {
+            cap = 1600000;
+          }
+        }
+
+        var pay = Math.min(candidate, cap);
+        if (pay < 700000) pay = 700000;
+        return { month: m, ratePct: ratePct, cap: cap, pay: pay };
+      }
+
+      function compute(wage, months, caseType, bothMonths) {
+        var rows = [];
+        var total = 0;
+        for (var m = 1; m <= months; m++) {
+          var row = monthlyPay(wage, m, caseType, bothMonths);
+          rows.push(row);
+          total += row.pay;
+        }
+        return { rows: rows, total: total };
+      }
+
+      function calculateCard1() {
+        var caseType = caseTypeEl.value;
+        var months = parseInt(leaveMonthsEl.value, 10);
+        var bothMonths = parseInt(bothMonthsEl.value, 10);
+        bothWrapEl.style.display = (caseType === "both6") ? "" : "none";
+
+        var wage = parseWon(monthlyWageEl.value);
+        if (isNaN(wage)) {
+          resTotalEl.textContent = "0원";
+          resTotalNoteEl.textContent = "월 통상임금을 입력해 주세요.";
+          resTableEl.innerHTML = "";
+          resCaseNoteEl.textContent = "";
+          return;
+        }
+
+        var result = compute(wage, months, caseType, bothMonths);
+        resTotalEl.textContent = result.total.toLocaleString("ko-KR") + "원";
+        resTotalNoteEl.textContent = months + "개월 기준 · 월 통상임금 " + wage.toLocaleString("ko-KR") + "원 · " + CASE_LABELS[caseType];
+
+        var html = "";
+        for (var i = 0; i < result.rows.length; i++) {
+          var r = result.rows[i];
+          html += "<tr><td>" + r.month + "개월차</td><td>" + r.ratePct + "%</td><td>" + r.cap.toLocaleString("ko-KR") + "원</td><td>" + r.pay.toLocaleString("ko-KR") + "원</td></tr>";
+        }
+        resTableEl.innerHTML = html;
+
+        if (caseType === "normal") {
+          resCaseNoteEl.textContent = "일반 육아휴직 급여는 1~3개월 통상임금 100%(월 상한 250만원), 4~6개월 100%(월 상한 200만원), 7개월부터 통상임금 80%(월 상한 160만원)이고, 모든 구간의 월 하한은 70만원입니다(고용보험법 시행령 제95조).";
+        } else if (caseType === "both6") {
+          var capList = BOTH6_CAPS.slice(0, bothMonths).map(formatMan).join("·");
+          resCaseNoteEl.textContent = "6+6 부모육아휴직제는 자녀 출생 후 18개월이 될 때까지 부모가 모두 육아휴직을 할 때 첫 6개월 상한을 올려 주는 제도입니다(고용보험법 시행령 제95조의3). 부모가 각각 " + bothMonths + "개월 함께 휴직하면 1개월차부터 " + capList + " 상한이 적용되고, 함께 휴직하지 않은 나머지 6개월 이내 구간은 월 200만원, 7개월부터는 통상임금 80%(월 상한 160만원)가 적용됩니다. 하한은 월 70만원입니다.";
+        } else {
+          resCaseNoteEl.textContent = "한부모 근로자는 1~3개월 통상임금 100%(월 상한 300만원), 4~6개월 100%(월 상한 200만원), 7개월부터 통상임금 80%(월 상한 160만원)가 적용되고, 하한은 월 70만원입니다(고용보험법 시행령 제95조의3 제3항).";
+        }
+      }
+
+      function calculateCard2() {
+        var momWage = parseWon(momWageEl.value);
+        var dadWage = parseWon(dadWageEl.value);
+        var familyMonths = parseInt(familyMonthsEl.value, 10);
+
+        if (isNaN(momWage) || isNaN(dadWage)) {
+          resMomTotalEl.textContent = "0원";
+          resDadTotalEl.textContent = "0원";
+          resFamilyTotalEl.textContent = "0원";
+          resFamilyNoteEl.textContent = "월 통상임금을 입력해 주세요.";
+          return;
+        }
+
+        var mom = compute(momWage, familyMonths, "both6", familyMonths).total;
+        var dad = compute(dadWage, familyMonths, "both6", familyMonths).total;
+        var capSum = 0;
+        for (var i = 0; i < familyMonths; i++) {
+          capSum += BOTH6_CAPS[i];
+        }
+
+        resMomTotalEl.textContent = mom.toLocaleString("ko-KR") + "원";
+        resDadTotalEl.textContent = dad.toLocaleString("ko-KR") + "원";
+        resFamilyTotalEl.textContent = (mom + dad).toLocaleString("ko-KR") + "원";
+        resFamilyNoteEl.textContent = "자녀 출생 후 18개월이 될 때까지 부모가 모두 육아휴직을 하면(동시 사용이 아니어도 됨) 부모 각각 " + familyMonths + "개월까지 위 상한이 적용됩니다. 두 사람 합계 상한은 각 통상임금이 높을 때 " + (capSum * 2).toLocaleString("ko-KR") + "원입니다.";
+      }
+
+      function calculateAll() {
+        calculateCard1();
+        calculateCard2();
+      }
+
+      monthlyWageEl.addEventListener("input", function () {
+        formatCommaInput(monthlyWageEl);
+        calculateAll();
+      });
+      momWageEl.addEventListener("input", function () {
+        formatCommaInput(momWageEl);
+        calculateAll();
+      });
+      dadWageEl.addEventListener("input", function () {
+        formatCommaInput(dadWageEl);
+        calculateAll();
+      });
+
+      leaveMonthsEl.addEventListener("change", calculateAll);
+      caseTypeEl.addEventListener("change", calculateAll);
+      bothMonthsEl.addEventListener("change", calculateAll);
+      familyMonthsEl.addEventListener("change", calculateAll);
+
+      wageChipsEl.addEventListener("click", function (e) {
+        var btn = e.target.closest("button[data-val]");
+        if (!btn) return;
+        var val = parseInt(btn.getAttribute("data-val"), 10);
+        monthlyWageEl.value = val.toLocaleString("ko-KR");
+        calculateAll();
+      });
+
+      calcBtn.addEventListener("click", calculateAll);
+
+      resetBtn.addEventListener("click", function () {
+        monthlyWageEl.value = "3,000,000";
+        leaveMonthsEl.value = "12";
+        caseTypeEl.value = "normal";
+        bothMonthsEl.value = "6";
+        momWageEl.value = "3,000,000";
+        dadWageEl.value = "3,000,000";
+        familyMonthsEl.value = "6";
+        calculateAll();
+      });
+
+      calculateAll();
+    })();
+  </script>
+</body>
+</html>
