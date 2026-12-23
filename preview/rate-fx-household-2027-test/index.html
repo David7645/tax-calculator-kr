@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>금리·환율 동시 변동 구간, 가계 대출과 고정비 점검 체크리스트</title>
+<style>
+body{max-width:740px;margin:0 auto;padding:24px 18px 60px;font-family:-apple-system,BlinkMacSystemFont,"Noto Sans KR",sans-serif;line-height:1.85;color:#111827;}
+.bar{position:sticky;top:0;background:#fff;padding:10px 0 12px;border-bottom:1px solid #e5e7eb;display:flex;gap:8px;flex-wrap:wrap;z-index:10;}
+button{background:#111827;color:#fff;border:none;border-radius:8px;padding:9px 14px;font-weight:700;cursor:pointer;font-size:13px;}
+button.sec{background:#2563eb;}
+.badge{font-size:12px;color:#2563eb;font-weight:700;margin-bottom:6px;}
+#post-title{font-size:24px;line-height:1.35;margin:12px 0 18px;}
+.tags{margin-top:28px;color:#2563eb;font-size:14px;line-height:1.8;}
+</style>
+</head>
+<body>
+<div class="bar">
+  <button onclick="copyText('post-title')">제목 복사</button>
+  <button class="sec" onclick="copyText('copy-body')">본문+태그 복사</button>
+</div>
+<div class="badge">saeyou · 시사 경제 · 표 0개 / base64 없음</div>
+<h1 id="post-title">금리·환율 동시 변동 구간, 가계 대출과 고정비 점검 체크리스트</h1>
+<div id="copy-body">
+<p><strong>금리와 환율</strong>이 함께 출렁이는 시기에는 뉴스 헤드라인보다 <strong>우리 집 고정비에 미치는 실제 경로</strong>를 나눠서 보는 것이 중요합니다.</p>
+
+<p><strong>1. 변동금리 대출은 이자 산식과 갱신 주기를 확인하세요.</strong><br>주담대나 신용대출의 금리 재산정 주기가 3개월·6개월인지에 따라 체감 시차가 크게 달라집니다. 중도상환수수료 면제 조건과 함께 갈아타기 실익을 비교해 볼 시점입니다.</p>
+
+<br>
+
+<p><strong>2. 환율은 에너지·수입 식료품·해외여행비로 이어집니다.</strong><br>환율 상승이 길어지면 장바구니 물가와 해외 결제 비용이 먼저 반응합니다. 겨울철 해외여행이나 직구 계획이 있다면 분할 환전과 결제 수단 수수료를 함께 확인하세요.</p>
+
+<br>
+
+<p><strong>3. 공식 통계와 공지를 기준으로 판단하세요.</strong><br>기준금리 결정과 경제 전망 원문은 <a href="https://www.bok.or.kr" target="_blank">한국은행</a> 및 <a href="https://www.korea.kr" target="_blank">대한민국 정책브리핑</a>에서 직접 확인할 수 있습니다.</p>
+
+<br>
+
+<p>※ 짧은 메모: 전망을 맞히려 애쓰기보다, 금리·환율이 어느 쪽으로 움직여도 버틸 수 있게 고정비와 현금흐름을 먼저 정리해 두는 편이 훨씬 든든합니다.</p>
+<p class="tags">#시사경제 #기준금리 #환율전망 #가계대출 #변동금리 #고정비점검 #주택담보대출 #대출갈아타기 #환율상승 #장바구니물가 #한국은행 #정책브리핑 #경제뉴스정리 #재테크뉴스 #금리변동 #해외여행환전 #소비점검 #현금흐름 #경제브리핑 #2027경제 #거시경제 #금리인하 #금리동결 #가계경제 #금융체크리스트</p>
+</div>
+<script>
+function copyText(id){
+  const el = document.getElementById(id);
+  const range = document.createRange();
+  range.selectNodeContents(el);
+  const sel = window.getSelection();
+  sel.removeAllRanges();
+  sel.addRange(range);
+  document.execCommand('copy');
+  sel.removeAllRanges();
+  alert(id==='post-title' ? '제목을 복사했어요!' : '본문+태그를 복사했어요!');
+}
+</script>
+</body>
+</html>
