@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>자녀세액공제 계산기 2027 | 1명 25만원·2명 55만원·출산·입양 세액공제</title>
+  <meta name="description" content="2026년 귀속 연말정산(2027년 정산) 자녀세액공제 계산기. 자녀 수별 기본공제(1명 25만원·2명 55만원·3명 이상 1명당 40만원 추가), 출산·입양 세액공제, 지방소득세 포함 절감액, 출생연도별 대상 여부를 한 번에 확인하세요.">
+  <link rel="canonical" href="https://david7645.github.io/tax-calculator-kr/tools/child-tax-credit/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="김도현">
+  <meta name="theme-color" content="#0f3d4c">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="자녀세액공제 계산기">
+  <meta property="og:title" content="자녀세액공제 계산기 2027 | 1명 25만원·2명 55만원·출산·입양 세액공제">
+  <meta property="og:description" content="2026년 귀속 연말정산 자녀세액공제, 출산·입양 세액공제, 지방소득세 포함 절감액, 출생연도별 대상 여부를 간편하게 계산하세요.">
+  <meta property="og:url" content="https://david7645.github.io/tax-calculator-kr/tools/child-tax-credit/">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    :root {
+      --primary: #0f3d4c;
+      --accent: #0d7a8a;
+      --bg: #ffffff;
+      --sub: #f6f9fb;
+      --border: #d7e2e8;
+      --text: #1e293b;
+      --muted: #526374;
+      --danger: #b42318;
+      --success: #067647;
+      --danger-bg: #fef3f2;
+      --success-bg: #ecfdf3;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", "Segoe UI", Roboto, sans-serif;
+      background-color: var(--sub);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    header.site-header {
+      background-color: var(--primary);
+      color: #ffffff;
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .nav-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+    }
+
+    .site-brand {
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+
+    .site-brand:hover {
+      text-decoration: none;
+      opacity: 0.9;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .nav-chip {
+      display: inline-block;
+      color: #e6f3f6;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: background 0.15s ease;
+    }
+
+    .nav-chip:hover {
+      background: rgba(255, 255, 255, 0.2);
+      text-decoration: none;
+    }
+
+    main {
+      padding: 28px 0 48px;
+    }
+
+    .hero {
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: 1.85rem;
+      line-height: 1.28;
+      color: var(--primary);
+      letter-spacing: -0.03em;
+    }
+
+    .lead {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .card {
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 6px rgba(15, 61, 76, 0.04);
+    }
+
+    .card-title {
+      margin: 0 0 16px;
+      font-size: 1.2rem;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #e6f3f6;
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    .help {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    select,
+    input[type="text"] {
+      width: 100%;
+      padding: 11px 12px;
+      font-size: 1rem;
+      font-family: inherit;
+      color: var(--text);
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    select:focus,
+    input[type="text"]:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(13, 122, 138, 0.15);
+    }
+
+    .check-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: var(--sub);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .check-item label {
+      font-weight: 500;
+      font-size: 0.95rem;
+      cursor: pointer;
+      margin: 0;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 600;
+      padding: 11px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: #165164;
+    }
+
+    .btn-secondary {
+      background-color: var(--bg);
+      color: var(--primary);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--sub);
+    }
+
+    .result-box {
+      margin-top: 20px;
+      background: var(--sub);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .result-stat {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .result-stat.highlight {
+      border-color: var(--accent);
+      background: #f0f9fa;
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    .stat-value {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+      word-break: break-word;
+    }
+
+    .result-stat.highlight .stat-value {
+      color: var(--accent);
+    }
+
+    .result-rows {
+      display: grid;
+      gap: 8px;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      font-size: 0.94rem;
+    }
+
+    .result-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .result-row .lbl {
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .result-row .val {
+      font-weight: 700;
+      color: var(--text);
+      text-align: right;
+    }
+
+    .result-note {
+      margin: 12px 0 0;
+      padding: 10px 12px;
+      background: var(--bg);
+      border-left: 3px solid var(--accent);
+      border-radius: 4px;
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+
+    .cap-note {
+      margin: 8px 0 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .verdict-wrap {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .verdict-pill {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .verdict-pill.is-ok {
+      color: var(--success);
+      background-color: var(--success-bg);
+      border: 1px solid #a6f4c5;
+    }
+
+    .verdict-pill.is-no {
+      color: var(--danger);
+      background-color: var(--danger-bg);
+      border: 1px solid #fecdca;
+    }
+
+    .seo-section h2 {
+      margin: 0 0 12px;
+      font-size: 1.25rem;
+      color: var(--primary);
+    }
+
+    .seo-section h3 {
+      margin: 20px 0 8px;
+      font-size: 1.05rem;
+      color: var(--primary);
+    }
+
+    .seo-section ul {
+      margin: 8px 0 12px;
+      padding-left: 20px;
+    }
+
+    .seo-section li {
+      margin-bottom: 6px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 12px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      background: var(--bg);
+    }
+
+    th,
+    td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    th {
+      background: var(--sub);
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .footer-links {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .link-card {
+      display: block;
+      background: var(--sub);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      color: var(--primary);
+      font-weight: 700;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .link-card:hover {
+      border-color: var(--accent);
+      background: #eef7f9;
+      text-decoration: none;
+    }
+
+    .link-card span {
+      display: block;
+      font-weight: 400;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 20px 0 36px;
+      color: var(--muted);
+      font-size: 0.85rem;
+      text-align: center;
+    }
+
+    @media (max-width: 680px) {
+      h1 {
+        font-size: 1.5rem;
+      }
+
+      .card {
+        padding: 16px;
+      }
+
+      .result-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-links {
+        grid-template-columns: 1fr;
+      }
+
+      .stat-value {
+        font-size: 1.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="site-brand" href="https://david7645.github.io/tax-calculator-kr/tools/child-tax-credit/">자녀세액공제 계산기</a>
+      <nav class="nav-links" aria-label="다른 계산기">
+        <a class="nav-chip" href="https://david7645.github.io/tax-calculator-kr/">연말정산 절세 계산기</a>
+        <a class="nav-chip" href="https://david7645.github.io/tax-calculator-kr/tools/parental-leave-pay/">육아휴직 급여 계산기</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>자녀세액공제 계산기 2027</h1>
+      <p class="lead">2026년 귀속 연말정산(2027년 1~2월 정산) 기준 ① 자녀 수별 기본공제 ② 출산·입양 세액공제 ③ 지방소득세 포함 절감액 ④ 출생연도별 자녀세액공제 대상 여부를 바로 계산합니다.</p>
+    </section>
+
+    <section class="card" aria-labelledby="card1-title">
+      <h2 class="card-title" id="card1-title"><span class="badge">카드 1</span> 2026년 귀속 자녀세액공제 계산</h2>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="eligibleChildren">자녀세액공제 대상 자녀 수</label>
+          <select id="eligibleChildren">
+            <option value="0">0명</option>
+            <option value="1">1명</option>
+            <option value="2" selected>2명</option>
+            <option value="3">3명</option>
+            <option value="4">4명</option>
+            <option value="5">5명</option>
+            <option value="6">6명</option>
+          </select>
+          <p class="help">2026년 귀속 대상은 2016년생 이하(2017년생 제외), 기본공제 대상(20세 이하).</p>
+        </div>
+
+        <div class="check-group">
+          <div class="check-item">
+            <input type="checkbox" id="birthFirst">
+            <label for="birthFirst">2026년 출산·입양 자녀가 첫째 (30만원)</label>
+          </div>
+          <div class="check-item">
+            <input type="checkbox" id="birthSecond">
+            <label for="birthSecond">2026년 출산·입양 자녀가 둘째 (50만원)</label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="birthThird">2026년 출산·입양 자녀 중 셋째 이상 (1명당 70만원)</label>
+          <select id="birthThird">
+            <option value="0" selected>0명</option>
+            <option value="1">1명</option>
+            <option value="2">2명</option>
+            <option value="3">3명</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="taxBefore">산출세액 (선택 — 입력하면 공제 한도 반영)</label>
+          <input type="text" id="taxBefore" inputmode="numeric" value="" placeholder="예: 1,500,000">
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" id="calcBtn" class="btn-primary">계산하기</button>
+        <button type="button" id="resetBtn" class="btn-secondary">초기화</button>
+      </div>
+
+      <div class="result-box" aria-live="polite">
+        <div class="result-grid">
+          <div class="result-stat">
+            <div class="stat-label">자녀세액공제 합계</div>
+            <div class="stat-value" id="resTotal">550,000원</div>
+          </div>
+          <div class="result-stat">
+            <div class="stat-label">실제 적용 공제액</div>
+            <div class="stat-value" id="resApplied">550,000원</div>
+          </div>
+          <div class="result-stat highlight">
+            <div class="stat-label">지방소득세 포함 절감액</div>
+            <div class="stat-value" id="resSaving">605,000원</div>
+          </div>
+        </div>
+
+        <div class="result-rows">
+          <div class="result-row">
+            <span class="lbl">자녀 수별 기본공제액</span>
+            <span class="val" id="resBase">550,000원</span>
+          </div>
+          <div class="result-row">
+            <span class="lbl">계산 근거</span>
+            <span class="val" id="resBaseDetail">자녀 2명 → 연 55만원</span>
+          </div>
+          <div class="result-row">
+            <span class="lbl">출산·입양 세액공제액</span>
+            <span class="val" id="resBirth">0원</span>
+          </div>
+        </div>
+
+        <p class="result-note" id="resNote">자녀 2명 기준 · 출산·입양 공제 없음</p>
+        <p class="cap-note" id="resCapNote">산출세액을 입력하면 공제 한도(산출세액 한도)를 반영합니다.</p>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="card2-title">
+      <h2 class="card-title" id="card2-title"><span class="badge">카드 2</span> 출생연도별 자녀세액공제 대상 확인</h2>
+
+      <div class="field">
+        <label for="birthYear">자녀 출생연도 선택</label>
+        <select id="birthYear"></select>
+      </div>
+
+      <div class="result-box" aria-live="polite">
+        <div class="verdict-wrap">
+          <span class="stat-label" style="margin:0;">2026년 귀속 여부:</span>
+          <span id="resYearVerdict" class="verdict-pill is-ok">대상</span>
+        </div>
+        <p id="resYearNote" style="margin:0; font-size:0.95rem;"></p>
+      </div>
+    </section>
+
+    <section class="card seo-section" aria-labelledby="info-title">
+      <h2 id="info-title">2026년 귀속 자녀세액공제 기준 및 안내</h2>
+      <ul>
+        <li>기준: 2026년 귀속 연말정산(2027년 1~2월 정산). 근거: 소득세법 제59조의2(자녀세액공제), 부칙(법률 제21548호, 2026.4.21.) 제2조, 소득세법 일부개정법률(법률 제22151호, 2026.12.22. 공포, 2027.1.1. 시행) 부칙 제21조.</li>
+        <li>자녀세액공제 기본: 1명 25만원 / 2명 55만원 / 3명 이상 55만원 + 2명 초과 1명당 40만원(3명 95만원, 4명 135만원, 5명 175만원).</li>
+        <li>대상 나이: 2026년 귀속 9세 이상(2016.12.31. 이전 출생, 2017년생 제외) → 2027년 귀속 10세 이상 → 2028년 11세 이상 → 2029년 12세 이상 → 2030년부터 13세 이상.</li>
+        <li>출산·입양 세액공제: 2026년에 출산하거나 입양 신고한 공제대상자녀가 첫째 30만원·둘째 50만원·셋째 이상 70만원. 2026년 귀속까지 적용되며 2027.1.1.부터 삭제(2026.12.31.까지 출산·입양 신고분은 종전 규정).</li>
+        <li>순서는 나이 순이 아니라 출산·입양 신고 순서(가족관계등록부 기준). 쌍둥이는 각각의 순서를 따릅니다(예: 자녀 1명 있는 집에 쌍둥이 → 둘째 50만원 + 셋째 70만원).</li>
+        <li>지방소득세 포함 절감액 = 자녀세액공제 × 1.1 (지방소득세는 소득세의 10%). 공제 한도는 산출세액.</li>
+        <li>맞벌이 부부는 자녀를 기본공제받는 한 사람만 자녀세액공제를 받습니다.</li>
+        <li>2027년 이후 출산·입양은 출산·입양 세액공제가 폐지되어 아이맞이지원금 등으로 전환됩니다.</li>
+      </ul>
+
+      <h3>자녀 수별 기본 세액공제 표</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>대상 자녀 수</th>
+              <th>자녀세액공제(국세)</th>
+              <th>지방소득세 포함(×1.1)</th>
+              <th>계산 기준</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1명</td>
+              <td>250,000원</td>
+              <td>275,000원</td>
+              <td>연 25만원</td>
+            </tr>
+            <tr>
+              <td>2명</td>
+              <td>550,000원</td>
+              <td>605,000원</td>
+              <td>연 55만원</td>
+            </tr>
+            <tr>
+              <td>3명</td>
+              <td>950,000원</td>
+              <td>1,045,000원</td>
+              <td>55만원 + 40만원×1</td>
+            </tr>
+            <tr>
+              <td>4명</td>
+              <td>1,350,000원</td>
+              <td>1,485,000원</td>
+              <td>55만원 + 40만원×2</td>
+            </tr>
+            <tr>
+              <td>5명</td>
+              <td>1,750,000원</td>
+              <td>1,925,000원</td>
+              <td>55만원 + 40만원×3</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>연도별 자녀세액공제 대상 나이 변화</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>귀속 연도</th>
+              <th>대상 나이 기준</th>
+              <th>비고</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>2026년 귀속</td>
+              <td>9세 이상 (2016.12.31. 이전 출생)</td>
+              <td>2017년생 제외, 20세 이하 기본공제 대상</td>
+            </tr>
+            <tr>
+              <td>2027년 귀속</td>
+              <td>10세 이상</td>
+              <td>2016년생까지 대상</td>
+            </tr>
+            <tr>
+              <td>2028년 귀속</td>
+              <td>11세 이상</td>
+              <td>단계적 상향</td>
+            </tr>
+            <tr>
+              <td>2029년 귀속</td>
+              <td>12세 이상</td>
+              <td>단계적 상향</td>
+            </tr>
+            <tr>
+              <td>2030년 이후</td>
+              <td>13세 이상</td>
+              <td>최종 기준 적용</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="other-tools-title">
+      <h2 class="card-title" id="other-tools-title">다른 계산기</h2>
+      <div class="footer-links">
+        <a class="link-card" href="https://david7645.github.io/tax-calculator-kr/">
+          연말정산 절세 계산기
+          <span>연말정산 주요 공제 항목과 예상 환급·절세액을 확인합니다.</span>
+        </a>
+        <a class="link-card" href="https://david7645.github.io/tax-calculator-kr/tools/parental-leave-pay/">
+          육아휴직 급여 계산기
+          <span>육아휴직 기간별 예상 급여와 수령액을 계산합니다.</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      자녀세액공제 계산기 2027 · 본 계산기는 참고용 시뮬레이션 도구이며 실제 세액은 국세청 연말정산 결과에 따라 달라질 수 있습니다.
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const eligibleChildrenEl = document.getElementById('eligibleChildren');
+      const birthFirstEl = document.getElementById('birthFirst');
+      const birthSecondEl = document.getElementById('birthSecond');
+      const birthThirdEl = document.getElementById('birthThird');
+      const taxBeforeEl = document.getElementById('taxBefore');
+      const birthYearEl = document.getElementById('birthYear');
+      const calcBtn = document.getElementById('calcBtn');
+      const resetBtn = document.getElementById('resetBtn');
+
+      const resBaseEl = document.getElementById('resBase');
+      const resBaseDetailEl = document.getElementById('resBaseDetail');
+      const resBirthEl = document.getElementById('resBirth');
+      const resTotalEl = document.getElementById('resTotal');
+      const resAppliedEl = document.getElementById('resApplied');
+      const resSavingEl = document.getElementById('resSaving');
+      const resNoteEl = document.getElementById('resNote');
+      const resCapNoteEl = document.getElementById('resCapNote');
+
+      const resYearVerdictEl = document.getElementById('resYearVerdict');
+      const resYearNoteEl = document.getElementById('resYearNote');
+
+      for (let y = 2000; y <= 2026; y++) {
+        const opt = document.createElement('option');
+        opt.value = String(y);
+        opt.textContent = y + '년생';
+        if (y === 2015) opt.selected = true;
+        birthYearEl.appendChild(opt);
+      }
+
+      function parseWon(str) {
+        const cleaned = String(str).replace(/[,\s원]/g, '');
+        if (!cleaned || !/^\d+$/.test(cleaned)) return NaN;
+        return parseInt(cleaned, 10);
+      }
+
+      function formatWon(num) {
+        return Number(num).toLocaleString('ko-KR') + '원';
+      }
+
+      function baseChildCredit(count) {
+        if (count <= 0) return 0;
+        if (count === 1) return 250000;
+        if (count === 2) return 550000;
+        return 550000 + 400000 * (count - 2);
+      }
+
+      function birthCredit(first, second, thirdCount) {
+        return (first ? 300000 : 0) + (second ? 500000 : 0) + thirdCount * 700000;
+      }
+
+      function computeCredit(eligibleChildren, birthFirst, birthSecond, birthThird, taxBeforeStr) {
+        const base = baseChildCredit(eligibleChildren);
+        const birth = birthCredit(birthFirst, birthSecond, birthThird);
+        const total = base + birth;
+        const taxBefore = parseWon(taxBeforeStr);
+        const applied = (taxBeforeStr.trim() !== '' && !isNaN(taxBefore) && taxBefore >= 0)
+          ? Math.min(total, taxBefore)
+          : total;
+        const saving = Math.floor(applied * 1.1);
+        return { base, birth, total, applied, saving };
+      }
+
+      function getBaseDetail(count) {
+        if (count <= 0) return '대상 자녀 없음';
+        if (count === 1) return '자녀 1명 → 연 25만원';
+        if (count === 2) return '자녀 2명 → 연 55만원';
+        const extra = count - 2;
+        const totalMan = (550000 + 400000 * extra) / 10000;
+        return `자녀 ${count}명 → 55만원 + 40만원×${extra} = ${totalMan}만원`;
+      }
+
+      function getNote(count, first, second, thirdCount) {
+        const parts = [];
+        if (first) parts.push('첫째 30만원');
+        if (second) parts.push('둘째 50만원');
+        if (thirdCount > 0) parts.push(`셋째 이상 ${thirdCount}명`);
+        const birthText = parts.length > 0 ? `출산·입양 공제(${parts.join(', ')})` : '출산·입양 공제 없음';
+        return `자녀 ${count}명 기준 · ${birthText}`;
+      }
+
+      function formatInputComma(input) {
+        const raw = input.value;
+        const digits = raw.replace(/[^\d]/g, '');
+        if (!digits) {
+          input.value = raw.trim() === '' ? '' : raw;
+          return;
+        }
+        if (/^[\d,\s원]+$/.test(raw)) {
+          input.value = Number(digits).toLocaleString('ko-KR');
+        }
+      }
+
+      function updateCreditUI() {
+        const eligibleChildren = parseInt(eligibleChildrenEl.value, 10) || 0;
+        const birthFirst = birthFirstEl.checked;
+        const birthSecond = birthSecondEl.checked;
+        const birthThird = parseInt(birthThirdEl.value, 10) || 0;
+        const taxBeforeStr = taxBeforeEl.value;
+
+        const result = computeCredit(eligibleChildren, birthFirst, birthSecond, birthThird, taxBeforeStr);
+        const parsedTax = parseWon(taxBeforeStr);
+
+        resBaseEl.textContent = formatWon(result.base);
+        resBaseDetailEl.textContent = getBaseDetail(eligibleChildren);
+        resBirthEl.textContent = formatWon(result.birth);
+        resTotalEl.textContent = formatWon(result.total);
+        resAppliedEl.textContent = formatWon(result.applied);
+        resSavingEl.textContent = formatWon(result.saving);
+        resNoteEl.textContent = getNote(eligibleChildren, birthFirst, birthSecond, birthThird);
+
+        if (taxBeforeStr.trim() === '') {
+          resCapNoteEl.textContent = '산출세액을 입력하면 공제 한도(산출세액 한도)를 반영합니다.';
+        } else if (isNaN(parsedTax)) {
+          resCapNoteEl.textContent = '산출세액은 숫자로 입력해 주세요.';
+        } else if (result.applied < result.total) {
+          resCapNoteEl.textContent = `산출세액 한도로 실제 적용 공제액이 ${formatWon(result.applied)}으로 제한됩니다.`;
+        } else {
+          resCapNoteEl.textContent = '산출세액 한도 내로 전액 적용됩니다.';
+        }
+      }
+
+      function birthYearStatus(year) {
+        if (year >= 2006 && year <= 2016) {
+          return {
+            verdict: '대상',
+            note: '2026년 귀속 자녀세액공제 대상입니다(9세 이상·20세 이하). 2027년 귀속 기준(10세 이상)도 대상입니다.'
+          };
+        }
+        if (year === 2017) {
+          return {
+            verdict: '대상 아님',
+            note: '2017년생은 소득세법 부칙 제2조 제3항에 따라 2026년 귀속 경과기준(9세 이상)에서 제외됩니다.'
+          };
+        }
+        if (year >= 2018 && year <= 2026) {
+          return {
+            verdict: '대상 아님',
+            note: '2026년 귀속 기준(9세 이상)에 미달합니다. 2027년 귀속은 10세 이상(2016년생까지)이 대상입니다.'
+          };
+        }
+        return {
+          verdict: '대상 아님',
+          note: '20세 초과로 기본공제 대상(2006.1.1. 이후 출생)이 아닙니다.'
+        };
+      }
+
+      function updateBirthYearUI() {
+        const year = parseInt(birthYearEl.value, 10);
+        const status = birthYearStatus(year);
+        resYearVerdictEl.textContent = status.verdict;
+        resYearVerdictEl.className = 'verdict-pill ' + (status.verdict === '대상' ? 'is-ok' : 'is-no');
+        resYearNoteEl.textContent = status.note;
+      }
+
+      eligibleChildrenEl.addEventListener('change', updateCreditUI);
+      birthFirstEl.addEventListener('change', updateCreditUI);
+      birthSecondEl.addEventListener('change', updateCreditUI);
+      birthThirdEl.addEventListener('change', updateCreditUI);
+      taxBeforeEl.addEventListener('input', function () {
+        formatInputComma(taxBeforeEl);
+        updateCreditUI();
+      });
+      taxBeforeEl.addEventListener('change', updateCreditUI);
+      calcBtn.addEventListener('click', updateCreditUI);
+
+      birthYearEl.addEventListener('change', updateBirthYearUI);
+
+      resetBtn.addEventListener('click', function () {
+        eligibleChildrenEl.value = '2';
+        birthFirstEl.checked = false;
+        birthSecondEl.checked = false;
+        birthThirdEl.value = '0';
+        taxBeforeEl.value = '';
+        birthYearEl.value = '2015';
+        updateCreditUI();
+        updateBirthYearUI();
+      });
+
+      updateCreditUI();
+      updateBirthYearUI();
+    })();
+  </script>
+</body>
+</html>
