@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>4대보험 계산기 2027 | 국민연금 10%·건강보험 7.19%·장기요양 0.9994% 월 부담액</title>
+  <meta name="description" content="2027년 1월분 기준 국민연금 10%, 건강보험 7.19%, 장기요양 0.9994%, 고용보험 1.8% 적용 4대보험 계산기. 근로자·사업주 부담액, 총 인건비, 2026년 대비 차액을 계산합니다.">
+  <link rel="canonical" href="https://david7645.github.io/tax-calculator-kr/tools/social-insurance-2027/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="김도현">
+  <meta name="theme-color" content="#0f3d4c">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="4대보험 계산기">
+  <meta property="og:title" content="4대보험 계산기 2027 | 국민연금 10%·건강보험 7.19%·장기요양 0.9994% 월 부담액">
+  <meta property="og:description" content="2027년 1월분 기준 4대보험료 근로자·사업주 부담액, 총 인건비, 2026년 대비 근로자 부담 증가액을 계산하는 정적 웹 도구.">
+  <meta property="og:url" content="https://david7645.github.io/tax-calculator-kr/tools/social-insurance-2027/">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    :root {
+      --primary: #0f3d4c;
+      --accent: #0d7a8a;
+      --bg: #ffffff;
+      --sub: #f6f9fb;
+      --border: #d7e2e8;
+      --text: #1e293b;
+      --muted: #526374;
+      --danger: #b42318;
+      --success: #067647;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Segoe UI", Roboto, sans-serif; line-height: 1.55; }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header { border-bottom: 1px solid var(--border); background: var(--sub); }
+    .nav-wrap { max-width: 920px; margin: 0 auto; padding: 12px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .brand { font-weight: 700; font-size: 16px; color: var(--primary); }
+    nav { display: flex; flex-wrap: wrap; gap: 12px; font-size: 14px; }
+    main { max-width: 920px; margin: 0 auto; padding: 24px 16px 48px; }
+    h1 { margin: 0 0 8px; font-size: 28px; color: var(--primary); letter-spacing: -0.02em; }
+    .lead { margin: 0 0 20px; color: var(--muted); font-size: 15px; }
+    .card { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 18px; box-shadow: 0 1px 2px rgba(15, 61, 76, 0.04); }
+    .card h2 { margin: 0 0 14px; font-size: 18px; color: var(--primary); }
+    .grid-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label { font-size: 13px; font-weight: 600; color: var(--text); }
+    .field input, .field select { width: 100%; padding: 10px 12px; font-size: 15px; border: 1px solid var(--border); border-radius: 8px; background: #fff; color: var(--text); }
+    .field input:focus, .field select:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    button { padding: 10px 18px; font-size: 14px; font-weight: 600; border-radius: 8px; border: 1px solid var(--primary); cursor: pointer; }
+    #calcBtn { background: var(--primary); color: #fff; }
+    #calcBtn:hover { background: var(--accent); border-color: var(--accent); }
+    #resetBtn { background: var(--sub); color: var(--primary); border-color: var(--border); }
+    #resetBtn:hover { background: #e8eff3; }
+    .warn { margin-top: 12px; color: var(--danger); font-size: 14px; font-weight: 600; min-height: 20px; }
+    .results-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
+    .res-box { background: var(--sub); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+    .res-box h3 { margin: 0 0 10px; font-size: 15px; color: var(--primary); }
+    .row { display: flex; justify-content: space-between; align-items: baseline; padding: 5px 0; border-bottom: 1px dashed var(--border); font-size: 14px; gap: 8px; }
+    .row:last-child { border-bottom: none; }
+    .row.total { margin-top: 6px; padding-top: 10px; border-top: 2px solid var(--primary); border-bottom: none; font-weight: 700; font-size: 16px; color: var(--primary); }
+    .big-num { font-size: 20px; font-weight: 700; color: var(--primary); }
+    .note { margin-top: 12px; font-size: 13px; color: var(--muted); white-space: pre-line; background: var(--sub); padding: 10px 12px; border-radius: 8px; }
+    .compare-summary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .kpi { background: var(--sub); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
+    .kpi .k-label { font-size: 12px; color: var(--muted); }
+    .kpi .k-val { font-size: 18px; font-weight: 700; color: var(--primary); margin-top: 2px; }
+    .kpi .k-val.diff { color: var(--danger); }
+    .kpi .k-val.zero { color: var(--success); }
+    .table-wrap { overflow-x: auto; margin: 10px 0 18px; border: 1px solid var(--border); border-radius: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 540px; }
+    th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { background: var(--sub); color: var(--primary); font-weight: 700; }
+    td.num, th.num { text-align: right; }
+    .seo-section h2 { font-size: 20px; color: var(--primary); margin: 26px 0 10px; }
+    .seo-section h3 { font-size: 16px; color: var(--accent); margin: 18px 0 8px; }
+    .info-list { margin: 0 0 16px; padding-left: 18px; font-size: 14px; color: var(--text); }
+    .info-list li { margin-bottom: 6px; }
+    .chip-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .chip { display: inline-block; padding: 7px 12px; border-radius: 999px; background: var(--sub); border: 1px solid var(--border); font-size: 13px; font-weight: 600; color: var(--primary); }
+    .chip:hover { border-color: var(--accent); text-decoration: none; }
+    footer { border-top: 1px solid var(--border); background: var(--sub); padding: 20px 16px; font-size: 13px; color: var(--muted); }
+    .footer-wrap { max-width: 920px; margin: 0 auto; }
+    @media (max-width: 680px) {
+      .grid-form, .results-grid { grid-template-columns: 1fr; }
+      .compare-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      h1 { font-size: 23px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="https://david7645.github.io/tax-calculator-kr/tools/social-insurance-2027/">4대보험 계산기</a>
+      <nav aria-label="주요 계산기">
+        <a href="https://david7645.github.io/tax-calculator-kr/">연말정산 절세 계산기</a>
+        <a href="https://david7645.github.io/tax-calculator-kr/tools/net-salary-2027/">연봉 실수령액 계산기</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1>4대보험 계산기 2027</h1>
+    <p class="lead">2027년 1월분부터 적용되는 국민연금 10%·건강보험 7.19% 동결·장기요양 0.9994%(건강보험료의 13.90%)·고용보험 1.8% 기준으로 근로자 부담, 사업주 부담(산재 포함), 총 인건비, 2026년 대비 증가액을 계산합니다.</p>
+
+    <section class="card" aria-labelledby="card1-title">
+      <h2 id="card1-title">2027년 4대보험료 계산</h2>
+      <div class="grid-form">
+        <div class="field">
+          <label for="salary">월 보수(세전, 비과세 제외)</label>
+          <input type="text" id="salary" inputmode="numeric" value="3,000,000" placeholder="예: 3,000,000">
+        </div>
+        <div class="field">
+          <label for="companySize">사업장 규모(고용안정·직업능력개발 요율)</label>
+          <select id="companySize">
+            <option value="under150" selected>150명 미만 (0.25%)</option>
+            <option value="priority">150명 이상 우선지원대상기업 (0.45%)</option>
+            <option value="mid">150명 이상 1,000명 미만 (0.65%)</option>
+            <option value="large">1,000명 이상·국가·지방자치단체 (0.85%)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="industry">업종(산재보험료율, 출퇴근재해 0.06% 포함)</label>
+          <select id="industry">
+            <option value="185.6">석탄광업 및 채석업 (18.56%)</option>
+            <option value="57.6">석회석·금속·비금속·기타광업 (5.76%)</option>
+            <option value="16.6">식료품 제조업 (1.66%)</option>
+            <option value="11.6">섬유 및 섬유제품 제조업 (1.16%)</option>
+            <option value="20.6">목재 및 종이제품 제조업 (2.06%)</option>
+            <option value="9.6">출판·인쇄·제본업 (0.96%)</option>
+            <option value="13.6">화학 및 고무제품 제조업 (1.36%)</option>
+            <option value="7.6">의약품·화장품·연탄·석유제품 제조업 (0.76%)</option>
+            <option value="13.6">기계기구·금속·비금속광물제품 제조업 (1.36%)</option>
+            <option value="10.6">금속제련업 (1.06%)</option>
+            <option value="6.6">전기기계기구·정밀기구·전자제품 제조업 (0.66%)</option>
+            <option value="24.6">선박건조 및 수리업 (2.46%)</option>
+            <option value="12.6">수제품 및 기타제품 제조업 (1.26%)</option>
+            <option value="7.6">전기·가스·증기·수도사업 (0.76%)</option>
+            <option value="35.6">건설업 (3.56%)</option>
+            <option value="8.6">철도·항공·창고·운수관련서비스업 (0.86%)</option>
+            <option value="18.6">육상 및 수상운수업 (1.86%)</option>
+            <option value="9.6">통신업 (0.96%)</option>
+            <option value="58.6">임업 (5.86%)</option>
+            <option value="27.6">어업 (2.76%)</option>
+            <option value="20.6">농업 (2.06%)</option>
+            <option value="8.6">시설관리 및 사업지원 서비스업 (0.86%)</option>
+            <option value="8.6" selected>기타의 각종사업 (0.86%)</option>
+            <option value="6.6">전문·보건·교육·여가관련 서비스업 (0.66%)</option>
+            <option value="8.6">도소매·음식·숙박업 (0.86%)</option>
+            <option value="7.6">부동산 및 임대업 (0.76%)</option>
+            <option value="9.6">국가 및 지방자치단체의 사업 (0.96%)</option>
+            <option value="5.6">금융 및 보험업 (0.56%)</option>
+            <option value="14.6">해외파견자 (1.46%)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="injRate">산재보험료율 직접 입력(1,000분율, 선택)</label>
+          <input type="text" id="injRate" inputmode="decimal" value="" placeholder="비우면 업종 선택값 사용">
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="button" id="calcBtn">계산하기</button>
+        <button type="button" id="resetBtn">초기화</button>
+      </div>
+
+      <div id="resWarn" class="warn" aria-live="polite"></div>
+
+      <div class="results-grid" aria-live="polite">
+        <div class="res-box">
+          <h3>근로자 부담 (월)</h3>
+          <div class="row"><span>국민연금 (근로자)</span><strong id="resNpsEmp">—</strong></div>
+          <div class="row"><span>건강보험 (근로자)</span><strong id="resHealthEmp">—</strong></div>
+          <div class="row"><span>장기요양 (근로자)</span><strong id="resLtciEmp">—</strong></div>
+          <div class="row"><span>고용보험 (근로자)</span><strong id="resEiEmp">—</strong></div>
+          <div class="row total"><span>근로자 부담 합계</span><span class="big-num" id="resEmpTotal">—</span></div>
+          <div class="row"><span>근로자 부담 합계 연간(×12)</span><strong id="resEmpTotalYear">—</strong></div>
+        </div>
+
+        <div class="res-box">
+          <h3>사업주 부담 (월) 및 총 인건비</h3>
+          <div class="row"><span>국민연금 (사업주)</span><strong id="resNpsEmpr">—</strong></div>
+          <div class="row"><span>건강보험 (사업주)</span><strong id="resHealthEmpr">—</strong></div>
+          <div class="row"><span>장기요양 (사업주)</span><strong id="resLtciEmpr">—</strong></div>
+          <div class="row"><span>고용보험 (실업급여+고용안정)</span><strong id="resEiEmpr">—</strong></div>
+          <div class="row"><span>산재보험 (사업주 전액)</span><strong id="resInjEmpr">—</strong></div>
+          <div class="row total"><span>사업주 부담 합계</span><span class="big-num" id="resEmprTotal">—</span></div>
+          <div class="row total"><span>총 인건비(월)</span><span class="big-num" id="resTotalCost">—</span></div>
+        </div>
+      </div>
+
+      <div id="resNote" class="note" aria-live="polite"></div>
+    </section>
+
+    <section class="card" aria-labelledby="card2-title">
+      <h2 id="card2-title">2026년 vs 2027년 근로자 부담 비교</h2>
+      <div class="compare-summary" aria-live="polite">
+        <div class="kpi">
+          <div class="k-label">2026년 근로자 합계</div>
+          <div class="k-val" id="res26Total">—</div>
+        </div>
+        <div class="kpi">
+          <div class="k-label">2027년 근로자 합계</div>
+          <div class="k-val" id="res27Total">—</div>
+        </div>
+        <div class="kpi">
+          <div class="k-label">월 증가액</div>
+          <div class="k-val diff" id="resDiffMonth">—</div>
+        </div>
+        <div class="kpi">
+          <div class="k-label">연 증가액</div>
+          <div class="k-val diff" id="resDiffYear">—</div>
+        </div>
+      </div>
+
+      <div class="table-wrap" aria-live="polite">
+        <table>
+          <thead>
+            <tr>
+              <th>항목</th>
+              <th class="num">2026년</th>
+              <th class="num">2027년</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>국민연금</td><td class="num" id="res26Nps">—</td><td class="num" id="res27Nps">—</td></tr>
+            <tr><td>건강보험</td><td class="num" id="res26Health">—</td><td class="num" id="res27Health">—</td></tr>
+            <tr><td>장기요양</td><td class="num" id="res26Ltci">—</td><td class="num" id="res27Ltci">—</td></tr>
+            <tr><td>고용보험</td><td class="num" id="res26Ei">—</td><td class="num" id="res27Ei">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div id="resCompareNote" class="note" aria-live="polite"></div>
+    </section>
+
+    <section class="seo-section">
+      <h2>2027년 4대보험 요율 및 기준 안내</h2>
+      <ul class="info-list">
+        <li>기준: 2027년 1월분 보험료부터 적용(2026.12.24. 확인). 국민연금 10.0%(근로자 5.0%·사업주 5.0%): 국민연금법 제88조·부칙(법률 제20903호, 2025.4.2. 공포) 제4조 — 2026년 9.5% → 2027년 10.0% → 2033년 13.0%까지 매년 0.5%p.</li>
+        <li>건강보험 7.19% 동결(근로자·사업주 각 3.595%): 2026.9.8. 건강보험정책심의위원회 의결.</li>
+        <li>장기요양 0.9994%(건강보험료의 13.90%, 2026년 0.9448%·13.14%): 2026.10.30. 장기요양위원회 의결, 2026.12.22. 국무회의 시행령 개정안 의결, 2027.1.1. 시행. 직장가입자는 근로자·사업주 절반씩.</li>
+        <li>고용보험 실업급여 1.8%(근로자·사업주 각 0.9%): 현행 유지(고용산재보험료징수법 시행령 제12조). 2.0% 인상안은 2026.9.22. 입법예고 후 시행령 공포 전.</li>
+        <li>고용안정·직업능력개발: 사업주만 부담, 상시근로자 150명 미만 0.25% / 150명 이상 우선지원대상기업 0.45% / 150명 이상 1,000명 미만 0.65% / 1,000명 이상·국가·지방자치단체 0.85%.</li>
+        <li>산재보험: 사업주 전액 부담, 업종별 요율(출퇴근재해 0.6‰ 포함). 2027년도 고시안(2026.12.18. 행정예고, 평균 1.47%)은 2026년과 동일하며 최종 고시 전입니다.</li>
+        <li>국민연금 기준소득월액: 상한 6,590,000원·하한 410,000원(2026.7.~2027.6., 보건복지부고시 제2026-31호). 신고 소득월액의 천원 미만은 절사.</li>
+        <li>절사: 국민연금은 합계 보험료에서 10원 미만 절사 후 절반, 건강보험·장기요양은 10원 미만 절사, 고용보험·산재보험은 1원 미만 절사.</li>
+        <li>비과세 수당(식대 등)은 보수월액에서 제외합니다. 보수 외 소득(연 2,000만원 초과)이 있으면 건강보험료가 달라집니다. 실제 고지액은 회사 신고·정산·경감에 따라 몇 원 다를 수 있습니다.</li>
+        <li>월 보수 3,000,000원(150명 미만·기타의 각종사업) 예시: 2026년 근로자 291,520원 → 2027년 299,840원(월 +8,320원, 연 +99,840원). 국민연금 142,500→150,000원, 장기요양 14,170→14,990원, 건강보험 107,850원·고용보험 27,000원 동일.</li>
+      </ul>
+
+      <h3>표 1. 2026년 vs 2027년 요율</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>보험</th>
+              <th>2026년</th>
+              <th>2027년</th>
+              <th>근로자</th>
+              <th>사업주</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>국민연금</td><td>9.5%</td><td>10.0%</td><td>4.75% → 5.0%</td><td>4.75% → 5.0%</td></tr>
+            <tr><td>건강보험</td><td>7.19%</td><td>7.19%(동결)</td><td>3.595%</td><td>3.595%</td></tr>
+            <tr><td>장기요양</td><td>0.9448%(건보료의 13.14%)</td><td>0.9994%(건보료의 13.90%)</td><td>절반</td><td>절반</td></tr>
+            <tr><td>고용보험(실업급여)</td><td>1.8%</td><td>1.8%(현행)</td><td>0.9%</td><td>0.9%</td></tr>
+            <tr><td>고용안정·직업능력개발</td><td>0.25~0.85%</td><td>0.25~0.85%</td><td>—</td><td>전액</td></tr>
+            <tr><td>산재보험</td><td>업종별(평균 1.47%)</td><td>업종별(고시안 평균 1.47%)</td><td>—</td><td>전액</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>표 2. 월 보수별 근로자 부담(2027년, 150명 미만 사업장·산재 제외)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>월 보수</th>
+              <th class="num">국민연금</th>
+              <th class="num">건강보험</th>
+              <th class="num">장기요양</th>
+              <th class="num">고용보험</th>
+              <th class="num">합계</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>200만원</td><td class="num">100,000</td><td class="num">71,900</td><td class="num">9,990</td><td class="num">18,000</td><td class="num">199,890</td></tr>
+            <tr><td>250만원</td><td class="num">125,000</td><td class="num">89,870</td><td class="num">12,490</td><td class="num">22,500</td><td class="num">249,860</td></tr>
+            <tr><td>300만원</td><td class="num">150,000</td><td class="num">107,850</td><td class="num">14,990</td><td class="num">27,000</td><td class="num">299,840</td></tr>
+            <tr><td>400만원</td><td class="num">200,000</td><td class="num">143,800</td><td class="num">19,980</td><td class="num">36,000</td><td class="num">399,780</td></tr>
+            <tr><td>500만원</td><td class="num">250,000</td><td class="num">179,750</td><td class="num">24,980</td><td class="num">45,000</td><td class="num">499,730</td></tr>
+            <tr><td>700만원</td><td class="num">329,500</td><td class="num">251,650</td><td class="num">34,970</td><td class="num">63,000</td><td class="num">679,120</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>표 3. 산재보험료율 28개 업종(2027년 고시안, 출퇴근재해 0.06% 포함)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>업종</th>
+              <th class="num">요율(‰)</th>
+              <th class="num">요율(%)</th>
+            </tr>
+          </thead>
+          <tbody id="industryTableBody"></tbody>
+        </table>
+      </div>
+
+      <h3>계산 순서</h3>
+      <ol class="info-list">
+        <li>국민연금 기준소득월액 산정: 월 보수의 천원 미만 절사 후 하한 410,000원·상한 6,590,000원 적용.</li>
+        <li>국민연금 보험료: 기준소득월액 × 요율(2027년 10.0%, 2026년 9.5%)에서 10원 미만 절사 후 근로자·사업주 절반 배분.</li>
+        <li>건강보험료: 월 보수 × 요율(7.19%) × 0.5에서 10원 미만 절사(근로자·사업주 동일).</li>
+        <li>장기요양보험료: 건강보험료 × 비율(2027년 13.90%, 2026년 13.14%)에서 10원 미만 절사(근로자·사업주 동일).</li>
+        <li>고용보험료: 실업급여는 월 보수 × 1.8% × 0.5(1원 미만 절사), 고용안정·직업능력개발은 사업주 규모별 요율 적용(1원 미만 절사).</li>
+        <li>산재보험료: 월 보수 × 업종별(또는 직접 입력) 1,000분율 / 1000에서 1원 미만 절사(사업주 전액).</li>
+      </ol>
+
+      <h3>다른 계산기</h3>
+      <div class="chip-links">
+        <a class="chip" href="https://david7645.github.io/tax-calculator-kr/">연말정산 절세 계산기</a>
+        <a class="chip" href="https://david7645.github.io/tax-calculator-kr/tools/net-salary-2027/">연봉 실수령액 계산기</a>
+        <a class="chip" href="https://david7645.github.io/tax-calculator-kr/tools/social-insurance-2027/">4대보험 계산기 2027</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-wrap">
+      4대보험 계산기 2027 · 기준일 2026.12.24. · 작성자 김도현
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const RATES_2027 = { npsTotal: 0.10, healthTotal: 0.0719, ltciRatio: 0.1390, eiTotal: 0.018, eiProposalTotal: 0.02 };
+      const RATES_2026 = { npsTotal: 0.095, healthTotal: 0.0719, ltciRatio: 0.1314, eiTotal: 0.018 };
+      const COMPANY_RATES = { under150: 0.0025, priority: 0.0045, mid: 0.0065, large: 0.0085 };
+      const COMPANY_LABELS = {
+        under150: '고용안정 0.25%',
+        priority: '고용안정 0.45%',
+        mid: '고용안정 0.65%',
+        large: '고용안정 0.85%'
+      };
+
+      const els = {
+        salary: document.getElementById('salary'),
+        companySize: document.getElementById('companySize'),
+        industry: document.getElementById('industry'),
+        injRate: document.getElementById('injRate'),
+        calcBtn: document.getElementById('calcBtn'),
+        resetBtn: document.getElementById('resetBtn'),
+        resWarn: document.getElementById('resWarn'),
+        resNote: document.getElementById('resNote'),
+        resCompareNote: document.getElementById('resCompareNote'),
+        resNpsEmp: document.getElementById('resNpsEmp'),
+        resHealthEmp: document.getElementById('resHealthEmp'),
+        resLtciEmp: document.getElementById('resLtciEmp'),
+        resEiEmp: document.getElementById('resEiEmp'),
+        resEmpTotal: document.getElementById('resEmpTotal'),
+        resEmpTotalYear: document.getElementById('resEmpTotalYear'),
+        resNpsEmpr: document.getElementById('resNpsEmpr'),
+        resHealthEmpr: document.getElementById('resHealthEmpr'),
+        resLtciEmpr: document.getElementById('resLtciEmpr'),
+        resEiEmpr: document.getElementById('resEiEmpr'),
+        resInjEmpr: document.getElementById('resInjEmpr'),
+        resEmprTotal: document.getElementById('resEmprTotal'),
+        resTotalCost: document.getElementById('resTotalCost'),
+        res26Total: document.getElementById('res26Total'),
+        res27Total: document.getElementById('res27Total'),
+        resDiffMonth: document.getElementById('resDiffMonth'),
+        resDiffYear: document.getElementById('resDiffYear'),
+        res26Nps: document.getElementById('res26Nps'),
+        res27Nps: document.getElementById('res27Nps'),
+        res26Health: document.getElementById('res26Health'),
+        res27Health: document.getElementById('res27Health'),
+        res26Ltci: document.getElementById('res26Ltci'),
+        res27Ltci: document.getElementById('res27Ltci'),
+        res26Ei: document.getElementById('res26Ei'),
+        res27Ei: document.getElementById('res27Ei'),
+        industryTableBody: document.getElementById('industryTableBody')
+      };
+
+      function parseWon(str) {
+        if (typeof str !== 'string') return NaN;
+        const cleaned = str.replace(/[,원\s]/g, '');
+        if (!cleaned || !/^-?\d+$/.test(cleaned)) return NaN;
+        return parseInt(cleaned, 10);
+      }
+
+      function floor10(n) {
+        return Math.floor(n / 10 + 1e-6) * 10;
+      }
+
+      function floor1(n) {
+        return Math.floor(n + 1e-6);
+      }
+
+      function formatWon(n) {
+        return Number(n).toLocaleString('ko-KR') + '원';
+      }
+
+      function formatDiff(n) {
+        if (n === 0) return '0원';
+        return (n > 0 ? '+' : '-') + Number(Math.abs(n)).toLocaleString('ko-KR') + '원';
+      }
+
+      function calcYear(salary, companyRate, injPermille, year) {
+        const R = year === 2027 ? RATES_2027 : RATES_2026;
+        const baseIncome = Math.min(6590000, Math.max(410000, Math.floor(salary / 1000) * 1000));
+        const npsTotal = floor10(baseIncome * R.npsTotal);
+        const npsEmp = npsTotal / 2;
+        const npsEmpr = npsTotal / 2;
+
+        const healthEmp = floor10(salary * R.healthTotal * 0.5);
+        const healthEmpr = healthEmp;
+
+        const ltciEmp = floor10(healthEmp * R.ltciRatio);
+        const ltciEmpr = ltciEmp;
+
+        const eiEmp = floor1(salary * R.eiTotal * 0.5);
+        const eiEmpCore = floor1(salary * R.eiTotal * 0.5);
+        const eiStab = floor1(salary * companyRate);
+        const eiEmpr = eiEmpCore + eiStab;
+
+        const injEmpr = floor1(salary * injPermille / 1000);
+
+        const empTotal = npsEmp + healthEmp + ltciEmp + eiEmp;
+        const emprTotal = npsEmpr + healthEmpr + ltciEmpr + eiEmpr + injEmpr;
+
+        return {
+          baseIncome,
+          npsEmp, healthEmp, ltciEmp, eiEmp, empTotal,
+          npsEmpr, healthEmpr, ltciEmpr, eiEmpr, injEmpr, emprTotal
+        };
+      }
+
+      function compare2026to2027(salary, companyRate, injPermille) {
+        const y26 = calcYear(salary, companyRate, injPermille, 2026);
+        const y27 = calcYear(salary, companyRate, injPermille, 2027);
+        const diffMonth = y27.empTotal - y26.empTotal;
+        const diffYear = diffMonth * 12;
+        return { y26, y27, diffMonth, diffYear };
+      }
+
+      function setDashAll() {
+        const ids = [
+          'resNpsEmp', 'resHealthEmp', 'resLtciEmp', 'resEiEmp', 'resEmpTotal', 'resEmpTotalYear',
+          'resNpsEmpr', 'resHealthEmpr', 'resLtciEmpr', 'resEiEmpr', 'resInjEmpr', 'resEmprTotal', 'resTotalCost',
+          'res26Total', 'res27Total', 'resDiffMonth', 'resDiffYear',
+          'res26Nps', 'res27Nps', 'res26Health', 'res27Health', 'res26Ltci', 'res27Ltci', 'res26Ei', 'res27Ei'
+        ];
+        ids.forEach((id) => { els[id].textContent = '—'; });
+        els.resNote.textContent = '';
+        els.resCompareNote.textContent = '';
+        els.resDiffMonth.className = 'k-val diff';
+        els.resDiffYear.className = 'k-val diff';
+      }
+
+      function calculate() {
+        const salary = parseWon(els.salary.value);
+        if (isNaN(salary) || salary <= 0) {
+          els.resWarn.textContent = '월 보수를 0보다 큰 숫자로 입력해 주세요.(예: 3,000,000)';
+          setDashAll();
+          return;
+        }
+
+        const rawInj = els.injRate.value.trim();
+        let injPermille;
+        if (rawInj !== '') {
+          const parsedInj = Number(rawInj);
+          if (!Number.isFinite(parsedInj) || parsedInj < 0 || parsedInj > 300) {
+            els.resWarn.textContent = '산재보험료율은 0~300 사이 숫자(1,000분율)로 입력해 주세요.';
+            setDashAll();
+            return;
+          }
+          injPermille = parsedInj;
+        } else {
+          injPermille = Number(els.industry.value);
+        }
+
+        els.resWarn.textContent = '';
+        const sizeKey = els.companySize.value;
+        const companyRate = COMPANY_RATES[sizeKey] ?? 0.0025;
+
+        const comp = compare2026to2027(salary, companyRate, injPermille);
+        const y27 = comp.y27;
+        const y26 = comp.y26;
+
+        els.resNpsEmp.textContent = formatWon(y27.npsEmp);
+        els.resHealthEmp.textContent = formatWon(y27.healthEmp);
+        els.resLtciEmp.textContent = formatWon(y27.ltciEmp);
+        els.resEiEmp.textContent = formatWon(y27.eiEmp);
+        els.resEmpTotal.textContent = formatWon(y27.empTotal);
+        els.resEmpTotalYear.textContent = formatWon(y27.empTotal * 12);
+
+        els.resNpsEmpr.textContent = formatWon(y27.npsEmpr);
+        els.resHealthEmpr.textContent = formatWon(y27.healthEmpr);
+        els.resLtciEmpr.textContent = formatWon(y27.ltciEmpr);
+        els.resEiEmpr.textContent = formatWon(y27.eiEmpr);
+        els.resInjEmpr.textContent = formatWon(y27.injEmpr);
+        els.resEmprTotal.textContent = formatWon(y27.emprTotal);
+        els.resTotalCost.textContent = formatWon(salary + y27.emprTotal);
+
+        const noteParts = [
+          `기준소득월액 ${formatWon(y27.baseIncome)}(상한 659만·하한 41만 적용) · ${COMPANY_LABELS[sizeKey]} · 산재 ${injPermille}‰`
+        ];
+        if (salary > 6590000) {
+          noteParts.push('국민연금은 기준소득월액 상한 6,590,000원 기준으로 계산됩니다.');
+        } else if (salary < 410000) {
+          noteParts.push('국민연금은 기준소득월액 하한 410,000원 기준으로 계산됩니다.');
+        }
+        noteParts.push('고용보험 실업급여 2.0% 개정안이 시행되면 근로자·사업주 각 0.1%p(월 보수 3,000,000원 기준 각 3,000원)가 추가됩니다.');
+        els.resNote.textContent = noteParts.join('\n');
+
+        els.res26Total.textContent = formatWon(y26.empTotal);
+        els.res27Total.textContent = formatWon(y27.empTotal);
+        els.resDiffMonth.textContent = formatDiff(comp.diffMonth);
+        els.resDiffYear.textContent = formatDiff(comp.diffYear);
+        const diffCls = comp.diffMonth === 0 ? 'k-val zero' : 'k-val diff';
+        els.resDiffMonth.className = diffCls;
+        els.resDiffYear.className = diffCls;
+
+        els.res26Nps.textContent = formatWon(y26.npsEmp);
+        els.res27Nps.textContent = formatWon(y27.npsEmp);
+        els.res26Health.textContent = formatWon(y26.healthEmp);
+        els.res27Health.textContent = formatWon(y27.healthEmp);
+        els.res26Ltci.textContent = formatWon(y26.ltciEmp);
+        els.res27Ltci.textContent = formatWon(y27.ltciEmp);
+        els.res26Ei.textContent = formatWon(y26.eiEmp);
+        els.res27Ei.textContent = formatWon(y27.eiEmp);
+
+        const dNps = y27.npsEmp - y26.npsEmp;
+        const dHealth = y27.healthEmp - y26.healthEmp;
+        const dLtci = y27.ltciEmp - y26.ltciEmp;
+        const dEi = y27.eiEmp - y26.eiEmp;
+        els.resCompareNote.textContent =
+          `국민연금 ${formatDiff(dNps)} · 장기요양 ${formatDiff(dLtci)} · 건강보험 ${formatDiff(dHealth)} · 고용보험 ${formatDiff(dEi)} / 월 보수 ${formatWon(salary)} 기준`;
+      }
+
+      function formatSalaryInput() {
+        const digits = els.salary.value.replace(/[^\d]/g, '');
+        if (!digits) {
+          els.salary.value = '';
+          return;
+        }
+        els.salary.value = Number(digits).toLocaleString('ko-KR');
+      }
+
+      function populateIndustryTable() {
+        const rows = Array.from(els.industry.options).map((opt) => {
+          const permille = parseFloat(opt.value);
+          const pct = (permille / 10).toFixed(2).replace(/\.?0+$/, '');
+          const name = opt.textContent.replace(/\s*\([^)]+\)\s*$/, '');
+          return `<tr><td>${name}</td><td class="num">${permille}</td><td class="num">${pct}%</td></tr>`;
+        });
+        els.industryTableBody.innerHTML = rows.join('');
+      }
+
+      els.salary.addEventListener('input', function () {
+        formatSalaryInput();
+        calculate();
+      });
+      els.companySize.addEventListener('change', calculate);
+      els.industry.addEventListener('change', calculate);
+      els.injRate.addEventListener('input', calculate);
+      els.injRate.addEventListener('change', calculate);
+      els.calcBtn.addEventListener('click', calculate);
+      els.resetBtn.addEventListener('click', function () {
+        els.salary.value = '3,000,000';
+        els.companySize.value = 'under150';
+        els.industry.value = '8.6';
+        els.injRate.value = '';
+        calculate();
+      });
+
+      populateIndustryTable();
+      calculate();
+    })();
+  </script>
+</body>
+</html>
