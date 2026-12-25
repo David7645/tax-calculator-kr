@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>월세 세액공제 계산기 2027 | 한도 1,400만원·공제율 15~17%·청년 17%</title>
+  <meta name="description" content="2027년 조세특례제한법 제95조의2 기준 월세 세액공제 계산기. 2026년(한도 1,000만원)과 2027년(한도 1,400만원, 청년 17%) 지급분을 비교·계산합니다.">
+  <link rel="canonical" href="https://david7645.github.io/tax-calculator-kr/tools/rent-tax-credit-2027/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="김도현">
+  <meta name="theme-color" content="#0f3d4c">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="월세 세액공제 계산기">
+  <meta property="og:title" content="월세 세액공제 계산기 2027 | 한도 1,400만원·공제율 15~17%·청년 17%">
+  <meta property="og:description" content="2027년 조세특례제한법 제95조의2 기준 월세 세액공제 계산기. 2026년(한도 1,000만원)과 2027년(한도 1,400만원, 청년 17%) 지급분을 비교·계산합니다.">
+  <meta property="og:url" content="https://david7645.github.io/tax-calculator-kr/tools/rent-tax-credit-2027/">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    :root {
+      --primary: #0f3d4c;
+      --accent: #0d7a8a;
+      --bg: #ffffff;
+      --sub: #f6f9fb;
+      --border: #d7e2e8;
+      --text: #1e293b;
+      --muted: #526374;
+      --danger: #b42318;
+      --success: #067647;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      line-height: 1.6;
+      -webkit-text-size-adjust: 100%;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 16px 48px;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: var(--sub);
+      margin-bottom: 24px;
+    }
+    .nav-wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+    }
+    .site-brand {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 1rem;
+      white-space: nowrap;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      font-size: 0.9rem;
+    }
+    .nav-links a { color: var(--text); }
+    .nav-links a:hover { color: var(--primary); }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.55rem, 4vw, 2.05rem);
+      color: var(--primary);
+      letter-spacing: -0.02em;
+    }
+    .lead {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+    .card {
+      background: var(--sub);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    .card h2 {
+      margin: 0 0 14px;
+      font-size: 1.15rem;
+      color: var(--primary);
+    }
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.93rem;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+    .field select,
+    .field input[type="text"] {
+      width: 100%;
+      padding: 11px 12px;
+      font-size: 1rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .field select:focus,
+    .field input[type="text"]:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+      border-color: var(--accent);
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+    .check-row input[type="checkbox"] {
+      margin-top: 3px;
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+      flex: 0 0 auto;
+    }
+    .check-row label {
+      margin: 0;
+      font-weight: 500;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+      margin-bottom: 16px;
+    }
+    button {
+      padding: 10px 18px;
+      font-size: 0.96rem;
+      font-weight: 600;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+    #calcBtn {
+      background: var(--primary);
+      color: #fff;
+    }
+    #calcBtn:hover { background: var(--accent); }
+    #resetBtn {
+      background: var(--bg);
+      color: var(--primary);
+      border-color: var(--border);
+    }
+    #resetBtn:hover { background: #eaf1f5; }
+    .result-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      background: #e6f4ee;
+      color: var(--success);
+    }
+    .badge.ineligible {
+      background: #fee4e2;
+      color: var(--danger);
+    }
+    .reason {
+      font-size: 0.9rem;
+      color: var(--danger);
+      font-weight: 600;
+    }
+    .warn {
+      color: var(--danger);
+      font-weight: 600;
+      font-size: 0.92rem;
+      margin-bottom: 8px;
+      min-height: 0;
+    }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 12px 0;
+    }
+    .metric {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      background: var(--sub);
+    }
+    .metric .k {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .metric .v {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .metric.highlight .v {
+      font-size: 1.55rem;
+      color: var(--accent);
+    }
+    .cmp-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .note-line {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+    .seo-section {
+      margin-top: 32px;
+    }
+    .seo-section h2 {
+      font-size: 1.3rem;
+      color: var(--primary);
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 6px;
+      margin: 28px 0 12px;
+    }
+    .seo-section h3 {
+      font-size: 1.05rem;
+      color: var(--primary);
+      margin: 20px 0 8px;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 16px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      min-width: 520px;
+    }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--sub);
+      color: var(--primary);
+      font-weight: 700;
+    }
+    tr:last-child td { border-bottom: 0; }
+    .notice-list {
+      padding-left: 18px;
+      margin: 10px 0 16px;
+    }
+    .notice-list li { margin-bottom: 6px; font-size: 0.93rem; }
+    .faq-item {
+      background: var(--sub);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .faq-q { font-weight: 700; color: var(--primary); margin-bottom: 4px; }
+    .faq-a { margin: 0; font-size: 0.92rem; color: var(--text); }
+    footer {
+      margin-top: 32px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      list-style: none;
+      padding: 0;
+      margin: 10px 0 14px;
+    }
+    .source-box {
+      font-size: 0.84rem;
+      color: var(--muted);
+      background: var(--sub);
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    @media (max-width: 640px) {
+      .grid-2, .metrics, .cmp-grid {
+        grid-template-columns: 1fr;
+      }
+      .card { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav-wrap" aria-label="주요 계산기 내비게이션">
+      <a class="site-brand" href="https://david7645.github.io/tax-calculator-kr/tools/rent-tax-credit-2027/">월세 세액공제 계산기</a>
+      <div class="nav-links">
+        <a href="https://david7645.github.io/tax-calculator-kr/">연말정산 절세 계산기</a>
+        <a href="https://david7645.github.io/tax-calculator-kr/tools/net-salary-2027/">연봉 실수령액 계산기</a>
+        <a href="https://david7645.github.io/tax-calculator-kr/tools/social-insurance-2027/">4대보험 계산기 2027</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h1>월세 세액공제 계산기 2027</h1>
+    <p class="lead">조세특례제한법 제95조의2(법률 제22152호, 2026.12.22. 공포, 2027.1.1. 시행) 기준으로 2026년 지급분(한도 1,000만원)과 2027년 지급분(한도 1,400만원, 청년 17% 신설)을 비교·계산합니다.</p>
+
+    <section class="card" aria-labelledby="calc1-title">
+      <h2 id="calc1-title">내 월세 세액공제 계산</h2>
+
+      <div class="field">
+        <label for="year">월세를 지급한 과세기간(지급일 기준)</label>
+        <select id="year">
+          <option value="2027" selected>2027년 지급분 — 2027.1.1. 이후 지급 (한도 1,400만원)</option>
+          <option value="2026">2026년 지급분 — 2027년 1~2월 연말정산 (한도 1,000만원)</option>
+        </select>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="salary">연간 총급여액(세전)</label>
+          <input type="text" id="salary" inputmode="numeric" value="45000000" placeholder="예: 45,000,000">
+        </div>
+        <div class="field">
+          <label for="rent">1년 동안 낸 월세 합계</label>
+          <input type="text" id="rent" inputmode="numeric" value="12000000" placeholder="예: 12,000,000">
+        </div>
+      </div>
+
+      <div class="check-row">
+        <input type="checkbox" id="youth">
+        <label for="youth">청년(만 15~34세) — 2027~2029년 지급분은 소득 구간과 관계없이 17%</label>
+      </div>
+
+      <div class="check-row">
+        <input type="checkbox" id="otherIncome">
+        <label for="otherIncome">근로 외 종합소득금액이 4,500만원 초과(사업·임대 등)</label>
+      </div>
+
+      <div class="actions">
+        <button type="button" id="calcBtn">계산하기</button>
+        <button type="button" id="resetBtn">초기화</button>
+      </div>
+
+      <div class="result-box" aria-live="polite">
+        <div id="resWarn" class="warn"></div>
+        <div class="badge-row">
+          <span id="resBadge" class="badge"></span>
+          <span id="resReason" class="reason"></span>
+        </div>
+        <div class="metrics">
+          <div class="metric">
+            <div class="k">적용 공제율</div>
+            <div id="resRate" class="v">—</div>
+          </div>
+          <div class="metric">
+            <div class="k">공제 대상 월세액</div>
+            <div id="resBase" class="v">—</div>
+          </div>
+          <div class="metric highlight">
+            <div class="k">세액공제액(국세)</div>
+            <div id="resCredit" class="v">—</div>
+          </div>
+          <div class="metric">
+            <div class="k">지방소득세 포함 절감액</div>
+            <div id="resTotal" class="v">—</div>
+          </div>
+        </div>
+        <div id="resLimitNote" class="note-line"></div>
+        <div id="resNote" class="note-line"></div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="calc2-title">
+      <h2 id="calc2-title">2026년 vs 2027년 비교</h2>
+      <div class="result-box" aria-live="polite">
+        <div class="cmp-grid">
+          <div class="metric">
+            <div class="k">2026년 지급분 공제액(국세)</div>
+            <div id="res26Credit" class="v">—</div>
+          </div>
+          <div class="metric">
+            <div class="k">2027년 지급분 공제액(국세)</div>
+            <div id="res27Credit" class="v">—</div>
+          </div>
+          <div class="metric">
+            <div class="k">증가액</div>
+            <div id="resDiff" class="v">—</div>
+          </div>
+        </div>
+        <div id="resCompareNote" class="note-line"></div>
+      </div>
+    </section>
+
+    <section class="seo-section">
+      <h2>제도 안내 및 핵심 변경사항</h2>
+      <ul class="notice-list">
+        <li>2027년 1월 1일 이후 지급하는 월세부터 공제 대상 월세 한도가 연 1,000만원 → 연 1,400만원으로 오릅니다(조세특례제한법 제95조의2, 법률 제22152호, 2026.12.22. 공포, 2027.1.1. 시행, 부칙 제55조: 시행 전 지급분은 종전 1,000만원). 2026.12.2. 국회 본회의 통과(의안 2223419).</li>
+        <li>한도는 월세를 쓴 달이 아니라 돈이 빠져나간 지급일 기준입니다. 12월분을 12월 31일까지 이체하면 2026년 지급분(한도 1,000만원), 1월 1일 이후 이체하면 2027년 지급분(한도 1,400만원)입니다.</li>
+        <li>공제율: 기본 15%. 총급여 5,500만원 이하(종합소득금액 4,500만원 초과 제외)는 17%. 2027.1.1.~2029.12.31. 지급분은 대통령령으로 정하는 청년이면 소득 구간과 관계없이 17%(제95조의2 제1항 제2호). 청년의 나이 범위는 시행령에서 정하며 2026.12.22. 기준 시행령 미개정(정부안 만 15~34세, 군 복무 기간 가산 검토).</li>
+        <li>공제 대상: 과세기간 종료일(12.31.) 현재 주택을 소유하지 않은 세대의 세대주(세대주가 월세액·주택자금 공제를 받지 않으면 세대원)로서 총급여 8,000만원 이하인 근로자(종합소득금액 7,000만원 초과 제외).</li>
+        <li>공제 대상 주택: 국민주택규모(85㎡, 수도권 및 도시지역 외 100㎡) 이하 또는 기준시가 4억원 이하 주택(주거용 오피스텔·고시원 포함). 기본공제대상 자녀·손자녀가 3명 이상이면 100㎡ 이하.</li>
+        <li>요건: 임대차계약증서 주소지와 주민등록표 등본 주소지 일치(전입신고), 근로자 본인 또는 기본공제대상자 명의 임대차계약, 실제 지급(계좌이체·무통장입금 등 증빙). 확정일자는 없어도 공제 가능.</li>
+        <li>배우자 각자 공제: 세대주가 공제를 받아도 요건(총급여 8,000만원 이하, 세대주와 다른 시·군·구 거주, 동거 직계존비속 등 무주택)을 갖춘 배우자는 배우자 본인이 낸 월세를 추가 공제(제95조의2 제2항, 2026년 신설). 세대주·배우자 월세 합계가 한도(2027년 지급분 1,400만원)를 넘으면 배우자 월세액에서 초과분을 뺍니다.</li>
+        <li>최대 세액공제: 2026년 지급분 150만원(15%)·170만원(17%), 2027년 지급분 210만원(15%)·238만원(17%). 지방소득세 10% 포함 시 165만·187만원 → 231만·261만 8,000원. 결정세액이 모자라면 그만큼만 공제됩니다.</li>
+        <li>성실사업자(조세특례제한법 제122조의3)도 같은 한도 1,400만원·청년 17%가 적용되며 적용기한이 2026.12.31.에서 2029.12.31.까지 3년 연장되었습니다.</li>
+        <li>연말정산 시기: 2026년 지급분은 2027년 1~2월 연말정산, 2027년 지급분은 2028년 초 연말정산. 국세청 연말정산 간소화 서비스 개통 2027.1.15.(금), 회사 일괄제공 명단 등록 1.14.(목), 근로자 동의 1.19.(화), 지급명세서 3.10., 환급 4.9.</li>
+        <li>계산 예시: 총급여 4,500만원·연 월세 1,200만원 → 2027년 지급분 17% = 2,040,000원(지방소득세 포함 2,244,000원), 2026년 지급분은 1,000만원 한도로 1,700,000원. 총급여 6,000만원·연 월세 1,200만원·청년 → 2026년 15% 1,500,000원 → 2027년 17% 2,040,000원. 총급여 6,000만원·비청년 → 2027년 15% 1,800,000원.</li>
+      </ul>
+
+      <h3>표 1. 2026년 vs 2027년 월세 세액공제 비교</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>구분</th>
+              <th>2026년 지급분 (2027년 1~2월 연말정산)</th>
+              <th>2027년 1월 1일 이후 지급분 (2028년 초 연말정산)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>공제 대상 월세 한도</td>
+              <td>연 1,000만원(세대주·배우자 합산)</td>
+              <td>연 1,400만원(세대주·배우자 합산)</td>
+            </tr>
+            <tr>
+              <td>공제율</td>
+              <td>15% / 총급여 5,500만원 이하 17%</td>
+              <td>15% / 총급여 5,500만원 이하 17% / 청년 17%(2027~2029년 지급분)</td>
+            </tr>
+            <tr>
+              <td>최대 세액공제(국세)</td>
+              <td>150만원(15%)·170만원(17%)</td>
+              <td>210만원(15%)·238만원(17%)</td>
+            </tr>
+            <tr>
+              <td>지방소득세 포함</td>
+              <td>165만원·187만원</td>
+              <td>231만원·261만 8,000원</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>표 2. 소득 구간별 공제율(2027년 지급분)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>총급여액</th>
+              <th>종합소득금액</th>
+              <th>공제율</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>5,500만원 이하</td>
+              <td>4,500만원 이하</td>
+              <td>17%</td>
+            </tr>
+            <tr>
+              <td>5,500만원 이하</td>
+              <td>4,500만원 초과</td>
+              <td>15%(청년이면 17%)</td>
+            </tr>
+            <tr>
+              <td>5,500만원 초과 ~ 8,000만원 이하</td>
+              <td>7,000만원 이하</td>
+              <td>15%(청년이면 17%, 2027~2029년 지급분)</td>
+            </tr>
+            <tr>
+              <td>8,000만원 초과 또는 종합소득금액 7,000만원 초과</td>
+              <td>—</td>
+              <td>공제 대상 아님</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>표 3. 월세별 세액공제액(2027년 지급분, 한도 1,400만원)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>월 월세</th>
+              <th>연간 월세</th>
+              <th>15% 공제</th>
+              <th>17% 공제(지방소득세 포함)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>50만원</td>
+              <td>600만원</td>
+              <td>90만원</td>
+              <td>102만원(112만 2,000원)</td>
+            </tr>
+            <tr>
+              <td>70만원</td>
+              <td>840만원</td>
+              <td>126만원</td>
+              <td>142만 8,000원(157만 800원)</td>
+            </tr>
+            <tr>
+              <td>90만원</td>
+              <td>1,080만원</td>
+              <td>162만원</td>
+              <td>183만 6,000원(201만 9,600원)</td>
+            </tr>
+            <tr>
+              <td>100만원</td>
+              <td>1,200만원</td>
+              <td>180만원</td>
+              <td>204만원(224만 4,000원)</td>
+            </tr>
+            <tr>
+              <td>120만원</td>
+              <td>1,440만원 → 한도 1,400만원</td>
+              <td>210만원</td>
+              <td>238만원(261만 8,000원)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>표 4. 공제 요건 체크리스트(모두 충족해야 함)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>요건</th>
+              <th>내용</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>무주택</td>
+              <td>과세기간 종료일(12.31.) 현재 세대주·배우자·동거 직계존비속 등이 주택 미소유</td>
+            </tr>
+            <tr>
+              <td>소득</td>
+              <td>총급여 8,000만원 이하(종합소득금액 7,000만원 초과 제외)</td>
+            </tr>
+            <tr>
+              <td>주택</td>
+              <td>국민주택규모(85㎡, 수도권 및 도시지역 외 100㎡) 이하 또는 기준시가 4억원 이하(주거용 오피스텔·고시원 포함)</td>
+            </tr>
+            <tr>
+              <td>전입신고</td>
+              <td>임대차계약증서 주소지와 주민등록표 등본 주소지 일치</td>
+            </tr>
+            <tr>
+              <td>계약 명의</td>
+              <td>근로자 본인 또는 기본공제대상자 명의 임대차계약</td>
+            </tr>
+            <tr>
+              <td>지급 증빙</td>
+              <td>계좌이체·무통장입금 등 실제 지급 증빙(확정일자 없어도 가능)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>자주 묻는 질문 (FAQ)</h2>
+      <div class="faq-item">
+        <div class="faq-q">Q1. 12월 월세를 1월에 내면 한도가 얼마인가요?</div>
+        <p class="faq-a">지급일 기준입니다. 12월 31일까지 이체하면 2026년 지급분으로 한도 1,000만원, 1월 1일 이후 이체하면 2027년 지급분으로 한도 1,400만원입니다.</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Q2. 청년은 몇 살까지인가요?</div>
+        <p class="faq-a">법에서 대통령령으로 정하도록 했고 2026.12.22. 기준 시행령에는 아직 청년 조항이 없습니다. 정부안은 만 15~34세(군 복무 기간 가산 검토)이며 2027.1.1.~2029.12.31. 지급분에만 적용됩니다.</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Q3. 부부가 각자 월세를 내면 각자 받을 수 있나요?</div>
+        <p class="faq-a">세대주 배우자가 총급여 8,000만원 이하, 세대주와 다른 시·군·구 거주, 동거 직계존비속 등 무주택 요건을 갖추면 배우자도 공제받을 수 있습니다. 부부 합산 한도는 2027년 지급분 1,400만원입니다.</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Q4. 2027년 1월 1일 이후 낸 월세는 언제 연말정산하나요?</div>
+        <p class="faq-a">2027년 귀속으로 2028년 초 연말정산에서 공제합니다. 2027년 1~2월 연말정산은 2026년 지급분(한도 1,000만원)을 정산합니다.</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Q5. 전입신고를 하지 않았으면?</div>
+        <p class="faq-a">공제받을 수 없습니다. 임대차계약증서 주소지와 주민등록표 등본 주소지가 같아야 합니다.</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Q6. 성실사업자도 월세 세액공제를 받나요?</div>
+        <p class="faq-a">조세특례제한법 제122조의3으로 2029.12.31.까지 적용기한이 3년 연장되었고 한도 1,400만원·청년 17%가 근로자와 같습니다.</p>
+      </div>
+    </section>
+
+    <footer>
+      <div>다른 계산기 모음</div>
+      <ul class="footer-links">
+        <li><a href="https://david7645.github.io/tax-calculator-kr/">연말정산 절세 계산기</a></li>
+        <li><a href="https://david7645.github.io/tax-calculator-kr/tools/net-salary-2027/">연봉 실수령액 계산기</a></li>
+        <li><a href="https://david7645.github.io/tax-calculator-kr/tools/social-insurance-2027/">4대보험 계산기 2027</a></li>
+      </ul>
+      <div class="source-box">
+        출처: 조세특례제한법 제95조의2(법률 제22152호, 2026.12.22. 공포)·부칙 제55조, 제122조의3 / 조세특례제한법 시행령 제95조(대통령령 제36902호, 2026.12.3. 시행) / 국세청 월세액 세액공제 안내 / 기획재정부 2026년 세법개정안(2026.8.3.) / 국회 본회의(2026.12.2.). 2026.12.25. 기준 확인.
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const LIMIT = { 2026: 10000000, 2027: 14000000 };
+
+      const yearEl = document.getElementById('year');
+      const salaryEl = document.getElementById('salary');
+      const rentEl = document.getElementById('rent');
+      const youthEl = document.getElementById('youth');
+      const otherIncomeEl = document.getElementById('otherIncome');
+      const calcBtn = document.getElementById('calcBtn');
+      const resetBtn = document.getElementById('resetBtn');
+
+      const resWarn = document.getElementById('resWarn');
+      const resBadge = document.getElementById('resBadge');
+      const resReason = document.getElementById('resReason');
+      const resRate = document.getElementById('resRate');
+      const resBase = document.getElementById('resBase');
+      const resCredit = document.getElementById('resCredit');
+      const resTotal = document.getElementById('resTotal');
+      const resLimitNote = document.getElementById('resLimitNote');
+      const resNote = document.getElementById('resNote');
+
+      const res26Credit = document.getElementById('res26Credit');
+      const res27Credit = document.getElementById('res27Credit');
+      const resDiff = document.getElementById('resDiff');
+      const resCompareNote = document.getElementById('resCompareNote');
+
+      function parseWon(str) {
+        if (typeof str !== 'string') str = String(str ?? '');
+        const cleaned = str.replace(/[,\s원]/g, '');
+        if (!/^-?\d+$/.test(cleaned)) return NaN;
+        return Number(cleaned);
+      }
+
+      function formatCommaInput(inputEl) {
+        const val = parseWon(inputEl.value);
+        if (!Number.isNaN(val)) {
+          inputEl.value = val.toLocaleString('ko-KR');
+        }
+      }
+
+      function calcCredit(yearKey, salary, rent, youth, otherIncome) {
+        if (!(salary > 0) || !(rent > 0)) return null;
+        if (salary > 80000000) {
+          return { eligible: false, rate: 0, base: 0, credit: 0, total: 0, limit: LIMIT[yearKey] };
+        }
+        let rate;
+        if (salary <= 55000000 && !otherIncome) rate = 0.17;
+        else if (yearKey === 2027 && youth) rate = 0.17;
+        else rate = 0.15;
+        const limit = LIMIT[yearKey];
+        const base = Math.min(rent, limit);
+        const credit = Math.floor(base * rate);
+        const total = credit + Math.floor(credit * 0.1);
+        return { eligible: true, rate: rate, base: base, credit: credit, total: total, limit: limit };
+      }
+
+      function formatDiff(diff) {
+        if (diff > 0) return '+' + diff.toLocaleString('ko-KR') + '원';
+        if (diff < 0) return diff.toLocaleString('ko-KR') + '원';
+        return '0원';
+      }
+
+      function calculate() {
+        const yearKey = Number(yearEl.value) === 2026 ? 2026 : 2027;
+        const salary = parseWon(salaryEl.value);
+        const rent = parseWon(rentEl.value);
+        const youth = youthEl.checked;
+        const otherIncome = otherIncomeEl.checked;
+
+        const current = calcCredit(yearKey, salary, rent, youth, otherIncome);
+        if (!current) {
+          resWarn.textContent = '총급여액과 월세액을 0보다 큰 숫자로 입력해 주세요.(예: 45,000,000 / 12,000,000)';
+          resBadge.textContent = '';
+          resBadge.className = 'badge';
+          resReason.textContent = '';
+          resRate.textContent = '—';
+          resBase.textContent = '—';
+          resCredit.textContent = '—';
+          resTotal.textContent = '—';
+          resLimitNote.textContent = '';
+          resNote.textContent = '';
+
+          res26Credit.textContent = '—';
+          res27Credit.textContent = '—';
+          resDiff.textContent = '—';
+          resCompareNote.textContent = '';
+          return;
+        }
+
+        resWarn.textContent = '';
+
+        if (!current.eligible) {
+          resBadge.textContent = '공제 대상 아님';
+          resBadge.className = 'badge ineligible';
+          resReason.textContent = `총급여 ${salary.toLocaleString('ko-KR')}원 초과 — 총급여 8,000만원 이하 근로자만 공제 대상`;
+          resRate.textContent = '—';
+          resBase.textContent = '—';
+          resCredit.textContent = '—';
+          resTotal.textContent = '—';
+          resLimitNote.textContent = '';
+          resNote.textContent = '총급여 8,000만원 초과로 공제 대상이 아닙니다.';
+
+          res26Credit.textContent = '—';
+          res27Credit.textContent = '—';
+          resDiff.textContent = '—';
+          resCompareNote.textContent = '총급여 8,000만원을 넘으면 2026·2027년 모두 공제 대상이 아닙니다.';
+          return;
+        }
+
+        const ratePct = Math.round(current.rate * 100);
+        resBadge.textContent = '공제 대상';
+        resBadge.className = 'badge';
+        resReason.textContent = '';
+        resRate.textContent = ratePct + '%';
+        resBase.textContent = current.base.toLocaleString('ko-KR') + '원';
+        resCredit.textContent = current.credit.toLocaleString('ko-KR') + '원';
+        resTotal.textContent = current.total.toLocaleString('ko-KR') + '원';
+
+        if (rent > current.limit) {
+          const excess = rent - current.limit;
+          if (yearKey === 2026) {
+            resLimitNote.textContent = `2026년 지급분 한도 ${current.limit.toLocaleString('ko-KR')}원 초과 — 초과분 ${excess.toLocaleString('ko-KR')}원은 공제 대상에서 제외`;
+          } else {
+            resLimitNote.textContent = `한도 ${current.limit.toLocaleString('ko-KR')}원 초과 — 초과분 ${excess.toLocaleString('ko-KR')}원은 공제 대상에서 제외`;
+          }
+        } else {
+          resLimitNote.textContent = `한도 ${current.limit.toLocaleString('ko-KR')}원 이내 — 낸 월세 전액 반영`;
+        }
+
+        resNote.textContent = `${yearKey}년 지급분 · 총급여 ${salary.toLocaleString('ko-KR')}원 · 공제율 ${ratePct}% · 한도 ${current.limit.toLocaleString('ko-KR')}원`;
+
+        const c26 = calcCredit(2026, salary, rent, youth, otherIncome);
+        const c27 = calcCredit(2027, salary, rent, youth, otherIncome);
+
+        if (c26 && c27 && c26.eligible && c27.eligible) {
+          const diff = c27.credit - c26.credit;
+          const diffStr = formatDiff(diff);
+          res26Credit.textContent = c26.credit.toLocaleString('ko-KR') + '원';
+          res27Credit.textContent = c27.credit.toLocaleString('ko-KR') + '원';
+          resDiff.textContent = diffStr;
+          resCompareNote.textContent =
+            `총급여 ${salary.toLocaleString('ko-KR')}원·월세 ${rent.toLocaleString('ko-KR')}원 → ` +
+            `2026년 ${c26.credit.toLocaleString('ko-KR')}원 → 2027년 ${c27.credit.toLocaleString('ko-KR')}원 (${diffStr}). ` +
+            `2026년은 한도 1,000만원, 2027년은 한도 1,400만원 적용.`;
+        } else {
+          res26Credit.textContent = '—';
+          res27Credit.textContent = '—';
+          resDiff.textContent = '—';
+          resCompareNote.textContent = '';
+        }
+      }
+
+      function onNumericInput(el) {
+        formatCommaInput(el);
+        calculate();
+      }
+
+      yearEl.addEventListener('input', calculate);
+      yearEl.addEventListener('change', calculate);
+
+      salaryEl.addEventListener('input', function () { onNumericInput(salaryEl); });
+      salaryEl.addEventListener('change', function () { onNumericInput(salaryEl); });
+
+      rentEl.addEventListener('input', function () { onNumericInput(rentEl); });
+      rentEl.addEventListener('change', function () { onNumericInput(rentEl); });
+
+      youthEl.addEventListener('change', calculate);
+      otherIncomeEl.addEventListener('change', calculate);
+      calcBtn.addEventListener('click', calculate);
+
+      resetBtn.addEventListener('click', function () {
+        yearEl.value = '2027';
+        salaryEl.value = '45,000,000';
+        rentEl.value = '12,000,000';
+        youthEl.checked = false;
+        otherIncomeEl.checked = false;
+        calculate();
+      });
+
+      calculate();
+    })();
+  </script>
+</body>
+</html>
