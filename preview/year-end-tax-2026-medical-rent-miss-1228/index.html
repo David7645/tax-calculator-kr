@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>붙여넣기 · 2026 연말정산 의료비·월세·교육비, 1월 누락 실수 정리</title>
+<style>
+  :root { --ink:#1f2328; --muted:#6b7280; --line:#e5e7eb; }
+  * { box-sizing: border-box; }
+  body {
+    margin:0; background:#f6f7f9; color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR",sans-serif;
+    -webkit-text-size-adjust:100%;
+  }
+  #toolbar {
+    position:sticky; top:0; z-index:10;
+    background:#ffffff; border-bottom:1px solid var(--line);
+    padding:12px 16px 14px;
+    -webkit-user-select:none; -moz-user-select:none; -ms-user-select:none; user-select:none;
+  }
+  #toolbar .wrap { max-width:760px; margin:0 auto; }
+  #toolbar .tag { font-size:12px; color:var(--muted); letter-spacing:.02em; }
+  #toolbar h1 { font-size:15px; margin:4px 0 8px; line-height:1.4; font-weight:700; }
+  #toolbar .how { font-size:13px; line-height:1.6; color:#374151; margin:0 0 10px; }
+  #toolbar .how b { color:#111827; }
+  #toolbar .btns { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  button {
+    font:inherit; font-size:13px; font-weight:600; cursor:pointer;
+    border:1px solid #d1d5db; background:#fff; color:#111827;
+    border-radius:8px; padding:8px 14px;
+  }
+  button.primary { background:#03c75a; border-color:#03c75a; color:#fff; }
+  button:active { transform:translateY(1px); }
+  #toolbar .note { font-size:12px; color:var(--muted); margin:8px 0 0; line-height:1.5; }
+  main { padding:18px 16px 60px; }
+  #post {
+    max-width:720px; margin:0 auto; background:#fff; border:1px solid var(--line);
+    border-radius:12px; padding:28px 26px 10px;
+  }
+  #post p { font-size:16px; line-height:1.85; margin:0 0 18px; word-break:keep-all; }
+  #post h2 { font-size:19px; line-height:1.45; font-weight:700; margin:34px 0 14px; padding-top:6px; color:#111827; }
+  #post p.b { margin:0 0 8px; padding-left:2px; }
+  #post p.num { margin:0 0 28px; }
+  #post p.gap { margin:0; line-height:1.2; font-size:16px; }
+  #post p.shot { margin:26px 0 8px; text-align:center; }
+  #post p.shot img { max-width:100%; height:auto; border-radius:6px; display:block; margin:0 auto; }
+  #post p.cap { font-size:14px; color:#6b7280; line-height:1.6; margin:0 0 26px; text-align:center; }
+  #post p.note { font-size:14px; color:#6b7280; line-height:1.75; }
+  #post p.url { font-size:14px; color:#2563eb; line-height:1.75; word-break:break-all; }
+  #post p.tags {
+    font-size:14px; line-height:1.9; color:#0b7a3b; margin:22px 0 24px;
+    padding-top:16px; border-top:1px dashed #d1d5db; word-break:keep-all;
+  }
+  #post .callout {
+    margin:16px 0 20px; padding:14px 18px; background:#eff6ff; border-left:5px solid #2563eb;
+    border-radius:10px; font-size:16px; line-height:1.7; font-weight:700; color:#0f172a;
+  }
+  #post hr.sep {
+    border:0; border-top:2px dashed #cbd5e1; margin:28px 0;
+  }
+  #toast {
+    position:fixed; left:50%; bottom:26px; transform:translateX(-50%);
+    background:#111827; color:#fff; font-size:13px; padding:10px 16px; border-radius:999px;
+    opacity:0; pointer-events:none; transition:opacity .18s; z-index:30;
+    -webkit-user-select:none; user-select:none;
+  }
+  #toast.on { opacity:1; }
+  @media print { #toolbar, #toast { display:none; } body { background:#fff; } #post { border:0; } }
+</style>
+</head>
+<body>
+
+<div id="toolbar">
+  <div class="wrap">
+    <div class="tag">네이버 블로그 붙여넣기 · 2026 연말정산 의료비·월세·교육비, 1월 누락 실수 정리 · year-end-tax-2026-medical-rent-miss-1228</div>
+    <h1>2026 연말정산 의료비·월세·교육비, 1월 누락 실수 정리</h1>
+    <p class="how">
+      <b>1</b> <b>본문+태그 전체 복사</b> 버튼 &nbsp;→&nbsp; <b>2</b> 네이버 스마트에디터에서 <b>Cmd</b>+<b>V</b>
+      &nbsp;(버튼 없이 하려면 본문 클릭 후 <b>Cmd</b>+<b>A</b> → <b>Cmd</b>+<b>C</b>, Windows는 <b>Ctrl</b>)
+    </p>
+    <div class="btns">
+      <button class="primary" id="copyPost">본문+태그 전체 복사</button>
+      <button id="copyTitle">제목 복사</button>
+      <button id="copyTags">태그만 복사</button>
+    </div>
+    <p class="note">
+      본문 맨 끝 <b>#태그</b>까지 함께 복사됩니다. 붙여넣은 뒤 태그 줄은 네이버 태그 입력칸에 넣고 본문에서는 지우면 됩니다.<br>      이미지는 공개 HTTPS PNG 주소로 들어가고, 위 안내·버튼은 복사되지 않습니다.
+    </p>
+  </div>
+</div>
+
+<main>
+<article id="post">
+<div class="callout">2027년 1월 연말정산, 가장 많이 틀리는 건 '서류를 안 낸 것'이 아니라 '낼 순서를 놓친 것'입니다. 신혼·직장인·1인 가구 모두 1월 첫째 주에 조회부터 시작하세요.</div>
+<p>2026년 귀속 연말정산은 2027년 1월에 시행됩니다. 회사에 제출하는 간소화 자료는 대부분 자동으로 넘어오지만, 병원·약국·월세 임대인이 자료를 안 넘긴 경우엔 직접 챙겨야 합니다. 누락 시 차액이 생각보다 큽니다.</p>
+<p class="shot"><img src="https://david7645.github.io/tax-calculator-kr/preview/year-end-tax-2026-medical-rent-miss-1228/img/year-end-tax-2026-medical-rent-miss-1228-01.png" alt="1월 책상 위 연말정산 서류와 달력" width="1200" height="675" style="max-width:100%;height:auto"></p>
+<p class="cap">누락 시 차액 계산 예시</p>
+<h2>📌 1. 누락했을 때 실제로 얼마가 빠지는가</h2>
+<p>아래는 계산 예시(가정)입니다. 실제 공제액은 총급여와 지출액에 따라 달라집니다.</p>
+<p><strong>의료비 예시</strong>: 총급여 4,000만 원 직장인, 병원비 300만 원 중 간소화 누락 200만 원. 의료비 공제는 총급여 3% 초과분의 15%가 세액공제됩니다. 3%는 120만 원이므로, 누락 전 공제액은 (300-120)×15% = 27만 원, 누락 후에는 (100-120)→0원. 차액은 <strong>약 27만 원</strong>입니다.</p>
+<p><strong>월세 예시</strong>: 총급여 4,500만 원, 연 월세 600만 원(월 50만 원). 월세 세액공제율은 15% 구간(총급여 5,500만 원 이하)이므로 600×15% = 90만 원. 임대인 지급명세서가 없어 누락하면 <strong>90만 원 전액</strong>이 사라집니다.</p>
+<p class="num">1. 의료비: 병원·약국이 국세청에 자료를 안 보낸 경우</p>
+<p class="gap">&nbsp;</p>
+<p class="gap">&nbsp;</p>
+<p class="num">2. 월세: 임대인이 현금영수증·지급명세서를 안 낸 경우</p>
+<p class="gap">&nbsp;</p>
+<p class="gap">&nbsp;</p>
+<p class="num">3. 교육비: 학원·대학이 간소화 자료를 늦게 올린 경우</p>
+<p class="note">※ ⚠️ 위 금액은 예시이며, 본인 총급여·지출 구조에 따라 공제액은 달라집니다.</p>
+<h2>💡 2. 신혼·직장인·1인 가구, 1월에 챙길 순서</h2>
+<p class="num">1. 국세청 홈택스 '연말정산 간소화'에서 의료비·교육비·월세 항목을 먼저 조회합니다.</p>
+<p class="gap">&nbsp;</p>
+<p class="gap">&nbsp;</p>
+<p class="num">2. 조회 안 되는 병원비는 병원·약국에 '의료비 지급명세서'를 직접 요청합니다.</p>
+<p class="gap">&nbsp;</p>
+<p class="gap">&nbsp;</p>
+<p class="num">3. 월세는 임대인에게 '현금영수증' 또는 '월세 지급명세서' 제출을 요청합니다.</p>
+<p class="gap">&nbsp;</p>
+<p class="gap">&nbsp;</p>
+<p class="num">4. 회사 제출 기한 전에 누락분을 공제 신고서에 반영하고, 최종 원천징수영수증에서 반영 여부를 확인합니다.</p>
+<p class="shot"><img src="https://david7645.github.io/tax-calculator-kr/preview/year-end-tax-2026-medical-rent-miss-1228/img/year-end-tax-2026-medical-rent-miss-1228-02.png" alt="의료비·월세 누락 방지 4단계" width="1200" height="675" style="max-width:100%;height:auto"></p>
+<p class="cap">제출 후 원천징수영수증 확인</p>
+<h2>✅ 3. 대상별로 먼저 볼 것</h2>
+<p class="b">· 신혼: 배우자·자녀 의료비·교육비는 인적사항 불일치로 자주 누락됩니다.</p>
+<p class="b">· 직장인: 회사 제출 마감이 1월 중순인 경우가 많아 조회를 늦게 하면 시간이 없습니다.</p>
+<p class="b">· 1인 가구: 월세 세액공제는 임대인 협조가 핵심이라 1월 첫째 주에 요청해야 합니다.</p>
+<div class="callout">병원비가 조회되지 않는다고 세액공제를 포기할 필요는 없습니다. 공제 대상이면 증빙을 직접 발급받아 반영할 수 있습니다.</div>
+<h2>💡 4. 제출 후 반드시 확인할 것</h2>
+<p>회사에 냈다고 끝이 아닙니다. 원천징수영수증의 의료비·월세 세액공제 항목에 금액이 들어갔는지 확인하세요. 누락됐다면 5월 종합소득세 신고 때 경정청구로 돌려받을 수 있습니다.</p>
+<p class="shot"><img src="https://david7645.github.io/tax-calculator-kr/preview/year-end-tax-2026-medical-rent-miss-1228/img/year-end-tax-2026-medical-rent-miss-1228-cap1.png" alt="홈택스 간소화 조회 화면" width="1200" height="675" style="max-width:100%;height:auto"></p>
+<p class="cap">홈택스 간소화 조회 화면</p>
+<h2>📌 5. 자주 묻는 질문</h2>
+<p>Q. 병원비가 조회 안 되면 어떻게 하나요?</p>
+<p>A. 병원·약국에서 의료비 지급명세서를 직접 발급받아 회사에 제출하면 됩니다.</p>
+<p>Q. 월세 세액공제는 임대인이 안 내면 못 받나요?</p>
+<p>A. 임대인 협조가 어렵다면 현금영수증 발급 여부를 먼저 확인하고, 회사 제출 기한 전에 요청하세요.</p>
+<h2>✅ 6. 1월 체크리스트</h2>
+<p class="b">· 1월 첫째 주: 홈택스 간소화 조회</p>
+<p class="b">· 1월 둘째 주: 누락 병원·약국·임대인에 서류 요청</p>
+<p class="b">· 회사 제출 기한 전: 공제 신고서 반영</p>
+<p class="b">· 제출 후: 원천징수영수증 확인</p>
+<p class="note">※ ⚠️ 기준일은 2026년 12월이며, 공식 안내는 국세청 홈택스에서 확인하세요. 개인별 공제액은 총급여와 지출액에 따라 달라집니다.</p>
+<p class="url">https://www.nts.go.kr</p>
+<p>작년에 월세 서류를 늦게 요청했다가 1월 마감에 쫓긴 적이 있습니다. 조회는 첫째 주에, 요청은 둘째 주에 끝내는 게 가장 편했습니다. 서류 하나 차이가 생각보다 큰 환급액을 만듭니다.</p>
+<hr class="sep">
+<p>이 글은 2026년 12월 기준으로 작성했으며, 제도 세부 내용은 국세청 공식 안내를 확인해 주세요.</p>
+<hr class="sep">
+<h2>📌 함께 보면 좋은 글</h2>
+<p class="b">· 2026 연말정산 서류 조건별 총정리표, 의료비·월세·교육비·기부금 1월 제출 전 확인</p>
+<p class="url">https://blog.naver.com/structurefund/224530214089</p>
+<p class="tags">#연말정산 #의료비세액공제 #월세세액공제 #교육비세액공제 #2026연말정산 #2027연말정산 #신혼부부연말정산 #직장인연말정산 #1인가구연말정산 #간소화서비스 #경정청구 #국세청홈택스 #연말정산서류 #절세</p>
+</article>
+</main>
+
+<div id="toast"></div>
+
+<script>
+(function () {
+  var post = document.getElementById('post');
+  var toastEl = document.getElementById('toast');
+  var timer = null;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('on');
+    clearTimeout(timer);
+    timer = setTimeout(function () { toastEl.classList.remove('on'); }, 3200);
+  }
+  function postHtml() { return '<div>' + post.innerHTML + '</div>'; }
+  function postText() { return post.innerText || post.textContent || ''; }
+
+  document.addEventListener('copy', function (e) {
+    var sel = window.getSelection();
+    if (!sel || sel.rangeCount === 0 || sel.isCollapsed) return;
+    var r = sel.getRangeAt(0);
+    if (!r.intersectsNode(post)) return;
+    if (post.contains(r.startContainer) && post.contains(r.endContainer)) return;
+    if (!e.clipboardData) return;
+    e.clipboardData.setData('text/html', postHtml());
+    e.clipboardData.setData('text/plain', postText());
+    e.preventDefault();
+    toast('본문+태그를 복사했습니다. 네이버 블로그에 붙여넣으세요.');
+  });
+
+  function fallbackCopy(el) {
+    var r = document.createRange();
+    r.selectNodeContents(el);
+    var s = window.getSelection();
+    s.removeAllRanges();
+    s.addRange(r);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+    s.removeAllRanges();
+    return ok;
+  }
+
+  function copyRich(htmlStr, plainStr, okMsg) {
+    if (navigator.clipboard && window.ClipboardItem) {
+      try {
+        var item = new ClipboardItem({
+          'text/html': new Blob([htmlStr], { type: 'text/html' }),
+          'text/plain': new Blob([plainStr], { type: 'text/plain' })
+        });
+        navigator.clipboard.write([item]).then(function () {
+          toast(okMsg);
+        }).catch(function () {
+          if (fallbackCopy(post)) toast(okMsg);
+          else toast('복사가 막혔습니다. 본문을 직접 Cmd+A, Cmd+C 해 주세요.');
+        });
+        return;
+      } catch (err) { }
+    }
+    if (fallbackCopy(post)) toast(okMsg);
+    else toast('복사가 막혔습니다. 본문을 직접 Cmd+A, Cmd+C 해 주세요.');
+  }
+
+  function copyPlain(text, okMsg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { toast(okMsg); })
+        .catch(function () { toast('직접 복사해 주세요'); });
+      return;
+    }
+    var ta = document.createElement('textarea');
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); toast(okMsg); } catch (err) {}
+    document.body.removeChild(ta);
+  }
+
+  document.getElementById('copyPost').addEventListener('click', function () {
+    copyRich(postHtml(), postText(), '본문+태그를 복사했습니다. 네이버 블로그에 붙여넣으세요.');
+  });
+  document.getElementById('copyTitle').addEventListener('click', function () {
+    copyPlain("2026 연말정산 의료비·월세·교육비, 1월 누락 실수 정리", '제목을 복사했습니다.');
+  });
+  document.getElementById('copyTags').addEventListener('click', function () {
+    copyPlain("#연말정산 #의료비세액공제 #월세세액공제 #교육비세액공제 #2026연말정산 #2027연말정산 #신혼부부연말정산 #직장인연말정산 #1인가구연말정산 #간소화서비스 #경정청구 #국세청홈택스 #연말정산서류 #절세", '태그를 복사했습니다. 태그 입력칸에 붙여넣으세요.');
+  });
+})();
+</script>
+</body>
+</html>
