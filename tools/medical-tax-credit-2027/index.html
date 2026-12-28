@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2026년 귀속 의료비 세액공제 계산기 | 총급여 3% 문턱·난임 30%·한도 700만원</title>
+  <meta name="description" content="2026년 귀속(2027년 연말정산) 의료비 세액공제 계산기. 총급여 3% 문턱, 부양가족 700만원 한도, 산후조리원 200만원, 난임 30% 공제를 바로 계산하세요.">
+  <link rel="canonical" href="https://david7645.github.io/tax-calculator-kr/tools/medical-tax-credit-2027/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="김도현">
+  <meta name="theme-color" content="#0f3d4c">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="의료비 세액공제 계산기 2027">
+  <meta property="og:title" content="2026년 귀속 의료비 세액공제 계산기 | 총급여 3% 문턱·난임 30%·한도 700만원">
+  <meta property="og:description" content="2026년 귀속(2027년 연말정산) 의료비 세액공제 계산기. 총급여 3% 문턱, 부양가족 700만원 한도, 산후조리원 200만원, 난임 30% 공제를 바로 계산하세요.">
+  <meta property="og:url" content="https://david7645.github.io/tax-calculator-kr/tools/medical-tax-credit-2027/">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    :root {
+      --primary: #0f3d4c;
+      --accent: #0d7a8a;
+      --bg: #ffffff;
+      --sub: #f6f9fb;
+      --border: #d7e2e8;
+      --text: #1e293b;
+      --muted: #526374;
+      --danger: #b42318;
+      --success: #067647;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 20px 16px 56px;
+    }
+    header.site-header {
+      border-bottom: 1px solid var(--border);
+      background: var(--sub);
+    }
+    .header-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 1rem;
+      white-space: nowrap;
+    }
+    nav.top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    nav.top-nav a {
+      font-size: 0.85rem;
+      color: var(--primary);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 11px;
+      white-space: nowrap;
+    }
+    nav.top-nav a:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      text-decoration: none;
+    }
+    h1 {
+      margin: 22px 0 8px;
+      font-size: 1.7rem;
+      line-height: 1.25;
+      color: var(--primary);
+    }
+    .lead {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+    .card {
+      background: var(--sub);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+    .card h2 {
+      margin: 0 0 14px;
+      font-size: 1.15rem;
+      color: var(--primary);
+    }
+    .grid-form {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .field.full { grid-column: 1 / -1; }
+    label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    input[type="text"], select {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 1rem;
+    }
+    input[type="text"]:focus, select:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+      border-color: var(--accent);
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+    button {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      background: var(--bg);
+      color: var(--primary);
+    }
+    button.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+    button.chip {
+      background: #e9f3f5;
+      border-color: #b7d6dc;
+      color: var(--primary);
+    }
+    button:hover { opacity: 0.92; }
+    .result-box {
+      margin-top: 20px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .warn {
+      color: var(--danger);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .warn:empty { display: none; }
+    .status-line {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--success);
+      margin-bottom: 12px;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .kpi {
+      background: var(--sub);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .kpi .k-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .kpi .k-val {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .kpi.highlight {
+      background: #eef7f8;
+      border-color: var(--accent);
+    }
+    .kpi.highlight .k-val {
+      font-size: 1.45rem;
+      color: var(--accent);
+    }
+    .detail-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 16px;
+      font-size: 0.9rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .detail-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px dashed var(--border);
+      padding: 5px 0;
+    }
+    .note-line {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .note-line:empty { display: none; }
+    section.seo-sec {
+      margin-top: 28px;
+    }
+    section.seo-sec h2 {
+      font-size: 1.25rem;
+      color: var(--primary);
+      border-left: 4px solid var(--accent);
+      padding-left: 10px;
+      margin: 26px 0 12px;
+    }
+    section.seo-sec h3 {
+      font-size: 1.02rem;
+      color: var(--primary);
+      margin: 18px 0 6px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 18px;
+      font-size: 0.9rem;
+      background: var(--bg);
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 9px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--sub);
+      color: var(--primary);
+      font-weight: 700;
+    }
+    .faq-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      background: var(--sub);
+    }
+    .faq-q {
+      font-weight: 700;
+      color: var(--primary);
+      margin: 0 0 4px;
+    }
+    .faq-a {
+      margin: 0;
+      color: var(--text);
+      font-size: 0.93rem;
+    }
+    footer.site-footer {
+      margin-top: 36px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    @media (max-width: 680px) {
+      .grid-form, .kpi-grid, .detail-list {
+        grid-template-columns: 1fr;
+      }
+      h1 { font-size: 1.4rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="https://david7645.github.io/tax-calculator-kr/">세금 계산기 허브</a>
+      <nav class="top-nav" aria-label="다른 계산기">
+        <a href="https://david7645.github.io/tax-calculator-kr/">절세 계산기(연금저축·고향사랑)</a>
+        <a href="https://david7645.github.io/tax-calculator-kr/tools/net-salary-2027/">연봉 실수령액 계산기</a>
+        <a href="https://david7645.github.io/tax-calculator-kr/tools/rent-tax-credit-2027/">월세 세액공제 계산기 2027</a>
+        <a href="https://david7645.github.io/tax-calculator-kr/tools/card-deduction-2027/">신용카드 소득공제 계산기 2027</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>2026년 귀속 의료비 세액공제 계산기</h1>
+    <p class="lead">2026년 1월 1일부터 12월 31일까지 지출한 의료비가 2026년 귀속(2027년 1~2월 회사 연말정산) 대상입니다. 근로소득이 있는 거주자(일용근로자 제외)가 기본공제대상자를 위해 지급한 의료비가 대상이며 기본공제대상자는 나이·소득 제한을 받지 않습니다(소득금액 100만원·총급여 500만원을 초과해 기본공제를 받지 못하는 배우자를 위해 지출한 의료비도 가능).</p>
+
+    <section class="card" aria-labelledby="calcHeading">
+      <h2 id="calcHeading">내 의료비 세액공제 계산</h2>
+      <div class="grid-form">
+        <div class="field">
+          <label for="salary">2026년 연간 총급여(세전, 비과세 제외)</label>
+          <input type="text" id="salary" inputmode="numeric" value="50,000,000" placeholder="예: 50,000,000">
+        </div>
+        <div class="field">
+          <label for="other">그 외 부양가족 의료비 (배우자·부모님·자녀 등 — 연 700만원 한도, 15%)</label>
+          <input type="text" id="other" inputmode="numeric" value="4,000,000" placeholder="0">
+        </div>
+        <div class="field">
+          <label for="self">본인·65세 이상·6세 이하·장애인·건강보험 산정특례자 의료비 (한도 없음, 15%)</label>
+          <input type="text" id="self" inputmode="numeric" value="1,000,000" placeholder="0">
+        </div>
+        <div class="field">
+          <label for="premature">미숙아·선천성이상아 의료비 (한도 없음, 20%)</label>
+          <input type="text" id="premature" inputmode="numeric" value="0" placeholder="0">
+        </div>
+        <div class="field">
+          <label for="infertility">난임시술비 (한도 없음, 30%)</label>
+          <input type="text" id="infertility" inputmode="numeric" value="0" placeholder="0">
+        </div>
+        <div class="field">
+          <label for="nursery">산후조리원비 (출산 1회당 200만원 한도, 15%)</label>
+          <input type="text" id="nursery" inputmode="numeric" value="0" placeholder="0">
+        </div>
+        <div class="field">
+          <label for="nurseryWho">산후조리원비는 어느 쪽 의료비로 공제하나요?</label>
+          <select id="nurseryWho">
+            <option value="other" selected>그 외 부양가족(배우자 등) — 연 700만원 한도에 합산</option>
+            <option value="self">본인(산모 등) — 한도 없는 의료비에 합산</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="births">출산 횟수 (산후조리원 한도 200만원 × 횟수)</label>
+          <select id="births">
+            <option value="1" selected>1회</option>
+            <option value="2">2회</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="chip" id="ex1Btn">예시 1 채우기</button>
+        <button type="button" class="chip" id="ex2Btn">예시 2 채우기</button>
+        <button type="button" class="primary" id="calcBtn">계산하기</button>
+        <button type="button" id="resetBtn">초기화</button>
+      </div>
+
+      <div class="result-box" aria-live="polite">
+        <p class="warn" id="resWarn"></p>
+        <p class="status-line" id="resStatus"></p>
+
+        <div class="kpi-grid">
+          <div class="kpi highlight">
+            <div class="k-label">최종 세액공제액</div>
+            <div class="k-val" id="resCredit">—</div>
+          </div>
+          <div class="kpi">
+            <div class="k-label">지방소득세 포함 절세 효과</div>
+            <div class="k-val" id="resLocal">—</div>
+          </div>
+          <div class="kpi">
+            <div class="k-label">총급여 3% 문턱</div>
+            <div class="k-val" id="resMin">—</div>
+          </div>
+        </div>
+
+        <ul class="detail-list">
+          <li><span>의료비 합계(한도 반영 후)</span><strong id="resTotal">—</strong></li>
+          <li><span>그 외 부양가족 공제대상</span><strong id="resOtherElig">—</strong></li>
+          <li><span>본인 등 공제대상</span><strong id="resSelfElig">—</strong></li>
+          <li><span>미숙아·선천성이상아 공제대상</span><strong id="resPrematureElig">—</strong></li>
+          <li><span>난임시술비 공제대상</span><strong id="resInfertilityElig">—</strong></li>
+          <li><span>일반 공제액(15%)</span><strong id="resCredit15">—</strong></li>
+          <li><span>미숙아·선천성이상아 공제액(20%)</span><strong id="resCredit20">—</strong></li>
+          <li><span>난임시술비 공제액(30%)</span><strong id="resCredit30">—</strong></li>
+        </ul>
+
+        <p class="note-line" id="resNurseryNote"></p>
+        <p class="note-line" id="resNote"></p>
+      </div>
+    </section>
+
+    <section class="seo-sec">
+      <h2>핵심 공제 기준 및 안내</h2>
+      <ul>
+        <li>공제율: 일반 15%, 미숙아·선천성이상아 의료비 20%, 난임시술비 30%.</li>
+        <li>공제 한도: 본인·65세 이상·6세 이하·장애인·건강보험 산정특례자 의료비, 미숙아·선천성이상아 의료비, 난임시술비는 한도 없음. 그 외 기본공제대상자 의료비는 연 700만원 한도. 산후조리원비는 출산 1회당 200만원 한도(산모 본인 의료비로 공제하면 한도 없는 쪽, 배우자 등으로 공제하면 연 700만원 한도에 합산).</li>
+        <li>총급여액의 3% 초과분만 공제 대상입니다. 3% 상당액은 공제율이 낮은 항목부터 ① 그 외 부양가족 의료비 → ② 본인·65세 이상·6세 이하·장애인·건강보험 산정특례자 의료비 → ③ 미숙아·선천성이상아 의료비 → ④ 난임시술비 순서로 차감합니다.</li>
+        <li>나이 기준: 과세기간 개시일(2026.1.1.) 현재 6세 이하(2019년 1월 2일 이후 출생), 과세기간 종료일(2026.12.31.) 현재 65세 이상(1961년 12월 31일 이전 출생).</li>
+        <li>건강보험 산정특례자: 중증질환자, 희귀난치성질환자 또는 결핵환자로 등록(재등록)된 자.</li>
+        <li>의료비 범위(시행령 제118조의5): 의료기관 진찰·치료·질병예방 비용, 의약품(한약 포함), 장애인 보장구·처방에 따른 의료기기 구입·임차비, 시력보정용 안경·콘택트렌즈(1명당 연 50만원 이내), 보청기, 노인장기요양급여·장애인활동지원급여 본인부담금, 산후조리원비(출산 1회당 200만원 이내). 미용·성형수술 비용과 건강증진을 위한 의약품 구입비는 제외.</li>
+        <li>의료비에서 빼야 하는 금액: 실손의료보험금 등으로 보전받은 금액, 국민건강보험공단 본인부담금상한제 사후환급금, 국외 의료기관 지출, 간병인 비용. 화면에는 실손보험금을 받은 금액을 뺀 본인 부담액을 입력합니다.</li>
+        <li>산후조리원비 200만원 한도는 총급여 7,000만원 이하 요건 없이 모든 근로자가 적용됩니다(2024년 귀속분부터 총급여 기준 폐지).</li>
+        <li>2026년 귀속 의료비 세액공제의 공제율·한도는 2025년과 동일합니다(소득세법 제59조의4 제2항, 2026.7.1. 시행 법률 제21221호 / 시행령 제118조의5, 2026.12.3. 시행).</li>
+        <li>지방소득세: 세액공제로 소득세가 줄어드는 만큼 지방소득세(소득세액의 10%)도 함께 줄어 지방소득세 포함 절세 효과는 약 1.1배입니다.</li>
+      </ul>
+
+      <h2>표 1. 의료비 항목별 공제율·한도 (2026년 귀속)</h2>
+      <table>
+        <thead>
+          <tr><th>구분</th><th>한도</th><th>공제율</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>그 외 기본공제대상자 의료비</td><td>연 700만원</td><td>15%</td></tr>
+          <tr><td>본인·65세 이상·6세 이하·장애인·건강보험 산정특례자</td><td>한도 없음</td><td>15%</td></tr>
+          <tr><td>미숙아·선천성이상아</td><td>한도 없음</td><td>20%</td></tr>
+          <tr><td>난임시술비</td><td>한도 없음</td><td>30%</td></tr>
+          <tr><td>산후조리원비</td><td>출산 1회당 200만원</td><td>15%</td></tr>
+        </tbody>
+      </table>
+
+      <h2>표 2. 총급여 3% 문턱 차감 순서</h2>
+      <table>
+        <thead>
+          <tr><th>순서</th><th>차감 대상</th><th>비고</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>그 외 부양가족 의료비</td><td>연 700만원 한도, 15%</td></tr>
+          <tr><td>2</td><td>본인·65세 이상·6세 이하·장애인·산정특례자 의료비</td><td>한도 없음, 15%</td></tr>
+          <tr><td>3</td><td>미숙아·선천성이상아 의료비</td><td>한도 없음, 20%</td></tr>
+          <tr><td>4</td><td>난임시술비</td><td>한도 없음, 30%</td></tr>
+        </tbody>
+      </table>
+
+      <h2>표 3. 의료비 포함·제외 범위</h2>
+      <table>
+        <thead>
+          <tr><th>구분</th><th>내용</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>포함</td><td>의료기관 진찰·치료·질병예방 비용, 의약품(한약 포함), 장애인 보장구·처방 의료기기, 시력보정용 안경·콘택트렌즈(1인당 연 50만원), 보청기, 노인장기요양·장애인활동지원 본인부담금, 산후조리원비(출산 1회당 200만원)</td></tr>
+          <tr><td>제외</td><td>실손의료보험금 등 보전금액, 본인부담금상한제 사후환급금, 국외 의료기관 비용, 간병인 비용, 미용·성형수술 비용, 건강증진 의약품</td></tr>
+        </tbody>
+      </table>
+
+      <h2>표 4. 2026년 귀속 연말정산 주요 일정</h2>
+      <p>2026년 귀속 연말정산 일정(국세청 2026.12.16. 안내): 2027.1.14. 회사 일괄제공 명단 등록 마감, 1.15. 연말정산 간소화 서비스 개통(46종), 1.15.~1.17. 의료비 신고센터, 1.19. 근로자 일괄제공 동의 마감, 1.20.~1.22. 회사에 자료 제공, 3.10. 지급명세서 제출, 4.9. 환급금 지급 법정기한.</p>
+      <table>
+        <thead>
+          <tr><th>날짜</th><th>일정</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1.14.</td><td>회사 일괄제공 명단 등록 마감</td></tr>
+          <tr><td>1.15.</td><td>연말정산 간소화 서비스 개통(46종)</td></tr>
+          <tr><td>1.15.~1.17.</td><td>의료비 신고센터 운영</td></tr>
+          <tr><td>1.19.</td><td>근로자 일괄제공 동의 마감</td></tr>
+          <tr><td>1.20.~1.22.</td><td>회사에 자료 제공</td></tr>
+          <tr><td>3.10.</td><td>지급명세서 제출</td></tr>
+          <tr><td>4.9.</td><td>환급금 지급 법정기한</td></tr>
+        </tbody>
+      </table>
+
+      <h2>계산 예시 및 절세 효과</h2>
+      <ul>
+        <li>계산 예시 1: 총급여 5,000만원(3% = 150만원), 그 외 부양가족 의료비 400만원, 본인 의료비 100만원 → 그 외 부양가족 400만원 − 150만원 = 250만원 × 15% = 375,000원, 본인 100만원 × 15% = 150,000원 → 총 525,000원(지방소득세 포함 약 577,500원).</li>
+        <li>계산 예시 2: 총급여 6,000만원(3% = 180만원), 그 외 부양가족 의료비 100만원 + 산후조리원비 250만원(한도 200만원 반영 → 합계 300만원), 본인 의료비 50만원, 난임시술비 300만원 → 그 외 부양가족 300만원 − 180만원 = 120만원 × 15% = 180,000원, 본인 50만원 × 15% = 75,000원, 난임시술비 300만원 × 30% = 900,000원 → 총 1,155,000원(지방소득세 포함 약 1,270,500원).</li>
+      </ul>
+
+      <h2>자주 묻는 질문 (FAQ)</h2>
+      <div class="faq-item">
+        <p class="faq-q">Q1. 총급여 3% 문턱은 무엇인가요?</p>
+        <p class="faq-a">2026년 한 해 동안 지출한 의료비 합계가 총급여액의 3%를 넘어야 그 초과분부터 세액공제 대상이 됩니다. 총급여 5,000만원이면 150만원을 넘는 금액부터입니다. 3% 상당액은 그 외 부양가족 의료비 → 본인 등 의료비 → 미숙아·선천성이상아 → 난임시술비 순서로 차감합니다.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">Q2. 일부러 부모님이나 배우자 명의로 공제를 몰아줄 수 있나요?</p>
+        <p class="faq-a">의료비 세액공제는 실제로 지급한 근로자가 공제받는 제도입니다. 맞벌이 배우자를 위해 지출한 의료비도 근로자가 공제받을 수 있고, 그 경우 그 외 부양가족 의료비(연 700만원 한도)로 합산됩니다. 같은 의료비를 부부가 각각 공제할 수는 없습니다.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">Q3. 난임시술비와 미숙아·선천성이상아 의료비는 왜 따로 입력하나요?</p>
+        <p class="faq-a">홈택스 연말정산간소화 자료에는 일반 의료비와 구분 없이 제공되므로 근로자가 진료비 납입확인서·진단서 등으로 직접 분류해 입력해야 합니다. 난임시술비는 30%, 미숙아·선천성이상아 의료비는 20%로 공제율이 더 높고 한도도 없습니다.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">Q4. 산후조리원비 200만원 한도와 총급여 7,000만원 기준은?</p>
+        <p class="faq-a">산후조리원비는 출산 1회당 200만원 한도로 의료비 세액공제 대상입니다. 2024년 귀속분부터 총급여 7,000만원 이하 조건이 폐지되어 소득과 관계없이 공제받을 수 있습니다. 산모 본인 의료비로 공제하면 한도 없는 항목에, 남편이 배우자를 위해 공제하면 그 외 부양가족 의료비(연 700만원 한도)에 합산됩니다.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">Q5. 실손보험금을 받았는데 의료비에 그대로 넣어도 되나요?</p>
+        <p class="faq-a">안 됩니다. 실손의료보험금 등으로 보전받은 금액을 뺀 본인 부담액만 의료비에 포함합니다. 본인부담금상한제 사후환급금, 국외 의료기관 지출, 간병인 비용, 미용·성형수술 비용도 제외됩니다.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">Q6. 지방소득세도 함께 줄어드나요?</p>
+        <p class="faq-a">의료비 세액공제는 종합소득산출세액에서 직접 빼는 세액공제입니다. 소득세가 줄어드는 만큼 지방소득세(소득세액의 10%)도 함께 줄어 지방소득세 포함 절세 효과는 국세 공제액의 약 1.1배입니다.</p>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <p>출처: 소득세법 제59조의4 제2항·시행령 제118조의5 / 국세청 연말정산 안내·2026년 연말정산 신고안내 / 국세청 2026.12.16. 보도참고자료 / 국가법령정보센터. 2026.12.28. 기준 확인. 참고용 계산기이며 세무 자문이 아닙니다.</p>
+      <div class="footer-links">
+        <a href="https://david7645.github.io/tax-calculator-kr/">절세 계산기(연금저축·고향사랑)</a>
+        <a href="https://david7645.github.io/tax-calculator-kr/tools/net-salary-2027/">연봉 실수령액 계산기</a>
+        <a href="https://david7645.github.io/tax-calculator-kr/tools/rent-tax-credit-2027/">월세 세액공제 계산기 2027</a>
+        <a href="https://david7645.github.io/tax-calculator-kr/tools/card-deduction-2027/">신용카드 소득공제 계산기 2027</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const LIMIT_OTHER = 7000000;
+      const LIMIT_NURSERY = 2000000;
+
+      const salaryEl = document.getElementById("salary");
+      const otherEl = document.getElementById("other");
+      const selfEl = document.getElementById("self");
+      const prematureEl = document.getElementById("premature");
+      const infertilityEl = document.getElementById("infertility");
+      const nurseryEl = document.getElementById("nursery");
+      const nurseryWhoEl = document.getElementById("nurseryWho");
+      const birthsEl = document.getElementById("births");
+
+      const ex1Btn = document.getElementById("ex1Btn");
+      const ex2Btn = document.getElementById("ex2Btn");
+      const calcBtn = document.getElementById("calcBtn");
+      const resetBtn = document.getElementById("resetBtn");
+
+      const resWarn = document.getElementById("resWarn");
+      const resStatus = document.getElementById("resStatus");
+      const resMin = document.getElementById("resMin");
+      const resTotal = document.getElementById("resTotal");
+      const resNurseryNote = document.getElementById("resNurseryNote");
+      const resOtherElig = document.getElementById("resOtherElig");
+      const resSelfElig = document.getElementById("resSelfElig");
+      const resPrematureElig = document.getElementById("resPrematureElig");
+      const resInfertilityElig = document.getElementById("resInfertilityElig");
+      const resCredit15 = document.getElementById("resCredit15");
+      const resCredit20 = document.getElementById("resCredit20");
+      const resCredit30 = document.getElementById("resCredit30");
+      const resCredit = document.getElementById("resCredit");
+      const resLocal = document.getElementById("resLocal");
+      const resNote = document.getElementById("resNote");
+
+      const numInputs = [salaryEl, otherEl, selfEl, prematureEl, infertilityEl, nurseryEl];
+
+      function parseNum(str) {
+        const cleaned = String(str || "").replace(/[,\s원]/g, "");
+        if (cleaned === "" || !/^[0-9]+$/.test(cleaned)) return NaN;
+        return parseInt(cleaned, 10);
+      }
+
+      function fmt(n) {
+        return Math.round(n).toLocaleString("ko-KR");
+      }
+
+      function formatInputComma(el) {
+        const cleaned = el.value.replace(/[^0-9]/g, "");
+        if (cleaned === "") return;
+        el.value = Number(cleaned).toLocaleString("ko-KR");
+      }
+
+      function setDashAll() {
+        resStatus.textContent = "—";
+        resMin.textContent = "—";
+        resTotal.textContent = "—";
+        resNurseryNote.textContent = "—";
+        resOtherElig.textContent = "—";
+        resSelfElig.textContent = "—";
+        resPrematureElig.textContent = "—";
+        resInfertilityElig.textContent = "—";
+        resCredit15.textContent = "—";
+        resCredit20.textContent = "—";
+        resCredit30.textContent = "—";
+        resCredit.textContent = "—";
+        resLocal.textContent = "—";
+        resNote.textContent = "—";
+      }
+
+      function calculate() {
+        const G = parseNum(salaryEl.value);
+        const other = parseNum(otherEl.value);
+        const self = parseNum(selfEl.value);
+        const premature = parseNum(prematureEl.value);
+        const infertility = parseNum(infertilityEl.value);
+        const nursery = parseNum(nurseryEl.value);
+        const births = parseInt(birthsEl.value, 10);
+        const who = nurseryWhoEl.value;
+
+        if (isNaN(G) || G <= 0) {
+          resWarn.textContent = "총급여를 0보다 큰 숫자로 입력해 주세요.(예: 50,000,000)";
+          setDashAll();
+          return;
+        }
+        if ([other, self, premature, infertility, nursery].some(v => isNaN(v) || v < 0)) {
+          resWarn.textContent = "의료비는 0 이상의 숫자로 입력해 주세요.";
+          setDashAll();
+          return;
+        }
+
+        resWarn.textContent = "";
+
+        const T = Math.floor(G * 3 / 100);
+        const capN = births * LIMIT_NURSERY;
+        const nUsed = Math.min(nursery, capN);
+        const otherRaw = other + (who === "other" ? nUsed : 0);
+        const selfRaw = self + (who === "self" ? nUsed : 0);
+        const total = otherRaw + selfRaw + premature + infertility;
+
+        let rem = T;
+        const dUse = Math.min(otherRaw, rem); rem = rem - dUse;
+        const otherElig = Math.min(otherRaw - dUse, LIMIT_OTHER);
+
+        const cUse = Math.min(selfRaw, rem); rem = rem - cUse;
+        const selfElig = selfRaw - cUse;
+
+        const bUse = Math.min(premature, rem); rem = rem - bUse;
+        const prematureElig = premature - bUse;
+
+        const aUse = Math.min(infertility, rem); rem = rem - aUse;
+        const infertilityElig = infertility - aUse;
+
+        const credit15 = Math.floor((otherElig + selfElig) * 15 / 100);
+        const credit20 = Math.floor(prematureElig * 20 / 100);
+        const credit30 = Math.floor(infertilityElig * 30 / 100);
+        const credit = credit15 + credit20 + credit30;
+        const local = Math.floor(credit * 11 / 10);
+
+        resMin.textContent = fmt(T) + "원";
+        resTotal.textContent = fmt(total) + "원";
+
+        if (nursery === 0) {
+          resNurseryNote.textContent = "";
+        } else if (nursery <= capN) {
+          resNurseryNote.textContent = "산후조리원비 " + fmt(nursery) + "원 전액이 한도(출산 1회당 200만원 × " + births + "회 = " + fmt(capN) + "원) 이내입니다.";
+        } else {
+          resNurseryNote.textContent = "산후조리원비 " + fmt(nursery) + "원 중 한도(출산 1회당 200만원 × " + births + "회 = " + fmt(capN) + "원)를 넘는 " + fmt(nursery - capN) + "원은 공제대상에서 제외했습니다.";
+        }
+
+        resOtherElig.textContent = fmt(otherElig) + "원";
+        resSelfElig.textContent = fmt(selfElig) + "원";
+        resPrematureElig.textContent = fmt(prematureElig) + "원";
+        resInfertilityElig.textContent = fmt(infertilityElig) + "원";
+
+        resCredit15.textContent = fmt(credit15) + "원";
+        resCredit20.textContent = fmt(credit20) + "원";
+        resCredit30.textContent = fmt(credit30) + "원";
+        resCredit.textContent = fmt(credit) + "원";
+        resLocal.textContent = "약 " + fmt(local) + "원";
+
+        if (total === 0) {
+          resStatus.textContent = "의료비를 입력하면 세액공제액이 계산됩니다.";
+        } else if (credit === 0) {
+          resStatus.textContent = "의료비 합계 " + fmt(total) + "원이 총급여의 3%(" + fmt(T) + "원) 이하라 세액공제 대상 금액이 없습니다.";
+        } else {
+          resStatus.textContent = "총급여의 3%(" + fmt(T) + "원)를 넘는 의료비에 공제율을 적용해 총 " + fmt(credit) + "원(지방소득세 포함 약 " + fmt(local) + "원)을 세액공제받습니다.";
+        }
+
+        resNote.textContent = "2026년 귀속 · 총급여 " + fmt(G) + "원 · 의료비 합계 " + fmt(total) + "원 · 3% 문턱 " + fmt(T) + "원 · 총 세액공제 " + fmt(credit) + "원";
+      }
+
+      function applyExample1() {
+        salaryEl.value = "50,000,000";
+        otherEl.value = "4,000,000";
+        selfEl.value = "1,000,000";
+        prematureEl.value = "0";
+        infertilityEl.value = "0";
+        nurseryEl.value = "0";
+        nurseryWhoEl.value = "other";
+        birthsEl.value = "1";
+        calculate();
+      }
+
+      function applyExample2() {
+        salaryEl.value = "60,000,000";
+        otherEl.value = "1,000,000";
+        selfEl.value = "500,000";
+        prematureEl.value = "0";
+        infertilityEl.value = "3,000,000";
+        nurseryEl.value = "2,500,000";
+        nurseryWhoEl.value = "other";
+        birthsEl.value = "1";
+        calculate();
+      }
+
+      numInputs.forEach(el => {
+        el.addEventListener("input", () => {
+          formatInputComma(el);
+          calculate();
+        });
+      });
+
+      nurseryWhoEl.addEventListener("change", calculate);
+      birthsEl.addEventListener("change", calculate);
+      calcBtn.addEventListener("click", calculate);
+      ex1Btn.addEventListener("click", applyExample1);
+      ex2Btn.addEventListener("click", applyExample2);
+      resetBtn.addEventListener("click", applyExample1);
+
+      calculate();
+    })();
+  </script>
+</body>
+</html>
