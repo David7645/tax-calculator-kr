@@ -1,6 +1,9 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><title>prompt copy</title></head>
-<body><p>prompt</p><textarea id="ta" style="width:100%;height:90vh;">티스토리 29호 블로그 글의 본문 HTML 조각을 작성해 주세요. 아래 사양과 사실만 그대로 사용해 **HTML 조각 하나**(&lt;style&gt;·&lt;html&gt;·&lt;head&gt;·&lt;body&gt; 없이, 티스토리 HTML 블럭에 붙여넣을 내용)만 코드블록 하나로 출력하세요. 앞뒤 설명은 최소화하고, TITLE·TAGS 줄도 넣지 마세요.
+<body>
+<button id="b" onclick="navigator.clipboard.writeText(document.getElementById('ta').value).then(()=>{document.getElementById('st').textContent='copied '+document.getElementById('ta').value.length;})">복사</button>
+<div id="st">ready</div>
+<textarea id="ta" style="display:none">티스토리 29호 블로그 글의 본문 HTML 조각을 작성해 주세요. 아래 사양과 사실만 그대로 사용해 **HTML 조각 하나**(&lt;style&gt;·&lt;html&gt;·&lt;head&gt;·&lt;body&gt; 없이, 티스토리 HTML 블럭에 붙여넣을 내용)만 코드블록 하나로 출력하세요. 앞뒤 설명은 최소화하고, TITLE·TAGS 줄도 넣지 마세요.
 
 [글 정보]
 - 제목: 「2026년 귀속 맞벌이 부부 연말정산｜카드·의료비·월세·인적공제 몰아주기」
@@ -77,4 +80,5 @@
 - 기준일 2026.12.30.
 
 [출력] 코드블록 1개에 HTML 조각만. 설명 문장은 최소화.
-</textarea></body></html>
+</textarea>
+</body></html>
