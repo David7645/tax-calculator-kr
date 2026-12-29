@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2027년 자동차세 연납 계산기 | 1월 4.58%·배기량·차령·전기차 세액</title>
+  <meta name="description" content="2027년 자동차세 연납 계산기. 지방세법 기준 배기량·차령 경감·전기차 정액 세액과 1월(약 4.58%)·3월·6월·9월 연납 공제액·납부액을 계산합니다.">
+  <link rel="canonical" href="https://david7645.github.io/tax-calculator-kr/tools/car-tax-prepay-2027/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="김도현">
+  <meta name="theme-color" content="#0f3d4c">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="자동차세 연납 계산기 2027">
+  <meta property="og:title" content="2027년 자동차세 연납 계산기 | 1월 4.58%·배기량·차령·전기차 세액">
+  <meta property="og:description" content="2027년 자동차세 연납 계산기. 지방세법 기준 배기량·차령 경감·전기차 정액 세액과 1월·3월·6월·9월 연납 공제액·납부액을 계산합니다.">
+  <meta property="og:url" content="https://david7645.github.io/tax-calculator-kr/tools/car-tax-prepay-2027/">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    :root {
+      --primary: #0f3d4c;
+      --accent: #0d7a8a;
+      --bg: #ffffff;
+      --sub: #f6f9fb;
+      --border: #d7e2e8;
+      --text: #1e293b;
+      --muted: #526374;
+      --danger: #b42318;
+      --success: #067647;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      line-height: 1.6;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 16px 48px;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: var(--sub);
+    }
+    .header-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 16px;
+    }
+    .brand {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 15px;
+      white-space: nowrap;
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      font-size: 13px;
+    }
+    nav a { color: var(--muted); }
+    nav a:hover { color: var(--primary); }
+    h1 {
+      margin: 24px 0 8px;
+      font-size: 28px;
+      line-height: 1.25;
+      color: var(--primary);
+    }
+    .lead {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 24px;
+      box-shadow: 0 1px 2px rgba(15, 61, 76, 0.04);
+    }
+    .card h2 {
+      margin: 0 0 16px;
+      font-size: 19px;
+      color: var(--primary);
+    }
+    .grid-form {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field-full { grid-column: 1 / -1; }
+    label { font-size: 14px; font-weight: 600; color: var(--text); }
+    select, input[type="text"] {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 15px;
+      color: var(--text);
+      background: var(--bg);
+    }
+    select:focus, input[type="text"]:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+      border-color: var(--accent);
+    }
+    input[disabled] {
+      background: var(--sub);
+      color: var(--muted);
+    }
+    .help { font-size: 12.5px; color: var(--muted); margin: 0; }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+    button {
+      border: 1px solid var(--border);
+      background: var(--sub);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 9px 13px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { border-color: var(--accent); color: var(--primary); }
+    button.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    button.primary:hover { background: var(--accent); border-color: var(--accent); }
+    .warn {
+      margin-top: 14px;
+      color: var(--danger);
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .warn:empty { display: none; }
+    .status-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: var(--sub);
+      border-left: 4px solid var(--accent);
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--primary);
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .kpi {
+      background: var(--sub);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .kpi .k { font-size: 12px; color: var(--muted); }
+    .kpi .v { font-size: 16px; font-weight: 700; color: var(--primary); margin-top: 2px; }
+    .note-line {
+      margin: 10px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .small-note {
+      margin: 8px 0 0;
+      font-size: 13px;
+      color: var(--success);
+      font-weight: 600;
+    }
+    .small-note:empty { display: none; }
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      min-width: 540px;
+    }
+    th, td {
+      padding: 9px 11px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    th {
+      background: var(--sub);
+      color: var(--primary);
+      font-weight: 700;
+    }
+    tr:last-child td { border-bottom: none; }
+    .best-line {
+      margin: 12px 0 4px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--success);
+    }
+    .summary-line {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    section.seo { margin-top: 28px; }
+    section.seo h2 {
+      font-size: 20px;
+      color: var(--primary);
+      margin: 26px 0 10px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--border);
+    }
+    section.seo h3 {
+      font-size: 15.5px;
+      color: var(--primary);
+      margin: 16px 0 6px;
+    }
+    section.seo ul { padding-left: 20px; margin: 6px 0 14px; }
+    section.seo li { margin-bottom: 6px; font-size: 14px; }
+    .faq-item {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      background: var(--sub);
+    }
+    .faq-q { font-weight: 700; color: var(--primary); margin: 0 0 4px; font-size: 14.5px; }
+    .faq-a { margin: 0; font-size: 13.8px; color: var(--text); }
+    footer {
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      margin-top: 8px;
+    }
+    @media (max-width: 720px) {
+      .grid-form { grid-template-columns: 1fr; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      h1 { font-size: 23px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a class="brand" href="https://david7645.github.io/tax-calculator-kr/">절세 계산기 허브</a>
+      <nav aria-label="다른 계산기">
+        <a href="https://david7645.github.io/tax-calculator-kr/">절세 계산기(연금저축·고향사랑)</a>
+        <a href="https://david7645.github.io/tax-calculator-kr/tools/net-salary-2027/">연봉 실수령액 계산기</a>
+        <a href="https://david7645.github.io/tax-calculator-kr/tools/social-insurance-2027/">4대보험 계산기 2027</a>
+        <a href="https://david7645.github.io/tax-calculator-kr/tools/medical-tax-credit-2027/">의료비 세액공제 계산기</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <h1>2027년 자동차세 연납 계산기</h1>
+    <p class="lead">2027년 1월 연납(1.16~2.1, 약 4.58% 공제)을 비롯해 3월·6월·9월 연납 공제액과 정기분 합계를 계산합니다.</p>
+
+    <section class="card" aria-label="자동차세 연납 계산기">
+      <h2>내 2027년 자동차세 연납 계산</h2>
+      <div class="grid-form">
+        <div class="field">
+          <label for="carType">차량 유형</label>
+          <select id="carType">
+            <option value="ice" selected>일반 승용차 (배기량 기준 과세)</option>
+            <option value="ev">전기·태양열·알코올 등 그 밖의 승용차 (정액 10만원)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="cc">배기량 (cc)</label>
+          <input type="text" id="cc" inputmode="numeric" value="1998" placeholder="예: 1998">
+        </div>
+        <div class="field">
+          <label for="age">2027년 차령 (년)</label>
+          <input type="text" id="age" inputmode="numeric" value="6" placeholder="예: 6">
+        </div>
+        <p class="help field-full">3년 이상부터 연 5%씩 경감(최대 50%, 12년 초과는 12년으로 계산). 예: 2022년 등록 → 2027년 차령 6년</p>
+      </div>
+
+      <div class="actions">
+        <button type="button" id="ex1Btn">예시 1: 1,998cc·차령 6년</button>
+        <button type="button" id="ex2Btn">예시 2: 전기차</button>
+        <button type="button" id="ex3Btn">예시 3: 2,000cc 신차</button>
+        <button type="button" id="calcBtn" class="primary">계산하기</button>
+        <button type="button" id="resetBtn">초기화</button>
+      </div>
+
+      <div id="resWarn" class="warn" aria-live="polite"></div>
+
+      <div aria-live="polite">
+        <div id="resStatus" class="status-box"></div>
+
+        <div class="kpi-grid">
+          <div class="kpi"><div class="k">경감 전 자동차세(연)</div><div class="v" id="resBase"></div></div>
+          <div class="kpi"><div class="k">차령 경감률</div><div class="v" id="resRate"></div></div>
+          <div class="kpi"><div class="k">자동차세 연세액(본세)</div><div class="v" id="resTaxYear"></div></div>
+          <div class="kpi"><div class="k">지방교육세(30%)</div><div class="v" id="resEduYear"></div></div>
+          <div class="kpi"><div class="k">정기분 합계</div><div class="v" id="resTotalYear"></div></div>
+          <div class="kpi"><div class="k">6월·12월 기분 납부액</div><div class="v" id="resInstallment"></div></div>
+        </div>
+
+        <p id="resAgeNote" class="note-line"></p>
+        <p id="resSmallNote" class="small-note"></p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>연납 시기</th>
+                <th>공제액</th>
+                <th>연간 납부액</th>
+                <th>절약액</th>
+                <th>실질 할인율</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1월 연납 (1.16~2.1)</td>
+                <td id="resJanCredit"></td>
+                <td id="resJanPay"></td>
+                <td id="resJanSave"></td>
+                <td id="resJanRate"></td>
+              </tr>
+              <tr>
+                <td>3월 연납 (3.16~3.31)</td>
+                <td id="resMarCredit"></td>
+                <td id="resMarPay"></td>
+                <td id="resMarSave"></td>
+                <td id="resMarRate"></td>
+              </tr>
+              <tr>
+                <td>6월 연납 (6.16~6.30)</td>
+                <td id="resJunCredit"></td>
+                <td id="resJunPay"></td>
+                <td id="resJunSave"></td>
+                <td id="resJunRate"></td>
+              </tr>
+              <tr>
+                <td>9월 연납 (9.16~9.30)</td>
+                <td id="resSepCredit"></td>
+                <td id="resSepPay"></td>
+                <td id="resSepSave"></td>
+                <td id="resSepRate"></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p id="resBest" class="best-line"></p>
+        <p id="resNote" class="summary-line"></p>
+      </div>
+    </section>
+
+    <section class="seo">
+      <h2>세법 기준 및 안내</h2>
+      <ul>
+        <li>2027년 비영업용 승용자동차 표준세율 기준입니다(지방세법 제127조 제1항). 배기량 1,000cc 이하 cc당 80원 · 1,600cc 이하 cc당 140원 · 1,600cc 초과 cc당 200원. 배기량 구간의 세율을 전체 배기량에 곱합니다(누진 아님).</li>
+        <li>전기·태양열·알코올 등 '그 밖의 승용자동차'(시행령 제123조 제2호)는 배기량과 관계없이 비영업용 연 10만원 정액입니다. 차령 경감이 적용되지 않습니다.</li>
+        <li>차령 경감: 비영업용 승용자동차(배기량 기준)는 차령 3년 이상이면 각 기분 세액 = A/2 − (A/2 × 5/100)(n − 2)로 줄어듭니다. A는 배기량 기준 연세액, n은 차령(2 ≤ n ≤ 12, 12년 초과는 12년으로 봄). 3년차 5%, 5년차 15%, 10년차 40%, 12년차 이상 50% 경감입니다.</li>
+        <li>지방교육세: 비영업용 승용자동차는 납부할 자동차세액의 30%가 지방교육세로 함께 부과됩니다(지방세법 제151조 제1항 제7호). 연납으로 자동차세가 줄면 지방교육세도 줄어든 자동차세액의 30%로 다시 계산합니다.</li>
+        <li>연납 공제: 연세액을 한꺼번에 낼 때 납부기한 다음 날부터 12월 31일까지의 기간에 해당하는 세액에 이자율 연 5%(시행령 제125조 제6항)를 곱해 공제합니다(법 제128조 제3항, 상한 10%). 2027년은 평년 365일입니다.</li>
+        <li>1월 연납: 1.16(토)~1.31(일) 신청·납부, 1.31이 일요일이어서 기한은 2.1(월)까지(지방세기본법 제24조). 공제액 = 연세액 × 334/365 × 5% → 연세액 대비 약 4.58%.</li>
+        <li>3월 연납: 3.16(화)~3.31(수). 공제액 = 연세액 × 275/365 × 5% → 약 3.77%.</li>
+        <li>6월 연납: 6.16(수)~6.30(수). 제2기분 세액 × 5% (하반기분만 공제) → 연세액 대비 약 2.5%.</li>
+        <li>9월 연납: 9.16(목)~9.30(목). 제2기분 세액 × 92/184 × 5% → 약 1.25%.</li>
+        <li>공제액·지방교육세는 10원 미만을 버립니다. 실제 고지서는 자동차세와 지방교육세를 각각 계산해 끝수를 처리하므로 몇 원 차이가 날 수 있습니다.</li>
+        <li>신청: 위택스(wetax.go.kr)·스마트위택스(서울 등록 차량은 서울시 이택스·STAX), 관할 시·군·구청 세무과 방문·전화. 연납분은 자동이체가 되지 않으므로 기한 안에 직접 납부해야 합니다. 2026년에는 위택스 중단으로 기한이 2.4까지 연장된 사례가 있습니다.</li>
+        <li>연세액이 10만원 이하인 자동차세(전기차 등)는 지자체가 제1기분(6월)에 전액을 부과·징수할 수 있습니다(법 제128조 제4항). 위택스 안내상 1월·3월에만 연납 신청이 가능합니다.</li>
+        <li>2027년 자동차세 세율·차령 경감·연납 공제(이자율 5%)·지방교육세 30%는 2026년과 동일합니다(지방세법 [시행 2026.7.1.] 법률 제21308호, 시행령 [시행 2026.12.3.] 대통령령 제36878호). 2027년 1월분 공제율을 따로 확정한 행정안전부 공고는 2026.12.29. 기준 확인되지 않아 현행 시행령 5%를 전제로 계산했습니다.</li>
+        <li>지자체가 조례로 표준세율의 50%까지 올릴 수 있고(제127조 제3항), 지방교육세도 ±50% 범위에서 가감할 수 있습니다(제151조 제2항). 장애인·국가유공자·저공해차 감면, 신규등록·이전·말소 일할계산은 반영하지 않았습니다.</li>
+      </ul>
+
+      <h2>표 1. 비영업용 승용자동차 자동차세 표준세율 (2027년)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>구분</th><th>배기량</th><th>cc당 세액</th><th>예시(경감 없음)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>승용자동차</td><td>1,000cc 이하</td><td>80원</td><td>1,000cc → 80,000원</td></tr>
+            <tr><td>승용자동차</td><td>1,000cc 초과~1,600cc 이하</td><td>140원</td><td>1,600cc → 224,000원</td></tr>
+            <tr><td>승용자동차</td><td>1,600cc 초과</td><td>200원</td><td>2,000cc → 400,000원</td></tr>
+            <tr><td>그 밖의 승용자동차</td><td>전기·태양열·알코올 등</td><td>정액</td><td>연 100,000원</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>표 2. 차령 경감률 (비영업용 승용자동차, 배기량 기준)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>차령</th><th>경감률</th><th>2,000cc 자동차세(연)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1~2년</td><td>0%</td><td>400,000원</td></tr>
+            <tr><td>3년</td><td>5%</td><td>380,000원</td></tr>
+            <tr><td>5년</td><td>15%</td><td>340,000원</td></tr>
+            <tr><td>6년</td><td>20%</td><td>320,000원</td></tr>
+            <tr><td>10년</td><td>40%</td><td>240,000원</td></tr>
+            <tr><td>12년 이상</td><td>50%</td><td>200,000원</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="help">※ 전기차 등 정액 과세 차량은 차령 경감 없음. 지방교육세 30% 별도.</p>
+
+      <h2>표 3. 2027년 연납 시기별 공제 계산식</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>시기</th><th>신청·납부 기간</th><th>공제 계산식</th><th>연세액 대비</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1월</td><td>1.16(토)~1.31(일), 기한 2.1(월)</td><td>연세액 × 334/365 × 5%</td><td>약 4.58%</td></tr>
+            <tr><td>3월</td><td>3.16(화)~3.31(수)</td><td>연세액 × 275/365 × 5%</td><td>약 3.77%</td></tr>
+            <tr><td>6월</td><td>6.16(수)~6.30(수)</td><td>제2기분 세액 × 5%</td><td>약 2.50%</td></tr>
+            <tr><td>9월</td><td>9.16(목)~9.30(목)</td><td>제2기분 세액 × 92/184 × 5%</td><td>약 1.25%</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>표 4. 2027년 1월 연납 배기량별 예상 금액 (차령 2년 이하, 지방교육세 포함)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>차량</th><th>정기분 합계</th><th>1월 연납 납부액</th><th>절약액</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1,000cc</td><td>104,000원</td><td>99,240원</td><td>4,760원</td></tr>
+            <tr><td>1,600cc</td><td>291,200원</td><td>277,880원</td><td>13,320원</td></tr>
+            <tr><td>2,000cc</td><td>520,000원</td><td>496,210원</td><td>23,790원</td></tr>
+            <tr><td>2,500cc</td><td>650,000원</td><td>620,260원</td><td>29,740원</td></tr>
+            <tr><td>전기차</td><td>130,000원</td><td>124,050원</td><td>5,950원</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>계산 예시</h2>
+      <ul>
+        <li>계산 예시 1: 1,998cc · 차령 6년(2022년 등록) → 경감 전 399,600원, 경감률 20%(5% × 4) → 기분세액 159,840원, 자동차세 연 319,680원 + 지방교육세 95,900원 = 415,580원. 1월 연납 공제 14,620원 → 자동차세 305,060원 + 지방교육세 91,510원 = 396,570원(19,010원 절약, 약 4.57%).</li>
+        <li>계산 예시 2: 전기차(정액) → 자동차세 100,000원 + 지방교육세 30,000원 = 130,000원. 1월 연납 공제 4,570원 → 95,430원 + 28,620원 = 124,050원(5,950원 절약).</li>
+        <li>계산 예시 3: 2,000cc · 차령 1년 → 자동차세 400,000원 + 지방교육세 120,000원 = 520,000원. 1월 연납 496,210원(23,790원 절약), 3월 연납 500,420원(19,580원 절약), 6월 연납 507,000원(13,000원 절약), 9월 연납 513,500원(6,500원 절약).</li>
+      </ul>
+
+      <h2>자주 묻는 질문 (FAQ)</h2>
+      <div class="faq-item">
+        <p class="faq-q">Q1. 2027년 1월 자동차세 연납은 언제까지인가요?</p>
+        <p class="faq-a">법정 신고·납부 기간은 2027년 1월 16일(토)부터 1월 31일(일)까지입니다. 1월 31일이 일요일이라 지방세기본법 제24조에 따라 기한이 2월 1일(월)까지 넘어갑니다. 2026년에는 위택스 중단으로 2월 4일까지 연장된 사례가 있으니 1월 초 위택스 공지와 관할 지자체 안내를 확인하세요.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">Q2. "5% 할인"인데 왜 4.58%인가요?</p>
+        <p class="faq-a">5%는 이자율(지방세법 시행령 제125조 제6항)이고, 1월에 내면 이미 지난 1월분을 뺀 2월 1일부터 12월 31일까지 334일분에만 적용됩니다. 그래서 334 ÷ 365 × 5% = 약 4.58%가 실제 공제율입니다. 2,000cc 신차 기준 520,000원이 496,210원이 됩니다.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">Q3. 전기차는 자동차세가 얼마인가요?</p>
+        <p class="faq-a">비영업용 승용 전기차는 배기량과 관계없이 연 10만원 정액(지방세법 제127조 제1항 제3호)에 지방교육세 3만원(30%)이 붙어 130,000원입니다. 차령 경감은 없습니다. 1월 연납 시 124,050원입니다.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">Q4. 차령 경감은 어떻게 계산하나요?</p>
+        <p class="faq-a">비영업용 승용차(배기량 기준)는 차령 3년 이상부터 각 기분 세액 = A/2 − (A/2 × 5/100)(n − 2)로 매년 5%씩, 최대 50%까지 줄어듭니다(A: 배기량 기준 연세액, n: 차령, 12년 초과는 12년으로 봄). 전기차 등 정액 과세 차량은 경감이 없습니다.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">Q5. 3월·6월·9월 연납은 1월과 어떻게 다른가요?</p>
+        <p class="faq-a">3월은 4월 1일부터 연말까지 275일분(약 3.77%), 6월은 제2기분 세액의 5%(약 2.5%), 9월은 제2기분 세액 중 10~12월분 92일에만 5%(약 1.25%)를 공제합니다. 6월·9월은 상반기분 세금을 이미 낸 뒤라 하반기분에만 공제가 붙습니다.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">Q6. 연납하고 나서 차를 팔거나 폐차하면 공제액을 돌려줘야 하나요?</p>
+        <p class="faq-a">아닙니다. 연납 후 이전등록·말소등록하면 남은 기간에 해당하는 세액을 일할계산해 환급받습니다(지방세법 제128조 제5항). 다만 연납분은 자동이체가 되지 않으므로 기한 안에 직접 납부해야 하고, 기한 안에 내지 않으면 연납은 효력이 없습니다.</p>
+      </div>
+
+      <h2>출처 및 고지</h2>
+      <p class="help">출처: 지방세법 제127조·제128조·제151조, 지방세법 시행령 제122조·제123조·제125조, 지방세기본법 제24조 / 행정안전부 2026.1.29. 보도참고자료(자동차세 연납 5% 공제) / 정부민원안내콜센터(110) 자동차세 연납 Q&amp;A / 국가법령정보센터. 2026.12.29. 기준 확인. 참고용 계산기이며 세무 자문이 아닙니다.</p>
+    </section>
+
+    <footer>
+      <div>작성자: 김도현 · 2027년 자동차세 연납 계산기</div>
+      <div class="footer-links">
+        <a href="https://david7645.github.io/tax-calculator-kr/">절세 계산기(연금저축·고향사랑)</a>
+        <a href="https://david7645.github.io/tax-calculator-kr/tools/net-salary-2027/">연봉 실수령액 계산기</a>
+        <a href="https://david7645.github.io/tax-calculator-kr/tools/social-insurance-2027/">4대보험 계산기 2027</a>
+        <a href="https://david7645.github.io/tax-calculator-kr/tools/medical-tax-credit-2027/">의료비 세액공제 계산기</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const RATE = 0.05;
+      const DAYS_YEAR = 365;
+      const DAYS_JAN = 334;
+      const DAYS_MAR = 275;
+      const DAYS_SEP = 92;
+      const DAYS_HALF = 184;
+      const EDU = 0.30;
+
+      const carTypeEl = document.getElementById("carType");
+      const ccEl = document.getElementById("cc");
+      const ageEl = document.getElementById("age");
+
+      const ex1Btn = document.getElementById("ex1Btn");
+      const ex2Btn = document.getElementById("ex2Btn");
+      const ex3Btn = document.getElementById("ex3Btn");
+      const calcBtn = document.getElementById("calcBtn");
+      const resetBtn = document.getElementById("resetBtn");
+
+      const outIds = [
+        "resStatus", "resBase", "resRate", "resTaxYear", "resEduYear",
+        "resTotalYear", "resInstallment", "resAgeNote", "resSmallNote",
+        "resJanCredit", "resJanPay", "resJanSave", "resJanRate",
+        "resMarCredit", "resMarPay", "resMarSave", "resMarRate",
+        "resJunCredit", "resJunPay", "resJunSave", "resJunRate",
+        "resSepCredit", "resSepPay", "resSepSave", "resSepRate",
+        "resBest", "resNote"
+      ];
+      const out = Object.fromEntries(outIds.map(id => [id, document.getElementById(id)]));
+      const warnEl = document.getElementById("resWarn");
+
+      function parseNum(input) {
+        const raw = typeof input === "string" ? input : input.value;
+        const cleaned = raw.replace(/[,\s원]/g, "");
+        if (cleaned === "" || !/^[0-9]+$/.test(cleaned)) return NaN;
+        return parseInt(cleaned, 10);
+      }
+
+      function fmt(n) {
+        return Math.round(n).toLocaleString("ko-KR");
+      }
+
+      function floor10(x) {
+        return Math.floor(x / 10) * 10;
+      }
+
+      function formatInputComma(el) {
+        const cleaned = el.value.replace(/[,\s원]/g, "");
+        if (/^[0-9]+$/.test(cleaned)) {
+          el.value = parseInt(cleaned, 10).toLocaleString("ko-KR");
+        }
+      }
+
+      function setDash(msg) {
+        warnEl.textContent = msg;
+        for (const id of outIds) {
+          out[id].textContent = "—";
+        }
+      }
+
+      function syncDisabled() {
+        ccEl.disabled = carTypeEl.value === "ev";
+      }
+
+      function calculate() {
+        syncDisabled();
+        const isEV = carTypeEl.value === "ev";
+        const ccV = parseNum(ccEl);
+        const ageV = parseNum(ageEl);
+
+        if (!isEV && (Number.isNaN(ccV) || ccV < 50 || ccV > 10000)) {
+          setDash("배기량을 50~10,000cc 사이 숫자로 입력해 주세요.");
+          return;
+        }
+        if (Number.isNaN(ageV) || ageV < 0) {
+          setDash("차령은 0 이상의 숫자로 입력해 주세요.");
+          return;
+        }
+
+        warnEl.textContent = "";
+
+        let baseTax, n, rate, installment, annualTax;
+        if (isEV) {
+          baseTax = 100000;
+          n = 0;
+          rate = 0;
+          installment = 50000;
+          annualTax = 100000;
+        } else {
+          const ratePerCc = ccV <= 1000 ? 80 : (ccV <= 1600 ? 140 : 200);
+          baseTax = ccV * ratePerCc;
+          n = ageV;
+          if (n > 12) n = 12;
+          const kpct = n >= 3 ? Math.min(5 * (n - 2), 50) : 0;
+          rate = kpct / 100;
+          installment = Math.floor(baseTax * (100 - kpct) / 200 / 10) * 10;
+          annualTax = installment * 2;
+        }
+
+        const eduInstall = Math.floor(installment * 3 / 100) * 10;
+        const installmentTotal = installment + eduInstall;
+        const annualEdu = eduInstall * 2;
+        const annualTotal = annualTax + annualEdu;
+
+        // 1월 연납
+        const janCredit = Math.floor(annualTax * DAYS_JAN * 5 / 365000) * 10;
+        const janPayTax = annualTax - janCredit;
+        const janEdu = Math.floor(janPayTax * 3 / 100) * 10;
+        const janPay = janPayTax + janEdu;
+        const janSave = annualTotal - janPay;
+        const janRate = "약 " + (janSave / annualTotal * 100).toFixed(2) + "%";
+
+        // 3월 연납
+        const marCredit = Math.floor(annualTax * DAYS_MAR * 5 / 365000) * 10;
+        const marPayTax = annualTax - marCredit;
+        const marEdu = Math.floor(marPayTax * 3 / 100) * 10;
+        const marPay = marPayTax + marEdu;
+        const marSave = annualTotal - marPay;
+        const marRate = "약 " + (marSave / annualTotal * 100).toFixed(2) + "%";
+
+        // 6월 연납
+        const junCredit = Math.floor(installment * 5 / 1000) * 10;
+        const junPay2Tax = installment - junCredit;
+        const junEdu2 = Math.floor(junPay2Tax * 3 / 100) * 10;
+        const junPay = (installment + eduInstall) + (junPay2Tax + junEdu2);
+        const junSave = annualTotal - junPay;
+        const junRate = "약 " + (junSave / annualTotal * 100).toFixed(2) + "%";
+
+        // 9월 연납
+        const sepCredit = Math.floor(installment * 5 / 2000) * 10;
+        const sepPay2Tax = installment - sepCredit;
+        const sepEdu2 = Math.floor(sepPay2Tax * 3 / 100) * 10;
+        const sepPay = (installment + eduInstall) + (sepPay2Tax + sepEdu2);
+        const sepSave = annualTotal - sepPay;
+        const sepRate = "약 " + (sepSave / annualTotal * 100).toFixed(2) + "%";
+
+        const ratePctStr = Math.round(rate * 100) + "%";
+        out.resBase.textContent = isEV ? "100,000원 (정액)" : fmt(baseTax) + "원";
+        out.resRate.textContent = ratePctStr;
+        out.resTaxYear.textContent = fmt(annualTax) + "원";
+        out.resEduYear.textContent = fmt(annualEdu) + "원";
+        out.resTotalYear.textContent = fmt(annualTotal) + "원";
+        out.resInstallment.textContent = fmt(installmentTotal) + "원";
+
+        if (isEV) {
+          out.resAgeNote.textContent = "전기·태양열·알코올 등 그 밖의 승용차는 연 10만원 정액이며 차령 경감이 적용되지 않습니다.";
+        } else if (rate === 0) {
+          out.resAgeNote.textContent = "차령 2년 이하 → 경감 없음";
+        } else {
+          out.resAgeNote.textContent = "차령 " + n + "년 → 경감률 " + ratePctStr + " (연 5% × (" + n + "−2))";
+        }
+
+        out.resSmallNote.textContent = annualTax <= 100000
+          ? "연세액(자동차세)이 10만원 이하이므로 지자체가 6월에 1년치를 한꺼번에 부과할 수 있습니다(지방세법 제128조 제4항). 이 경우 제2기분 세액의 5%를 공제합니다."
+          : "";
+
+        out.resJanCredit.textContent = fmt(janCredit) + "원";
+        out.resJanPay.textContent = fmt(janPay) + "원";
+        out.resJanSave.textContent = fmt(janSave) + "원";
+        out.resJanRate.textContent = janRate;
+
+        out.resMarCredit.textContent = fmt(marCredit) + "원";
+        out.resMarPay.textContent = fmt(marPay) + "원";
+        out.resMarSave.textContent = fmt(marSave) + "원";
+        out.resMarRate.textContent = marRate;
+
+        out.resJunCredit.textContent = fmt(junCredit) + "원";
+        out.resJunPay.textContent = fmt(junPay) + "원";
+        out.resJunSave.textContent = fmt(junSave) + "원";
+        out.resJunRate.textContent = junRate;
+
+        out.resSepCredit.textContent = fmt(sepCredit) + "원";
+        out.resSepPay.textContent = fmt(sepPay) + "원";
+        out.resSepSave.textContent = fmt(sepSave) + "원";
+        out.resSepRate.textContent = sepRate;
+
+        out.resBest.textContent = "가장 유리한 시기: 1월 연납 (1.16~2.1) — " + fmt(janSave) + "원 절약";
+        out.resStatus.textContent =
+          "2027년 1월 연납(1.16~2.1) 시 자동차세 공제 " + fmt(janCredit) +
+          "원을 포함해 연 " + fmt(janPay) + "원을 내면 됩니다. 정기분 합계 " +
+          fmt(annualTotal) + "원보다 " + fmt(janSave) + "원(" + janRate + ") 적습니다.";
+        out.resNote.textContent =
+          "2027년 비영업용 승용차 · " + (isEV ? "전기차(정액)" : fmt(ccV) + "cc · 차령 " + n + "년") +
+          " · 자동차세 " + fmt(annualTax) + "원 + 지방교육세 " + fmt(annualEdu) +
+          "원 = " + fmt(annualTotal) + "원 · 1월 연납 " + fmt(janPay) +
+          "원(" + fmt(janSave) + "원 절약)";
+      }
+
+      function applyExample1() {
+        carTypeEl.value = "ice";
+        ccEl.value = "1,998";
+        ageEl.value = "6";
+        calculate();
+      }
+
+      function applyExample2() {
+        carTypeEl.value = "ev";
+        ccEl.value = "0";
+        ageEl.value = "1";
+        calculate();
+      }
+
+      function applyExample3() {
+        carTypeEl.value = "ice";
+        ccEl.value = "2,000";
+        ageEl.value = "1";
+        calculate();
+      }
+
+      carTypeEl.addEventListener("change", calculate);
+      ccEl.addEventListener("input", () => { formatInputComma(ccEl); calculate(); });
+      ageEl.addEventListener("input", () => { formatInputComma(ageEl); calculate(); });
+      calcBtn.addEventListener("click", calculate);
+      ex1Btn.addEventListener("click", applyExample1);
+      ex2Btn.addEventListener("click", applyExample2);
+      ex3Btn.addEventListener("click", applyExample3);
+      resetBtn.addEventListener("click", applyExample1);
+
+      formatInputComma(ccEl);
+      formatInputComma(ageEl);
+      calculate();
+    })();
+  </script>
+</body>
+</html>
