@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>성과급·상여금 세금 계산기 2027｜상여금 원천징수·4대보험·실수령액</title>
+<meta name="description" content="2027년 성과급·상여금 세금 계산기. 소득세법 제136조와 시행령 제195조에 따라 지급대상기간이 있는 상여(성과급·분기 상여)와 없는 상여의 근로소득 간이세액표 원천징수세액, 4대보험 공제, 실수령액을 계산합니다.">
+<link rel="canonical" href="https://david7645.github.io/tax-calculator-kr/tools/bonus-tax-2027/">
+<meta property="og:title" content="성과급·상여금 세금 계산기 2027｜상여금 원천징수·4대보험·실수령액">
+<meta property="og:description" content="상여금 지급 방식(지급대상기간 있음·없음)에 따른 원천징수 소득세와 4대보험 공제, 실수령액을 계산합니다.">
+<meta property="og:type" content="website">
+<style>
+:root{--navy:#111f3a;--blue:#2563eb;--blue-l:#e8f0ff;--ink:#182330;--muted:#627080;--line:#d8e1ed;--bg:#f7fafd;--green:#0c7a50;--soft:#f0f5fb}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px 48px}
+header{background:var(--navy);color:#fff;padding:28px 0 24px;border-bottom:4px solid var(--blue)}
+header .wrap{padding-bottom:0}
+.badge{display:inline-block;background:#1c2f52;color:#aac2e6;font-size:12px;padding:4px 10px;border-radius:999px}
+h1{font-size:26px;margin:10px 0 6px;line-height:1.3}
+.lead{margin:0;color:#c4d4ec;font-size:14px}
+section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:16px}
+h2{font-size:18px;margin:0 0 10px;color:var(--navy)}
+h3{font-size:15px;margin:16px 0 6px;color:var(--navy)}
+label{display:block;font-size:13px;font-weight:700;color:#334155;margin:10px 0 4px}
+input[type=text],select{width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px;background:#fff}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:600px){.row{grid-template-columns:1fr}}
+.hint{font-size:12px;color:var(--muted);margin-top:4px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+button{cursor:pointer;border-radius:8px;font-size:14px;font-weight:700;padding:10px 16px;border:1px solid #cbd5e1;background:#fff}
+button.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+button.chip{background:var(--blue-l);border-color:#c7d8fb;color:#1d4ed8;font-size:13px;padding:7px 12px}
+.res{margin-top:14px}
+.big{background:var(--blue-l);border-radius:12px;padding:16px;text-align:center}
+.big .k{font-size:13px;color:#1d4ed8;font-weight:700}
+.big .v{font-size:30px;font-weight:800;color:var(--navy)}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left}
+th{background:var(--navy);color:#fff;font-size:13px}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+tfoot td{font-weight:700}
+.note{font-size:12px;color:var(--muted);margin-top:10px}
+.warn{background:#fff6e2;border:1px solid #f0d9a8;border-radius:10px;padding:10px 12px;font-size:13px;color:#7a4a0a;margin-top:10px}
+ol,ul{padding-left:20px;font-size:14px}
+li{margin:4px 0}
+footer{font-size:12px;color:var(--muted);text-align:center;margin-top:22px}
+details{margin-top:8px}
+summary{font-weight:700;cursor:pointer;font-size:14px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <span class="badge">소득세법 제136조 · 시행령 제195조 · 2027년 요율</span>
+    <h1>성과급·상여금 세금 계산기 2027</h1>
+    <p class="lead">지급대상기간이 있는 상여(성과급·분기 상여)와 없는 상여의 원천징수 소득세, 4대보험 공제, 실수령액을 계산합니다.</p>
+  </div>
+</header>
+<div class="wrap">
+
+<section>
+  <h2>상여금 입력</h2>
+  <div class="row">
+    <div>
+      <label for="payType">상여금 지급 방식</label>
+      <select id="payType">
+        <option value="period">지급대상기간이 있는 상여 (성과급·분기 상여 등)</option>
+        <option value="noperiod">지급대상기간이 없는 상여 (연 1회 첫 상여 → 1월~지급월)</option>
+        <option value="retained">잉여금 처분에 의한 상여 (기본세율)</option>
+      </select>
+    </div>
+    <div>
+      <label for="bonus">상여금 총액 (세전, 원)</label>
+      <input type="text" id="bonus" inputmode="numeric" value="6,000,000">
+    </div>
+  </div>
+  <div class="row">
+    <div>
+      <label for="months">지급대상기간 월수 (1~12)</label>
+      <input type="text" id="months" inputmode="numeric" value="12">
+      <div class="hint">지급대상기간이 없는 상여는 1월~지급월까지의 월수를 적습니다.</div>
+    </div>
+    <div>
+      <label for="salary">상여 제외 월평균 급여액 (세전, 원)</label>
+      <input type="text" id="salary" inputmode="numeric" value="3,500,000">
+    </div>
+  </div>
+  <div class="row">
+    <div>
+      <label for="deps">부양가족 수 (본인 포함)</label>
+      <input type="text" id="deps" inputmode="numeric" value="1">
+    </div>
+    <div>
+      <label for="pct">원천징수 비율</label>
+      <select id="pct">
+        <option value="100">100% (기본)</option>
+        <option value="80">80%</option>
+        <option value="120">120%</option>
+      </select>
+    </div>
+  </div>
+  <div class="btns">
+    <button class="primary" id="calcBtn">계산하기</button>
+    <button id="resetBtn">초기화</button>
+    <button class="chip" id="ex1Btn">예시 1: 성과급 600만·월급 350만·12개월</button>
+    <button class="chip" id="ex2Btn">예시 2: 설 상여 200만·월급 400만·6개월</button>
+  </div>
+  <div id="resWarn" class="warn" style="display:none"></div>
+</section>
+
+<section class="res">
+  <h2>계산 결과</h2>
+  <div class="big">
+    <div class="k">상여금 실수령액 (예상)</div>
+    <div class="v" id="resNet">-</div>
+  </div>
+  <table>
+    <tbody>
+      <tr><td>상여금 총액 (세전)</td><td class="num" id="resBonus">-</td></tr>
+      <tr><td>지급 방식</td><td class="num" id="resMode">-</td></tr>
+      <tr><td>월 환산 상여금 (상여금 ÷ 지급대상기간 월수)</td><td class="num" id="resMonthlyBonus">-</td></tr>
+      <tr><td>합산 월급여 (월평균 급여 + 월 환산 상여금)</td><td class="num" id="resMonthlySalary">-</td></tr>
+      <tr><td>합산 월급여 기준 간이세액표 월 세액</td><td class="num" id="resMonthlyTax">-</td></tr>
+      <tr><td>지급대상기간 총 세액 (월 세액 × 월수)</td><td class="num" id="resTotalTax">-</td></tr>
+      <tr><td>이미 원천징수한 세액 (급여분, 월 세액 × 월수)</td><td class="num" id="resAlready">-</td></tr>
+      <tr><td><strong>상여금 소득세 원천징수액</strong></td><td class="num" id="resWithholding">-</td></tr>
+      <tr><td>지방소득세 (소득세의 10%)</td><td class="num" id="resLocal">-</td></tr>
+      <tr><td>국민연금 (근로자 5.0%, 상여분)</td><td class="num" id="resPension">-</td></tr>
+      <tr><td>건강보험 (근로자 3.595%)</td><td class="num" id="resHealth">-</td></tr>
+      <tr><td>장기요양보험 (근로자 0.4997%)</td><td class="num" id="resCare">-</td></tr>
+      <tr><td>고용보험 (근로자 0.9%)</td><td class="num" id="resEmploy">-</td></tr>
+      <tr><td>4대보험 공제 합계</td><td class="num" id="resInsurance">-</td></tr>
+      <tr><td>공제 합계 (소득세 + 지방소득세 + 4대보험)</td><td class="num" id="resDeduction">-</td></tr>
+    </tbody>
+  </table>
+  <div id="resNote" class="note"></div>
+</section>
+
+<section>
+  <h2>계산 기준</h2>
+  <h3>1. 상여금 원천징수 (소득세법 제136조)</h3>
+  <ul>
+    <li><strong>지급대상기간이 있는 상여</strong>: 상여금을 지급대상기간의 월수로 나눈 금액과 그 기간의 월평균 급여액을 합산해 간이세액표로 계산한 세액 × 지급대상기간 월수 − 그 기간에 이미 원천징수한 급여 세액</li>
+    <li><strong>지급대상기간이 없는 상여</strong>: 1월 1일부터 지급일이 속하는 달까지를 지급대상기간으로 보고 같은 방식으로 계산(같은 해 2회 이상이면 직전 상여 지급월 다음 달~이번 지급월)</li>
+    <li><strong>잉여금 처분 상여</strong>: 그 상여금에 기본세율을 적용해 계산(시행령 제195조 제2항)</li>
+    <li>지급대상기간이 1년을 넘으면 1년으로, 1개월 미만 끝수는 1개월로 봅니다. 지급대상기간의 마지막 달이 아닌 달에 지급하면 지급대상기간이 없는 상여로 봅니다(시행령 제195조).</li>
+  </ul>
+  <h3>2. 4대보험 (2027년 근로자 부담)</h3>
+  <ul>
+    <li>국민연금 10.0% 중 근로자 5.0% (기준소득월액 하한 410,000원·상한 6,590,000원, 2026.7.~2027.6.)</li>
+    <li>건강보험 7.19% 중 근로자 3.595%, 장기요양 0.9994% 중 근로자 0.4997%</li>
+    <li>고용보험 실업급여 1.8% 중 근로자 0.9%</li>
+  </ul>
+  <h3>3. 간이세액표 근사</h3>
+  <p style="font-size:14px">국세청 근로소득 간이세액표 산식을 근사합니다. 연간 급여에서 근로소득공제·기본공제(150만원×부양가족)·연금보험료공제를 빼 과세표준을 구하고 기본세율·근로소득세액공제를 적용해 12로 나눈 뒤 원천징수 비율(80·100·120%)을 반영합니다.</p>
+  <details>
+    <summary>이 계산기가 반영하지 않는 것</summary>
+    <ul>
+      <li>비과세 수당, 전년도 보수월액 기준 건강보험 정산, 사내 공제</li>
+      <li>연중 입·퇴사, 2회 이상 상여 지급 시의 기간 재계산(지급대상기간 월수를 직접 넣어 조정)</li>
+      <li>연말정산 환급·추가 납부(원천징수 단계의 추정치입니다)</li>
+    </ul>
+  </details>
+</section>
+
+<footer>
+  <p>참고용 계산기이며 세무 자문이 아닙니다. 최종 세액은 회사 급여명세서·홈택스 또는 세무 전문가로 확인하세요.</p>
+  <p><a href="https://david7645.github.io/tax-calculator-kr/">2026 연말정산·절세 계산기</a> · <a href="https://david7645.github.io/tax-calculator-kr/tools/net-salary-2027/">2027년 연봉 실수령액 계산기</a> · <a href="https://david7645.github.io/tax-calculator-kr/tools/social-insurance-2027/">4대보험 계산기 2027</a></p>
+</footer>
+</div>
+<script>
+(function(){
+  "use strict";
+  var PENSION_RATE_WORKER = 0.05;
+  var PENSION_MIN = 410000, PENSION_MAX = 6590000;
+  var HEALTH_RATE_WORKER = 0.03595;
+  var CARE_RATE_WORKER = 0.004997;
+  var EMPLOY_RATE_WORKER = 0.009;
+  var BASIC_DEDUCTION = 1500000;
+
+  function num(v){ if(v==null) return 0; var s=String(v).replace(/[^0-9.\-]/g,""); var n=parseFloat(s); return isFinite(n)?n:0; }
+  function floor10(x){ return Math.floor(x/10)*10; }
+  function floor1000(x){ return Math.floor(x/1000)*1000; }
+  function fmt(n){ return Math.round(n).toLocaleString("ko-KR"); }
+
+  function laborIncomeDeduction(gross){
+    if(gross<=5000000) return gross*0.7;
+    if(gross<=15000000) return 3500000+(gross-5000000)*0.4;
+    if(gross<=45000000) return 7500000+(gross-15000000)*0.15;
+    if(gross<=100000000) return 12000000+(gross-45000000)*0.05;
+    return 14750000+(gross-100000000)*0.02;
+  }
+  function basicTax(amount){
+    var a = amount;
+    if(a<=14000000) return a*0.06;
+    if(a<=50000000) return a*0.15-1260000;
+    if(a<=88000000) return a*0.24-5760000;
+    if(a<=150000000) return a*0.35-15440000;
+    if(a<=300000000) return a*0.38-19940000;
+    if(a<=500000000) return a*0.40-25940000;
+    if(a<=1000000000) return a*0.42-35940000;
+    return a*0.45-65940000;
+  }
+  function earnedTaxCredit(tax, gross){
+    var c;
+    if(tax<=1300000) c = tax*0.55;
+    else c = 715000 + (tax-1300000)*0.30;
+    var limit;
+    if(gross<=33000000) limit=740000;
+    else if(gross<=70000000) limit=660000;
+    else if(gross<=120000000) limit=500000;
+    else limit=Math.min(500000, 200000 + (gross-120000000)*0.05);
+    return Math.min(c, limit);
+  }
+  function monthlyWithholding(monthlyPay, deps, pct){
+    var gross = monthlyPay*12;
+    var ded = laborIncomeDeduction(gross);
+    var income = gross - ded;
+    var basic = BASIC_DEDUCTION*Math.max(1, deps);
+    var pensionMonthly = Math.min(PENSION_MAX, Math.max(PENSION_MIN, monthlyPay));
+    var pensionDed = floor10(pensionMonthly*PENSION_RATE_WORKER)*12;
+    var taxBase = Math.max(0, floor1000(income - basic - pensionDed));
+    var tax = basicTax(taxBase);
+    var credit = earnedTaxCredit(tax, gross);
+    var decided = Math.max(0, tax - credit);
+    var monthly = decided/12;
+    return floor10(monthly * (pct/100));
+  }
+
+  function calc(){
+    var type = document.getElementById("payType").value;
+    var bonus = Math.max(0, num(document.getElementById("bonus").value));
+    var monthsRaw = num(document.getElementById("months").value);
+    var months = Math.min(12, Math.max(1, Math.floor(monthsRaw||1)));
+    var salary = Math.max(0, num(document.getElementById("salary").value));
+    var deps = Math.max(1, Math.floor(num(document.getElementById("deps").value)||1));
+    var pct = num(document.getElementById("pct").value)||100;
+    var warn = [];
+    if(bonus<=0) warn.push("상여금 총액을 입력해 주세요.");
+    if(salary<=0) warn.push("상여 제외 월평균 급여액을 입력해 주세요.");
+    if(monthsRaw>12) warn.push("지급대상기간은 1년(12개월)을 넘으면 12개월로 봅니다(소득세법 제136조 제3호).");
+    if(type==="retained") warn.push("잉여금 처분 상여는 기본세율로 계산하며, 급여와 합산하지 않습니다.");
+
+    var w = document.getElementById("resWarn");
+    if(warn.length){ w.style.display="block"; w.textContent = warn.join(" "); } else { w.style.display="none"; w.textContent=""; }
+
+    var n = (type==="retained") ? 1 : months;
+    var monthlyBonus = type==="retained" ? bonus : bonus/n;
+    var monthlySalary = salary + monthlyBonus;
+    var taxFull, taxBasePay, totalTax, already, withholding;
+    if(type==="retained"){
+      taxFull = floor10(basicTax(bonus));
+      taxBasePay = 0;
+      totalTax = taxFull;
+      already = 0;
+      withholding = Math.max(0, taxFull);
+    } else {
+      var tTogether = monthlyWithholding(monthlySalary, deps, pct);
+      var tBase = monthlyWithholding(salary, deps, pct);
+      totalTax = tTogether * n;
+      already = tBase * n;
+      withholding = Math.max(0, totalTax - already);
+    }
+    var localTax = floor10(withholding*0.1);
+
+    // 4대보험 (상여금 배분)
+    var annualPay = salary*12 + bonus;
+    var baseMonthly = Math.min(PENSION_MAX, Math.max(PENSION_MIN, annualPay/12));
+    var annualPension = floor10(baseMonthly*PENSION_RATE_WORKER)*12;
+    var baseSalary = Math.min(PENSION_MAX, Math.max(PENSION_MIN, salary));
+    var annualPensionSalary = floor10(baseSalary*PENSION_RATE_WORKER)*12;
+    var pension = Math.max(0, annualPension - annualPensionSalary);
+    var health = floor10(bonus*HEALTH_RATE_WORKER);
+    var care = floor10(bonus*CARE_RATE_WORKER);
+    var employ = floor10(bonus*EMPLOY_RATE_WORKER);
+    var insurance = pension + health + care + employ;
+    var deduction = withholding + localTax + insurance;
+    var net = Math.max(0, bonus - deduction);
+
+    document.getElementById("resNet").textContent = fmt(net)+"원";
+    document.getElementById("resBonus").textContent = fmt(bonus)+"원";
+    document.getElementById("resMode").textContent =
+      type==="period" ? "지급대상기간 있음 ("+n+"개월)" :
+      type==="noperiod" ? "지급대상기간 없음 ("+n+"개월)" : "잉여금 처분 (기본세율)";
+    document.getElementById("resMonthlyBonus").textContent = fmt(monthlyBonus)+"원";
+    document.getElementById("resMonthlySalary").textContent = fmt(monthlySalary)+"원";
+    document.getElementById("resMonthlyTax").textContent = (type==="retained"?"-":fmt(monthlyWithholding(monthlySalary, deps, pct))+"원");
+    document.getElementById("resTotalTax").textContent = fmt(totalTax)+"원";
+    document.getElementById("resAlready").textContent = fmt(already)+"원";
+    document.getElementById("resWithholding").textContent = fmt(withholding)+"원";
+    document.getElementById("resLocal").textContent = fmt(localTax)+"원";
+    document.getElementById("resPension").textContent = fmt(pension)+"원";
+    document.getElementById("resHealth").textContent = fmt(health)+"원";
+    document.getElementById("resCare").textContent = fmt(care)+"원";
+    document.getElementById("resEmploy").textContent = fmt(employ)+"원";
+    document.getElementById("resInsurance").textContent = fmt(insurance)+"원";
+    document.getElementById("resDeduction").textContent = fmt(deduction)+"원";
+    document.getElementById("resNote").textContent =
+      "간이세액표 산식을 근사한 원천징수 단계의 추정치입니다. 연말정산에서 실제 세액이 달라질 수 있습니다.";
+  }
+
+  function reset(){
+    document.getElementById("payType").value = "period";
+    document.getElementById("bonus").value = "6,000,000";
+    document.getElementById("months").value = "12";
+    document.getElementById("salary").value = "3,500,000";
+    document.getElementById("deps").value = "1";
+    document.getElementById("pct").value = "100";
+    calc();
+  }
+  function ex1(){
+    document.getElementById("payType").value = "period";
+    document.getElementById("bonus").value = "6,000,000";
+    document.getElementById("months").value = "12";
+    document.getElementById("salary").value = "3,500,000";
+    document.getElementById("deps").value = "1";
+    document.getElementById("pct").value = "100";
+    calc();
+  }
+  function ex2(){
+    document.getElementById("payType").value = "noperiod";
+    document.getElementById("bonus").value = "2,000,000";
+    document.getElementById("months").value = "6";
+    document.getElementById("salary").value = "4,000,000";
+    document.getElementById("deps").value = "1";
+    document.getElementById("pct").value = "100";
+    calc();
+  }
+
+  document.getElementById("calcBtn").addEventListener("click", calc);
+  document.getElementById("resetBtn").addEventListener("click", reset);
+  document.getElementById("ex1Btn").addEventListener("click", ex1);
+  document.getElementById("ex2Btn").addEventListener("click", ex2);
+  document.getElementById("payType").addEventListener("change", calc);
+  document.getElementById("pct").addEventListener("change", calc);
+  ["bonus","months","salary","deps"].forEach(function(id){
+    document.getElementById(id).addEventListener("input", calc);
+  });
+  calc();
+})();
+</script>
+</body>
+</html>
