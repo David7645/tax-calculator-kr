@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><title>post31 copy</title></head>
+<body>
+<p><button id="b" onclick="navigator.clipboard.writeText(document.getElementById('ta').value).then(()=>{document.getElementById('st').textContent='copied '+document.getElementById('ta').value.length;})">본문 복사</button></p>
+<div id="st">ready</div>
+<textarea id="ta" style="display:none">&lt;p&gt;&lt;strong&gt;교육비 세액공제 계산기&lt;/strong&gt;로 2026년 귀속 연말정산 환급액을 미리 가늠해 보세요. 결론부터 말씀드리면 교육비 세액공제는 2026년 귀속 연말정산에서 낸 교육비의 15%를 산출세액에서 빼 주고, 취학 전·초중고는 1명당 연 300만원, 대학생은 1명당 연 900만원, 본인·장애인은 한도가 없습니다.&lt;/p&gt;
+
+&lt;p&gt;직장인(일용근로자 제외)이 본인과 기본공제대상자를 위해 2026년 1월 1일부터 12월 31일까지 지급한 교육비가 대상이며, 지방소득세 10%까지 함께 줄어들면 실제 체감 절감액은 16.5%가 됩니다.&lt;/p&gt;
+
+&lt;p&gt;특히 2026년 귀속분부터는 소득세법 개정으로 기본공제대상자 소득 요건이 폐지되었고, 초등 저학년의 예능 학원·체육시설 수강료가 교육비 범위에 들어오면서 계산기 확인이 더 중요해졌습니다.&lt;/p&gt;
+
+&lt;p&gt;&lt;strong&gt;▶ 새 창에서 크게 보기:&lt;/strong&gt; &lt;a href=&quot;https://david7645.github.io/tax-calculator-kr/tools/edu-tax-credit-2027/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;교육비 세액공제 계산기 2027&lt;/a&gt;&lt;/p&gt;
+
+&lt;p&gt;&lt;iframe src=&quot;https://david7645.github.io/tax-calculator-kr/tools/edu-tax-credit-2027/&quot; width=&quot;100%&quot; height=&quot;4700&quot; frameborder=&quot;0&quot; style=&quot;width:100%;max-width:100%;border:0;border-radius:8px;&quot; title=&quot;교육비 세액공제 계산기 2027&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;&lt;/p&gt;
+
+&lt;p style=&quot;font-size:13px;color:#777;&quot;&gt;화면이 잘리거나 휴대폰에서 스크롤이 불편하면 위 링크로 새 창에서 열어 주세요.&lt;/p&gt;
+
+&lt;h2&gt;교육비 세액공제 근거 법령과 공제율 15% 구조&lt;/h2&gt;
+
+&lt;p&gt;교육비 세액공제는 &lt;strong&gt;소득세법 제59조의4 제3항&lt;/strong&gt;(특별세액공제 — 교육비 세액공제)과 &lt;strong&gt;시행령 제118조의6&lt;/strong&gt;(교육비 세액공제)을 근거로 합니다. 근로소득이 있는 거주자(일용근로자 제외)가 본인과 기본공제대상자를 위해 &lt;strong&gt;2026년 1월 1일부터 12월 31일까지&lt;/strong&gt; 지급한 공제 대상 교육비에 &lt;strong&gt;15%&lt;/strong&gt;를 곱해 산출세액에서 공제합니다.&lt;/p&gt;
+
+&lt;p&gt;실무에서 자주 헷갈리는 부분은 지방소득세 연동입니다. 소득세 산출세액이 줄어들면 이에 연동되는 지방소득세(10%)도 함께 감소하므로, 공제 대상 금액 100만원 기준 소득세 &lt;strong&gt;150,000원&lt;/strong&gt;과 지방소득세 &lt;strong&gt;15,000원&lt;/strong&gt;을 합쳐 총 &lt;strong&gt;165,000원&lt;/strong&gt; 수준의 절감 효과를 기대할 수 있습니다.&lt;/p&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;&lt;strong&gt;적용 대상자:&lt;/strong&gt; 근로소득이 있는 거주자(일용근로자 제외)&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;지출 기간:&lt;/strong&gt; 2026년 1월 1일 ~ 2026년 12월 31일 지급분&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;공제율:&lt;/strong&gt; 교육비 세액공제 &lt;strong&gt;15%&lt;/strong&gt; (지방소득세 10% 반영 시 실제 절감 &lt;strong&gt;16.5%&lt;/strong&gt;)&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2&gt;대상별 교육비 세액공제 한도 요약&lt;/h2&gt;
+
+&lt;p&gt;소득세법 제59조의4 제3항에 따라 대상자 구분에 따라 연간 한도가 다르게 적용됩니다. 본인 교육비와 기본공제대상자인 장애인(직계존속 포함)의 특수교육비는 한도가 없으며, 자녀·형제자매 등 일반 대상자는 정액 한도 내에서 계산합니다.&lt;/p&gt;
+
+&lt;table style=&quot;border-collapse:collapse;width:100%;&quot;&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th style=&quot;border:1px solid #ddd;padding:9px;background:#f7f7f7;&quot;&gt;구분&lt;/th&gt;
+      &lt;th style=&quot;border:1px solid #ddd;padding:9px;background:#f7f7f7;&quot;&gt;대상 범위&lt;/th&gt;
+      &lt;th style=&quot;border:1px solid #ddd;padding:9px;background:#f7f7f7;&quot;&gt;연간 한도&lt;/th&gt;
+      &lt;th style=&quot;border:1px solid #ddd;padding:9px;background:#f7f7f7;&quot;&gt;주요 비고&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;본인&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;근로자 본인&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;&lt;strong&gt;한도 없음&lt;/strong&gt;&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;대학·대학원 1학기 이상 과정, 시간제 과정, 직업능력개발훈련 수강료, 학자금 대출 원리금 상환액 등&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;취학 전 아동·초·중·고등학생&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;배우자·직계비속·형제자매·입양자·위탁아동&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;&lt;strong&gt;1명당 연 300만원&lt;/strong&gt;&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;2026년 귀속 기본공제대상자 소득 요건 폐지&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;대학생&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;기본공제대상 대학생&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;&lt;strong&gt;1명당 연 900만원&lt;/strong&gt;&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;대학원 학비·학자금 대출로 낸 등록금은 제외&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;장애인 특수교육비&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;기본공제대상자인 장애인(직계존속 포함)&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;&lt;strong&gt;한도 없음&lt;/strong&gt;&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;특수교육비 대상 지출 기준 적용&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+
+&lt;h3&gt;본인 교육비와 대학생 등록금의 차이&lt;/h3&gt;
+
+&lt;p&gt;본인 교육비는 대학원 1학기 이상 과정이나 직업능력개발훈련 수강료, 학자금 대출 원리금 상환액 등 폭넓게 인정되며 한도가 없습니다. 반면 대학생 한도(&lt;strong&gt;연 900만원&lt;/strong&gt;)를 적용할 때는 대학원 학비나 자녀가 학자금 대출을 받아 낸 등록금이 제외되므로 구분해서 집계해야 합니다.&lt;/p&gt;
+
+&lt;h3&gt;장애인 특수교육비 적용 포인트&lt;/h3&gt;
+
+&lt;p&gt;직계존속이라 하더라도 일반 교육비는 공제되지 않지만, 기본공제대상자인 장애인(직계존속 포함)의 특수교육비는 한도 제한 없이 공제 대상에 포함됩니다.&lt;/p&gt;
+
+&lt;h2&gt;2026년 개정 핵심: 소득 요건 폐지와 초등 저학년 예능·체육 학원비&lt;/h2&gt;
+
+&lt;p&gt;2026년 귀속 연말정산에서 체감도가 가장 큰 변화는 &lt;strong&gt;법률 제21221호&lt;/strong&gt;(2025.12.23. 공포, 2026.1.1. 시행)입니다. 기존에 부양가족 공제 문맥에서 혼선을 주던 소득 요건이 정리되면서 2026년 귀속부터 기본공제대상자 소득 요건이 폐지되었고, 소득이 있는 자녀의 교육비도 공제 대상 문구에 포함됩니다(국세청 연말정산 종합 안내).&lt;/p&gt;
+
+&lt;p&gt;초등 저학년 예체능 항목도 확대되었습니다. 과세기간 종료일 현재 &lt;strong&gt;9세 미만&lt;/strong&gt; 또는 &lt;strong&gt;2학년 이하&lt;/strong&gt;인 초등학생이 예능 학원(음악·미술·무용 등)이나 체육시설(태권도 등)에서 월 단위·주 1회 이상 교습받고 낸 수강료가 교육비에 포함됩니다(2026년 지출분부터, 부칙 제5조).&lt;/p&gt;
+
+&lt;p&gt;세부 시설 및 교습 형태는 &lt;strong&gt;시행령 제118조의6 제8~10항&lt;/strong&gt;(대통령령 제36129호, 2026.2.27. 신설)이 예능분야 학원·체육시설·월 단위 교습과정을 정합니다. 학원 등록 여부와 교습 주기(월 단위·주 1회 이상)를 함께 확인해야 합니다.&lt;/p&gt;
+
+&lt;h2&gt;2027년 지급분부터 바뀌는 규정과 경과조치&lt;/h2&gt;
+
+&lt;p&gt;2026년 지출분에 안심하더라도 내년도 지출 계획은 별도로 점검해야 합니다. &lt;strong&gt;법률 제22151호&lt;/strong&gt;(2026.12.22. 공포)에 따라 &lt;strong&gt;2027년 지급분부터&lt;/strong&gt; 취학 전 아동의 학원비는 예능을 교습하는 학원만 공제 대상이 됩니다.&lt;/p&gt;
+
+&lt;p&gt;어린이집·체육시설과 초등 저학년 예능 학원·체육시설은 그대로 유지되지만, 2026년에 낸 교육비에는 종전 규정이 적용됩니다(부칙 제22조). 따라서 2026년 12월 31일까지 지출한 내역과 2027년 1월 이후 지출할 내역을 분리해 관리하는 것이 안전합니다.&lt;/p&gt;
+
+&lt;h2&gt;교육비로 인정되는 범위 (시행령 제118조의6 제1항)&lt;/h2&gt;
+
+&lt;p&gt;시행령 제118조의6 제1항은 학교·보육기관 등에서 발생하는 주요 교육비를 구체적으로 열거합니다. 항목별 세부 한도가 붙는 교복구입비와 현장체험학습비는 별도로 합산해야 합니다.&lt;/p&gt;
+
+&lt;table style=&quot;border-collapse:collapse;width:100%;&quot;&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th style=&quot;border:1px solid #ddd;padding:9px;background:#f7f7f7;&quot;&gt;항목 구분&lt;/th&gt;
+      &lt;th style=&quot;border:1px solid #ddd;padding:9px;background:#f7f7f7;&quot;&gt;인정 내용&lt;/th&gt;
+      &lt;th style=&quot;border:1px solid #ddd;padding:9px;background:#f7f7f7;&quot;&gt;한도·조건&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;수업료·공납금 등&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;수업료·입학금·보육비용·수강료·공납금&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;대상별 연간 한도 내&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;급식비·교과서&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;급식비, 교과서대금&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;대상별 연간 한도 내&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;교복구입비&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;중·고등학생 교복 구입비&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;&lt;strong&gt;1명당 연 50만원 한도&lt;/strong&gt;&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;방과후·특별활동&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;방과후 학교 수업료·특별활동비&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;대상별 연간 한도 내&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;현장체험학습비&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;학교 주관 현장체험학습비&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;&lt;strong&gt;1명당 연 30만원 한도&lt;/strong&gt;&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;입학·시험 수수료&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;고등교육법 제34조 제3항 시험 응시수수료·입학전형료&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;대상별 연간 한도 내&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;취학 전 아동 학원 등&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;어린이집·학원·체육시설 수강료&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;월 단위·주 1회 이상 교습&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+
+&lt;h2&gt;교육비 세액공제에서 제외되는 항목&lt;/h2&gt;
+
+&lt;p&gt;학원비나 등록금이라는 이유만으로 모두 공제되지는 않습니다. 아래 항목은 공제 대상에서 제외되므로 계산기 입력 전에 반드시 걸러내야 합니다.&lt;/p&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;&lt;strong&gt;초등 3학년 이상·중·고 교과 학원비:&lt;/strong&gt; 영어·수학 등 교과목 학원비&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;초등 저학년 교과 학원비:&lt;/strong&gt; 예체능이 아닌 일반 교과 학원비&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;배우자·자녀의 대학원 학비:&lt;/strong&gt; 본인 외 가족의 대학원 등록금&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;직계존속의 일반 교육비:&lt;/strong&gt; 장애인 특수교육비가 아닌 일반 교육비&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;장학금 충당 학비:&lt;/strong&gt; 사내근로복지기금·재학 중인 학교·직장·각종 단체에서 받은 금액으로 낸 학비&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;학자금 대출 등록금:&lt;/strong&gt; 자녀가 학자금 대출을 받아 낸 등록금&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2&gt;표준세액공제(연 13만원)와의 손익분기점 비교&lt;/h2&gt;
+
+&lt;p&gt;교육비 세액공제를 받으면 &lt;strong&gt;표준세액공제(연 13만원)&lt;/strong&gt;는 받을 수 없습니다. 따라서 다른 특별세액공제 항목이 거의 없는 근로자라면 공제액이 13만원에 못 미칠 때 오히려 표준세액공제가 유리할 수 있습니다.&lt;/p&gt;
+
+&lt;p&gt;단순 교육비만 기준으로 보면 15% 공제율이 적용되므로 교육비 &lt;strong&gt;50만원&lt;/strong&gt;을 지출했을 때 세액공제액은 &lt;strong&gt;7만 5,000원&lt;/strong&gt;입니다. 이 금액만으로는 13만원보다 작기 때문에 다른 특별세액공제(의료비, 기부금 등) 합산 여부를 함께 따져봐야 합니다.&lt;/p&gt;
+
+&lt;table style=&quot;border-collapse:collapse;width:100%;&quot;&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th style=&quot;border:1px solid #ddd;padding:9px;background:#f7f7f7;&quot;&gt;비교 항목&lt;/th&gt;
+      &lt;th style=&quot;border:1px solid #ddd;padding:9px;background:#f7f7f7;&quot;&gt;교육비 50만원 사례&lt;/th&gt;
+      &lt;th style=&quot;border:1px solid #ddd;padding:9px;background:#f7f7f7;&quot;&gt;표준세액공제 기준&lt;/th&gt;
+      &lt;th style=&quot;border:1px solid #ddd;padding:9px;background:#f7f7f7;&quot;&gt;판단 포인트&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;공제액 기준&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;&lt;strong&gt;7만 5,000원&lt;/strong&gt; (15% 적용)&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;&lt;strong&gt;연 13만원&lt;/strong&gt;&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;단독 비교 시 표준세액공제가 큼&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;병행 가능 여부&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;특별세액공제 선택 시 배제&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;다른 특별세액공제 미적용 시 선택&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;의료비·기부금 등 합산액으로 최종 비교&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+
+&lt;h2&gt;계산기 검산 예시 3가지 (지방소득세 포함)&lt;/h2&gt;
+
+&lt;p&gt;한도 적용과 15% 세액공제, 그리고 지방소득세 10% 절감 효과를 실제 사례로 검산해 보았습니다.&lt;/p&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;
+    &lt;p&gt;&lt;strong&gt;예시 1 — 취학 전 아동 1명 연 420만원 지출:&lt;/strong&gt; 연 &lt;strong&gt;300만원&lt;/strong&gt; 한도가 적용되어 세액공제 &lt;strong&gt;450,000원&lt;/strong&gt; + 지방소득세 &lt;strong&gt;45,000원&lt;/strong&gt; = &lt;strong&gt;495,000원&lt;/strong&gt; 절감됩니다.&lt;/p&gt;
+  &lt;/li&gt;
+
+  &lt;li&gt;
+    &lt;p&gt;&lt;strong&gt;예시 2 — 대학생 1명 등록금 1,100만원:&lt;/strong&gt; 연 &lt;strong&gt;900만원&lt;/strong&gt; 한도가 적용되어 세액공제 &lt;strong&gt;1,350,000원&lt;/strong&gt; + 지방소득세 &lt;strong&gt;135,000원&lt;/strong&gt; = &lt;strong&gt;1,485,000원&lt;/strong&gt; 절감됩니다.&lt;/p&gt;
+  &lt;/li&gt;
+
+  &lt;li&gt;
+    &lt;p&gt;&lt;strong&gt;예시 3 — 초등 2학년 1명 태권도·방과후 학교:&lt;/strong&gt; 태권도 월 15만원(연 &lt;strong&gt;180만원&lt;/strong&gt;) + 방과후 학교 &lt;strong&gt;48만원&lt;/strong&gt; = 총 &lt;strong&gt;228만원&lt;/strong&gt; 지출 시 세액공제 &lt;strong&gt;342,000원&lt;/strong&gt; + 지방소득세 &lt;strong&gt;34,200원&lt;/strong&gt; = &lt;strong&gt;376,200원&lt;/strong&gt; 절감됩니다.&lt;/p&gt;
+  &lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;table style=&quot;border-collapse:collapse;width:100%;&quot;&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th style=&quot;border:1px solid #ddd;padding:9px;background:#f7f7f7;&quot;&gt;예시&lt;/th&gt;
+      &lt;th style=&quot;border:1px solid #ddd;padding:9px;background:#f7f7f7;&quot;&gt;입력한 교육비&lt;/th&gt;
+      &lt;th style=&quot;border:1px solid #ddd;padding:9px;background:#f7f7f7;&quot;&gt;공제 대상 금액&lt;/th&gt;
+      &lt;th style=&quot;border:1px solid #ddd;padding:9px;background:#f7f7f7;&quot;&gt;세액공제 15%&lt;/th&gt;
+      &lt;th style=&quot;border:1px solid #ddd;padding:9px;background:#f7f7f7;&quot;&gt;지방소득세 포함&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;예시 1 (취학 전 1명)&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;4,200,000원&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;&lt;strong&gt;3,000,000원&lt;/strong&gt;&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;450,000원&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;&lt;strong&gt;495,000원&lt;/strong&gt;&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;예시 2 (대학생 1명)&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;11,000,000원&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;&lt;strong&gt;9,000,000원&lt;/strong&gt;&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;1,350,000원&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;&lt;strong&gt;1,485,000원&lt;/strong&gt;&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;예시 3 (초등 2학년 1명)&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;2,280,000원&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;&lt;strong&gt;2,280,000원&lt;/strong&gt;&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;342,000원&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;&lt;strong&gt;376,200원&lt;/strong&gt;&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+
+&lt;h2&gt;증빙 서류 발급과 연말정산 일정&lt;/h2&gt;
+
+&lt;p&gt;교육비 납입증명서는 연말정산 간소화서비스에서 조회할 수 있습니다. 다만 학원비는 간소화서비스에 조회되지 않을 수 있으므로 해당 학원에서 교육비 납입증명서를 직접 발급받아 회사에 제출해야 합니다.&lt;/p&gt;
+
+&lt;h3&gt;국세청 간소화 개통과 정산·환급 일정&lt;/h3&gt;
+
+&lt;p&gt;국세청은 &lt;strong&gt;2027년 1월 15일(금)&lt;/strong&gt; 연말정산 간소화 서비스 개통을 예고했습니다(2026.12.16. 보도참고자료). 일정에 맞춰 누락 증빙을 보완하세요.&lt;/p&gt;
+
+&lt;table style=&quot;border-collapse:collapse;width:100%;&quot;&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th style=&quot;border:1px solid #ddd;padding:9px;background:#f7f7f7;&quot;&gt;단계&lt;/th&gt;
+      &lt;th style=&quot;border:1px solid #ddd;padding:9px;background:#f7f7f7;&quot;&gt;일정·기한&lt;/th&gt;
+      &lt;th style=&quot;border:1px solid #ddd;padding:9px;background:#f7f7f7;&quot;&gt;확인 사항&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;간소화 서비스 개통&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;&lt;strong&gt;2027년 1월 15일(금)&lt;/strong&gt;&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;국세청 예고 기준, 학원비 누락 여부 대조&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;회사 정산&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;&lt;strong&gt;2027년 1~2월&lt;/strong&gt;&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;납입증명서 제출 및 공제항목 확정&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;지급명세서 제출&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;&lt;strong&gt;3월 10일&lt;/strong&gt;&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;원천징수의무자 신고 기한&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;환급 법정기한&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;&lt;strong&gt;4월 9일&lt;/strong&gt;&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;정산 결과에 따른 환급 처리 기한&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+
+&lt;h2&gt;연말정산 제출 전 체크리스트&lt;/h2&gt;
+
+&lt;p&gt;서류 누락을 막으려면 공제 대상 판정과 증빙 구비를 한 번에 점검해야 합니다.&lt;/p&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;&lt;strong&gt;2026년 지급일 확인:&lt;/strong&gt; 2026년 1월 1일~12월 31일 결제분만 합산했는지 점검&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;초등 저학년 예체능 요건:&lt;/strong&gt; 9세 미만 또는 2학년 이하, 월 단위·주 1회 이상 교습 여부 확인&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;장학금·대출 차감:&lt;/strong&gt; 비과세 장학금이나 자녀 명의 학자금 대출 등록금 제외&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;별도 한도 분리:&lt;/strong&gt; 교복구입비(연 50만원), 현장체험학습비(연 30만원) 구분 집계&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2&gt;자주 묻는 질문 (7개)&lt;/h2&gt;
+
+&lt;p&gt;&lt;strong&gt;Q. 교육비 세액공제율은 몇 %이고 얼마나 돌려받나요?&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;A. 공제 대상 교육비의 &lt;strong&gt;15%&lt;/strong&gt;가 산출세액에서 공제되며, 지방소득세 10% 연동 감면까지 고려하면 실제 절감 폭은 &lt;strong&gt;16.5%&lt;/strong&gt; 수준입니다. 다만 산출세액 한도 내에서만 공제됩니다.&lt;/p&gt;
+
+&lt;p&gt;&lt;strong&gt;Q. 취학 전·초중고·대학생 한도는 각각 얼마인가요?&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;A. 취학 전 아동과 초·중·고등학생은 &lt;strong&gt;1명당 연 300만원&lt;/strong&gt;, 대학생은 &lt;strong&gt;1명당 연 900만원&lt;/strong&gt;입니다. 본인 교육비와 장애인 특수교육비는 한도가 없습니다.&lt;/p&gt;
+
+&lt;p&gt;&lt;strong&gt;Q. 초등 2학년 피아노·태권도 학원비도 공제되나요?&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;A. 2026년 귀속분부터 과세기간 종료일 현재 9세 미만 또는 2학년 이하 초등학생이 예능 학원이나 체육시설에서 월 단위·주 1회 이상 교습받고 낸 수강료는 공제 대상에 포함됩니다. 일반 교과 학원비는 제외됩니다.&lt;/p&gt;
+
+&lt;p&gt;&lt;strong&gt;Q. 대학원 학비는 본인과 자녀가 다른가요?&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;A. 다릅니다. 근로자 본인의 대학원 1학기 이상 과정 학비는 한도 없이 공제되지만, 배우자나 자녀의 대학원 학비는 공제 대상에서 제외됩니다.&lt;/p&gt;
+
+&lt;p&gt;&lt;strong&gt;Q. 학원비는 간소화서비스에 뜨나요, 어떻게 증빙하나요?&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;A. 일부 내역은 간소화서비스에서 조회되지만, 학원비는 조회되지 않을 수 있습니다. 조회되지 않으면 해당 학원에서 교육비 납입증명서를 발급받아 회사에 제출하세요.&lt;/p&gt;
+
+&lt;p&gt;&lt;strong&gt;Q. 교육비 세액공제를 받으면 표준세액공제는 못 받나요?&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;A. 네, 교육비 세액공제를 받으면 &lt;strong&gt;표준세액공제(연 13만원)&lt;/strong&gt;는 받을 수 없습니다. 교육비 공제액이 13만원보다 작고 다른 특별세액공제가 없다면 표준세액공제가 유리할 수 있습니다.&lt;/p&gt;
+
+&lt;p&gt;&lt;strong&gt;Q. 2027년에 내는 학원비는 규정이 또 바뀌나요?&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;A. 법률 제22151호(2026.12.22. 공포)에 따라 2027년 지급분부터 취학 전 아동 학원비는 예능 교습 학원만 대상이 됩니다. 어린이집·체육시설과 초등 저학년 예능·체육시설은 유지되며, 2026년 지출분에는 종전 규정이 적용됩니다.&lt;/p&gt;
+
+&lt;h2&gt;함께 보면 좋은 글&lt;/h2&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;&lt;a href=&quot;https://myview64954.tistory.com/17&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;2026년 귀속 연말정산 교육비 세액공제｜취학 전·초중고 300만원·대학생 900만원·학원비 12월 31일 마감 총정리&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href=&quot;https://myview64954.tistory.com/16&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;자녀세액공제 계산기 2027｜1명 25만원·2명 55만원·3명 95만원·출산·입양 마지막 해 총정리&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href=&quot;https://myview64954.tistory.com/9&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;2026년 귀속 연말정산 의료비 세액공제 한도·공제율·대상·일정·FAQ 총정리&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href=&quot;https://myview64954.tistory.com/11&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;2026년 귀속 연말정산 인적공제 총정리｜부양가족 기본공제·추가공제·소득요건·일정&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href=&quot;https://myview64954.tistory.com/26&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;2027 연말정산 간소화서비스 1월 15일 개통｜일괄제공 동의 1월 19일·46종 자료·환급 일정 총정리&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2&gt;공식 출처&lt;/h2&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;&lt;a href=&quot;https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;소득세법 제59조의4 제3항&lt;/a&gt;(특별세액공제 — 교육비 세액공제) 및 법률 제21221호·법률 제22151호&lt;/li&gt;
+  &lt;li&gt;&lt;a href=&quot;https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95%EC%8B%9C%ED%96%89%EB%A0%B9&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;소득세법 시행령 제118조의6&lt;/a&gt;(교육비 세액공제) 및 대통령령 제36129호&lt;/li&gt;
+  &lt;li&gt;&lt;a href=&quot;https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=239024&amp;amp;mi=2304&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;국세청 연말정산 종합 안내&lt;/a&gt; 및 2026.12.16. 보도참고자료(2027년 1월 15일 간소화 서비스 개통 예고)&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p style=&quot;font-size:13px;color:#777;&quot;&gt;참고용 계산기이며 세무 자문이 아닙니다. 최종 세액공제액은 회사 원천징수 담당자·국세청(126) 또는 홈택스에서 확인하세요. 기준 2026.12.31.&lt;/p&gt;
+</textarea>
+</body></html>
