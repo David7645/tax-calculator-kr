@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><title>post33 copy</title></head>
+<body>
+<p><button id="b" onclick="navigator.clipboard.writeText(document.getElementById('ta').value).then(()=>{document.getElementById('st').textContent='copied '+document.getElementById('ta').value.length;})">본문 복사</button></p>
+<div id="st">ready</div>
+<textarea id="ta" style="display:none">&lt;p&gt;&lt;strong&gt;증여세 계산기&lt;/strong&gt;를 찾는 분들이 2027년에도 가장 먼저 확인할 결론은 명확합니다. 2027년에도 증여세 세율(10~50%)과 증여재산공제(배우자 6억원·성년 자녀 5천만원·미성년 자녀 2천만원)는 그대로이고, 결혼·출산 공제 1억원과 10년 합산, 신고세액공제 3%도 유지됩니다.&lt;/p&gt;
+&lt;p&gt;직계존속으로부터 받는 증여는 부모·조부모 등 관계와 수증자의 성년·미성년 여부에 따라 공제 한도가 달라집니다. 여기에 혼인·출산 공제, 10년 내 합산, 세대생략 할증까지 겹치면 단순 세율표만으로는 실제 납부세액을 놓치기 쉽습니다.&lt;/p&gt;
+&lt;p&gt;아래 계산기에서 증여재산가액과 공제·합산 항목을 입력해 예상 세액을 먼저 확인한 뒤, 본문의 법령 기준과 계산 예시를 대조해 보시기 바랍니다.&lt;/p&gt;
+&lt;p style=&quot;margin:18px 0 10px;&quot;&gt;&lt;a href=&quot;https://david7645.github.io/tax-calculator-kr/tools/gift-tax-2027/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot; style=&quot;font-weight:700;color:#2563eb;&quot;&gt;▶ 증여세 계산기 2027 새 창에서 크게 보기&lt;/a&gt;&lt;/p&gt;
+&lt;iframe src=&quot;https://david7645.github.io/tax-calculator-kr/tools/gift-tax-2027/&quot; width=&quot;100%&quot; height=&quot;2400&quot; style=&quot;border:1px solid #ddd;border-radius:12px;&quot; loading=&quot;lazy&quot; title=&quot;증여세 계산기 2027&quot;&gt;&lt;/iframe&gt;
+
+&lt;h2&gt;2027년 증여세, 결론부터 (요약 표)&lt;/h2&gt;
+&lt;p&gt;2027년 증여세 계산의 뼈대는 기존 상속세 및 증여세법 체계와 동일합니다. 핵심 공제 한도, 세율 구간, 신고기한, 신고세액공제 비율을 한눈에 정리하면 아래와 같습니다.&lt;/p&gt;
+&lt;table style=&quot;border-collapse:collapse;width:100%;&quot;&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th style=&quot;border:1px solid #ddd;padding:9px;background:#f7f7f7;&quot;&gt;항목&lt;/th&gt;
+      &lt;th style=&quot;border:1px solid #ddd;padding:9px;background:#f7f7f7;&quot;&gt;2027년 기준&lt;/th&gt;
+      &lt;th style=&quot;border:1px solid #ddd;padding:9px;background:#f7f7f7;&quot;&gt;비고&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;기본 증여재산공제&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;배우자 &lt;strong&gt;6억원&lt;/strong&gt;, 성년 자녀 &lt;strong&gt;5천만원&lt;/strong&gt;, 미성년 자녀 &lt;strong&gt;2천만원&lt;/strong&gt;&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;10년 합산, 비거주자 공제 없음&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;혼인·출산 증여재산공제&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;합산 최대 &lt;strong&gt;1억원&lt;/strong&gt;&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;기본 공제와 별도, 2024.1.1. 이후 적용&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;과세표준 세율&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;&lt;strong&gt;10% ~ 50%&lt;/strong&gt; (5구간)&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;과세표준 50만원 미만 과세최저한&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;세대생략 할증&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;산출세액의 &lt;strong&gt;30%&lt;/strong&gt; (미성년 20억원 초과 &lt;strong&gt;40%&lt;/strong&gt;)&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;자녀가 아닌 직계비속 수증 시&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;신고기한·세액공제&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;증여월 말일부터 &lt;strong&gt;3개월&lt;/strong&gt; / &lt;strong&gt;3%&lt;/strong&gt; 공제&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;기한 내 신고 시 적용&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+
+&lt;h2&gt;2027년 개정법에서 바뀐 것·그대로인 것&lt;/h2&gt;
+&lt;p&gt;2026.12.22. 공포된 상속세 및 증여세법 개정 법률 제22150호(2027.1.1. 시행)는 일반 증여세 세율과 증여재산공제, 혼인·출산 공제, 10년 합산, 신고기한 3개월, 신고세액공제 3%를 바꾸지 않았습니다.&lt;/p&gt;
+&lt;p&gt;반면 특정 특례와 평가 규정에서는 시행 시점이 나뉜 변화가 포함되었습니다.&lt;/p&gt;
+&lt;ul&gt;
+  &lt;li&gt;&lt;strong&gt;장애인 신탁 재산 한도 확대:&lt;/strong&gt; 장애인이 증여받아 신탁한 재산의 증여세 과세가액 불산입 한도가 5억원에서 &lt;strong&gt;10억원&lt;/strong&gt;으로 상향됩니다(2027.1.1. 이후 증여·신탁분).&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;가업상속·가업승계 요건 조정:&lt;/strong&gt; 가업상속공제 및 가업승계 증여세 특례 요건(부모 경영기간 10년에서 &lt;strong&gt;20년&lt;/strong&gt; 등)이 &lt;strong&gt;2027.7.1.&lt;/strong&gt; 이후 적용됩니다.&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;상장주식 평가 보완:&lt;/strong&gt; 상장주식 &#x27;주가 누르기&#x27; 평가방법 보완은 &lt;strong&gt;2028.1.1.&lt;/strong&gt; 시행 예정입니다.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h3&gt;증여세 계산기 활용 순서&lt;/h3&gt;
+&lt;p&gt;계산기에는 증여재산가액·채무액·증여자 관계·미성년 여부·10년 내 이미 받은 공제액·동일인 증여 과세가액 합계·혼인·출산 공제 사용액·세대생략 여부·기납부세액·신고 여부를 차례로 입력합니다.&lt;/p&gt;
+&lt;p&gt;입력 후에는 공제·과세표준·세율·할증·신고세액공제·최종 납부세액을 단계별로 확인할 수 있으며, 계산기 하단에 관계별 공제 한도표·세율표·FAQ가 배치되어 있습니다.&lt;/p&gt;
+
+&lt;h2&gt;관계별 증여재산공제 한도 (10년 합산)&lt;/h2&gt;
+&lt;p&gt;상증세법 제53조에 따른 증여재산공제는 수증자와 증여자의 관계에 따라 달라지며, 직계존속 공제는 10년 단위로 합산됩니다. 수증자가 비거주자이면 증여재산공제가 적용되지 않습니다.&lt;/p&gt;
+&lt;table style=&quot;border-collapse:collapse;width:100%;&quot;&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th style=&quot;border:1px solid #ddd;padding:9px;background:#f7f7f7;&quot;&gt;증여자·수증자 관계&lt;/th&gt;
+      &lt;th style=&quot;border:1px solid #ddd;padding:9px;background:#f7f7f7;&quot;&gt;공제 한도 (10년 합산)&lt;/th&gt;
+      &lt;th style=&quot;border:1px solid #ddd;padding:9px;background:#f7f7f7;&quot;&gt;핵심 확인 사항&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;배우자&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;&lt;strong&gt;6억원&lt;/strong&gt;&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;거주자 배우자 증여 기준&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;직계존속 (부모·조부모·계부모)&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;&lt;strong&gt;5천만원&lt;/strong&gt; (미성년 &lt;strong&gt;2천만원&lt;/strong&gt;)&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;부·모·조부모 합쳐 수증자 1인당 10년 한도&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;직계비속 (자녀·손자녀)&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;&lt;strong&gt;5천만원&lt;/strong&gt;&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;수증자 기준 10년 합산&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;기타친족 (4촌 이내 혈족, 3촌 이내 인척)&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;&lt;strong&gt;1천만원&lt;/strong&gt;&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;직계존비속·배우자 외 친족 범위&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;그 외&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;&lt;strong&gt;0원&lt;/strong&gt;&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;공제 대상 외&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+
+&lt;h3&gt;직계존속 공제와 10년 내 기공제액&lt;/h3&gt;
+&lt;p&gt;부모와 조부모에게 각각 따로 공제를 받을 수 있는 구조가 아니라, 직계존속 공제는 부·모·조부모를 합쳐 수증자 1인당 10년간 5천만원(미성년 2천만원) 한도로 관리합니다. 10년 안에 이미 공제받은 금액이 있다면 그만큼 차감해 계산합니다.&lt;/p&gt;
+
+&lt;h2&gt;혼인·출산 증여재산공제 1억원&lt;/h2&gt;
+&lt;p&gt;상증세법 제53조의2에 따라 직계존속으로부터 증여받을 때 기본 증여재산공제와 별도로 혼인·출산 공제를 활용할 수 있습니다. 적용 시점은 2024.1.1. 이후 증여분부터입니다.&lt;/p&gt;
+&lt;ul&gt;
+  &lt;li&gt;&lt;strong&gt;혼인공제:&lt;/strong&gt; 혼인신고일 전후 &lt;strong&gt;2년&lt;/strong&gt; 이내 증여분 대상&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;출산·입양공제:&lt;/strong&gt; 자녀의 출생일 또는 입양신고일부터 &lt;strong&gt;2년&lt;/strong&gt; 이내 증여분 대상&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;평생 합산 한도:&lt;/strong&gt; 혼인과 출산 공제를 합쳐 평생 &lt;strong&gt;1억원&lt;/strong&gt; 한도&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2&gt;10년 내 증여 합산과 과세최저한 50만원&lt;/h2&gt;
+&lt;p&gt;상증세법 제47조에 따라 증여일 전 10년 이내에 같은 사람(직계존속이면 그 배우자 포함)으로부터 받은 증여 과세가액 합계가 &lt;strong&gt;1천만원&lt;/strong&gt; 이상이면 이번 증여 과세가액에 합산합니다. 합산된 과세가액에 대해서는 과거에 납부한 증여세(기납부세액)를 공제합니다(제58조).&lt;/p&gt;
+&lt;p&gt;또한 상증세법 제55조에 따른 과세최저한이 적용되어, 과세표준이 &lt;strong&gt;50만원&lt;/strong&gt; 미만이면 증여세를 부과하지 않습니다.&lt;/p&gt;
+
+&lt;h3&gt;절세 관점의 증여 시기·재산 평가 유의점&lt;/h3&gt;
+&lt;p&gt;10년 단위로 공제 한도가 다시 채워지고 직계존속 공제는 합산되므로, 증여 시기와 증여자를 나누어 계획하는 편이 유리합니다. 혼인·출산 공제는 혼인신고일·출생일 기준 2년 이내 증여만 해당하며, 부동산이나 주식 등 재산 평가는 별도 기준이 필요합니다.&lt;/p&gt;
+
+&lt;h2&gt;증여세 세율표 (10~50%)&lt;/h2&gt;
+&lt;p&gt;과세표준에서 해당 구간 세율을 곱한 뒤 누진공제액을 빼면 산출세액이 나옵니다(상증세법 제56조·제26조).&lt;/p&gt;
+&lt;table style=&quot;border-collapse:collapse;width:100%;&quot;&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th style=&quot;border:1px solid #ddd;padding:9px;background:#f7f7f7;&quot;&gt;과세표준 구간&lt;/th&gt;
+      &lt;th style=&quot;border:1px solid #ddd;padding:9px;background:#f7f7f7;&quot;&gt;세율&lt;/th&gt;
+      &lt;th style=&quot;border:1px solid #ddd;padding:9px;background:#f7f7f7;&quot;&gt;누진공제&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;&lt;strong&gt;1억원&lt;/strong&gt; 이하&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;&lt;strong&gt;10%&lt;/strong&gt;&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;0원&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;&lt;strong&gt;5억원&lt;/strong&gt; 이하&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;&lt;strong&gt;20%&lt;/strong&gt;&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;1천만원&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;&lt;strong&gt;10억원&lt;/strong&gt; 이하&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;&lt;strong&gt;30%&lt;/strong&gt;&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;6천만원&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;&lt;strong&gt;30억원&lt;/strong&gt; 이하&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;&lt;strong&gt;40%&lt;/strong&gt;&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;1억6천만원&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;&lt;strong&gt;30억원&lt;/strong&gt; 초과&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;&lt;strong&gt;50%&lt;/strong&gt;&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;4억6천만원&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+
+&lt;h2&gt;세대생략 할증 30%·미성년 40%&lt;/h2&gt;
+&lt;p&gt;상증세법 제57조에 따라 수증자가 증여자의 자녀가 아닌 직계비속(손자녀 등)인 세대생략 증여에는 산출세액의 &lt;strong&gt;30%&lt;/strong&gt;가 할증됩니다. 만약 수증자가 미성년자이면서 &lt;strong&gt;20억원&lt;/strong&gt;을 초과하여 증여받는 경우에는 할증률이 &lt;strong&gt;40%&lt;/strong&gt;로 높아집니다.&lt;/p&gt;
+
+&lt;h2&gt;신고기한 3개월과 신고세액공제 3%&lt;/h2&gt;
+&lt;p&gt;증여세 신고기한은 증여받은 날이 속하는 달의 말일부터 &lt;strong&gt;3개월&lt;/strong&gt;입니다(상증세법 제68조). 예를 들어 3월 10일에 증여받았다면 6월 30일까지 신고해야 합니다.&lt;/p&gt;
+&lt;p&gt;기한 내에 증여세 과세표준을 신고하면 산출세액(할증 포함)에서 공제·감면액을 뺀 금액의 &lt;strong&gt;3%&lt;/strong&gt;를 신고세액공제로 차감합니다(제69조).&lt;/p&gt;
+
+&lt;h2&gt;계산 예시 3가지&lt;/h2&gt;
+&lt;p&gt;아래 예시는 모두 &lt;strong&gt;가정&lt;/strong&gt; 수치이며, 기한 내 신고를 전제로 산출한 참고 계산입니다. 배우자 증여 참고 사례도 함께 실었습니다.&lt;/p&gt;
+&lt;table style=&quot;border-collapse:collapse;width:100%;&quot;&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th style=&quot;border:1px solid #ddd;padding:9px;background:#f7f7f7;&quot;&gt;구분 (가정)&lt;/th&gt;
+      &lt;th style=&quot;border:1px solid #ddd;padding:9px;background:#f7f7f7;&quot;&gt;공제·과세표준&lt;/th&gt;
+      &lt;th style=&quot;border:1px solid #ddd;padding:9px;background:#f7f7f7;&quot;&gt;산출세액·할증&lt;/th&gt;
+      &lt;th style=&quot;border:1px solid #ddd;padding:9px;background:#f7f7f7;&quot;&gt;신고세액공제 3%&lt;/th&gt;
+      &lt;th style=&quot;border:1px solid #ddd;padding:9px;background:#f7f7f7;&quot;&gt;최종 세액&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;예시 1: 성년 자녀 현금 1억원&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;공제 5천만원 → 과세표준 5,000만원&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;5,000,000원&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;150,000원&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;&lt;strong&gt;4,850,000원&lt;/strong&gt;&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;예시 2: 혼인공제 활용 성년 자녀 1억 5천만원&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;공제 5천만원 + 혼인공제 1억원 → 0원&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;0원&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;0원&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;&lt;strong&gt;0원&lt;/strong&gt;&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;예시 3: 손자 세대생략 증여 5억원&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;공제 5천만원 → 과세표준 4억 5천만원&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;산출 8,000만원 + 할증 30% 2,400만원 = 1억 400만원&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;3,120,000원&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;&lt;strong&gt;100,880,000원&lt;/strong&gt;&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;참고: 배우자 증여 10억원&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;공제 6억원 → 과세표준 4억원&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;7,000만원&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;2,100,000원&lt;/td&gt;
+      &lt;td style=&quot;border:1px solid #ddd;padding:9px;&quot;&gt;&lt;strong&gt;67,900,000원&lt;/strong&gt;&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+
+&lt;h3&gt;예시 3 산식 세부 확인&lt;/h3&gt;
+&lt;p&gt;손자 세대생략 증여(가정 5억원)에서는 20% 구간 세율과 누진공제 1천만원을 적용해 산출세액 8,000만원이 나온 뒤, 30% 할증 2,400만원을 더해 1억 400만원이 됩니다. 여기에 신고세액공제 3%인 3,120,000원을 빼면 최종 납부세액은 100,880,000원입니다.&lt;/p&gt;
+
+&lt;h2&gt;자주 묻는 질문 (7개)&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Q1. 2027년에 증여세 세율이나 기본 공제 한도가 바뀌었나요?&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;아닙니다. 2027.1.1. 시행 법률 제22150호 기준으로 증여세 세율(10~50%), 증여재산공제(배우자 6억원·성년 자녀 5천만원·미성년 자녀 2천만원), 혼인·출산 공제 1억원, 10년 합산, 신고기한 3개월, 신고세액공제 3%는 그대로 유지됩니다.&lt;/p&gt;
+
+&lt;p&gt;&lt;strong&gt;Q2. 혼인·출산 공제는 기본 공제와 중복으로 쓸 수 있나요?&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;네. 직계존속 증여 시 기본 증여재산공제와 별도로 혼인·출산 공제(혼인신고일 전후 2년, 출생·입양일로부터 2년 이내)를 합산 최대 &lt;strong&gt;1억원&lt;/strong&gt;까지 활용할 수 있습니다.&lt;/p&gt;
+
+&lt;p&gt;&lt;strong&gt;Q3. 10년 내 합산 대상은 어떤 경우인가요?&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;증여일 전 10년 이내 동일인(직계존속은 배우자 포함)으로부터 받은 증여 과세가액 합계가 &lt;strong&gt;1천만원&lt;/strong&gt; 이상이면 합산하며, 기납부세액은 공제합니다.&lt;/p&gt;
+
+&lt;p&gt;&lt;strong&gt;Q4. 과세표준이 50만원 미만이면 세금이 나오나요?&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;과세최저한 규정에 따라 과세표준이 &lt;strong&gt;50만원&lt;/strong&gt; 미만이면 증여세를 부과하지 않습니다.&lt;/p&gt;
+
+&lt;p&gt;&lt;strong&gt;Q5. 세대생략 할증은 언제 40%가 되나요?&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;기본 세대생략 할증은 &lt;strong&gt;30%&lt;/strong&gt;이지만, 수증자가 미성년자이면서 &lt;strong&gt;20억원&lt;/strong&gt;을 초과해 증여받는 경우에는 &lt;strong&gt;40%&lt;/strong&gt;가 적용됩니다.&lt;/p&gt;
+
+&lt;p&gt;&lt;strong&gt;Q6. 증여세 신고기한과 신고세액공제는 어떻게 계산하나요?&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;증여받은 날이 속하는 달의 말일부터 &lt;strong&gt;3개월&lt;/strong&gt; 이내에 신고하면 산출세액(할증 포함)에서 공제·감면액을 뺀 금액의 &lt;strong&gt;3%&lt;/strong&gt;를 공제합니다.&lt;/p&gt;
+
+&lt;p&gt;&lt;strong&gt;Q7. 비거주자도 증여재산공제를 받을 수 있나요?&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;수증자가 비거주자인 경우에는 상증세법 제53조에 따른 증여재산공제가 적용되지 않습니다.&lt;/p&gt;
+
+&lt;h2&gt;함께 보면 좋은 글&lt;/h2&gt;
+&lt;ul&gt;
+  &lt;li&gt;&lt;a href=&quot;https://myview64954.tistory.com/1&quot;&gt;2026 연말정산 절세 계산기｜연금저축·IRP·고향사랑기부금 공제 한 번에 계산하는 법&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href=&quot;https://myview64954.tistory.com/34&quot;&gt;교육비 세액공제 계산기 2027｜취학 전·초중고 300만원·대학생 900만원·초등 저학년 예능 학원비 총정리&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href=&quot;https://myview64954.tistory.com/28&quot;&gt;2026년 귀속 연말정산 연금계좌 세액공제｜연금저축 600만·IRP 900만·12월 31일 마감 총정리&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href=&quot;https://myview64954.tistory.com/32&quot;&gt;2026년 귀속 맞벌이 부부 연말정산｜카드·의료비·월세·인적공제 몰아주기&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href=&quot;https://myview64954.tistory.com/27&quot;&gt;2027 연말정산 신용카드 소득공제 계산기｜총급여 25% 문턱·자녀별 한도 300~400만원 총정리&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2&gt;공식 출처&lt;/h2&gt;
+&lt;ul&gt;
+  &lt;li&gt;&lt;a href=&quot;https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7728&amp;mi=6533&quot;&gt;국세청 증여세 항목별 설명(공제·세율·세대생략 할증·신고세액공제)&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href=&quot;https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?nttSn=1346298&quot;&gt;국세청 「현금 증여 간편신고」(2025.11.07.) — 공제 한도·혼인·출산 공제·신고세액공제 3% 안내&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href=&quot;https://www.law.go.kr/법령/상속세및증여세법&quot;&gt;국가법령정보센터 상속세 및 증여세법(법률 제22150호, 2027.1.1. 시행) 제53조·제53조의2·제55조·제56조·제57조·제68조·제69조&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;국세상담센터 126&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p style=&quot;font-size:13px;color:#777;&quot;&gt;참고용 안내이며 세무 자문이 아닙니다. 최종 세액은 국세청 홈택스·세무 전문가로 확인하세요. 기준 2027.01.01.&lt;/p&gt;
+</textarea>
+</body></html>
