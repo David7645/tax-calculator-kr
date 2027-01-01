@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>붙여넣기 · 서울형 병원 무직비용 환급, 한 번에 끝내는 절차 4단계</title>
+<style>
+  :root { --ink:#1f2328; --muted:#6b7280; --line:#e5e7eb; }
+  * { box-sizing: border-box; }
+  body {
+    margin:0; background:#f6f7f9; color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR",sans-serif;
+    -webkit-text-size-adjust:100%;
+  }
+  #toolbar {
+    position:sticky; top:0; z-index:10;
+    background:#ffffff; border-bottom:1px solid var(--line);
+    padding:12px 16px 14px;
+    -webkit-user-select:none; -moz-user-select:none; -ms-user-select:none; user-select:none;
+  }
+  #toolbar .wrap { max-width:760px; margin:0 auto; }
+  #toolbar .tag { font-size:12px; color:var(--muted); letter-spacing:.02em; }
+  #toolbar h1 { font-size:15px; margin:4px 0 8px; line-height:1.4; font-weight:700; }
+  #toolbar .how { font-size:13px; line-height:1.6; color:#374151; margin:0 0 10px; }
+  #toolbar .how b { color:#111827; }
+  #toolbar .btns { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  button {
+    font:inherit; font-size:13px; font-weight:600; cursor:pointer;
+    border:1px solid #d1d5db; background:#fff; color:#111827;
+    border-radius:8px; padding:8px 14px;
+  }
+  button.primary { background:#03c75a; border-color:#03c75a; color:#fff; }
+  button:active { transform:translateY(1px); }
+  #toolbar .note { font-size:12px; color:var(--muted); margin:8px 0 0; line-height:1.5; }
+  main { padding:18px 16px 60px; }
+  #post {
+    max-width:720px; margin:0 auto; background:#fff; border:1px solid var(--line);
+    border-radius:12px; padding:28px 26px 10px;
+  }
+  #post p { font-size:16px; line-height:1.85; margin:0 0 18px; word-break:keep-all; }
+  #post h2 { font-size:19px; line-height:1.45; font-weight:700; margin:34px 0 14px; padding-top:6px; color:#111827; }
+  #post p.b { margin:0 0 8px; padding-left:2px; }
+  #post p.num { margin:0 0 28px; }
+  #post p.gap { margin:0; line-height:1.2; font-size:16px; }
+  #post p.shot { margin:26px 0 8px; text-align:center; }
+  #post p.shot img { max-width:100%; height:auto; border-radius:6px; display:block; margin:0 auto; }
+  #post p.cap { font-size:14px; color:#6b7280; line-height:1.6; margin:0 0 26px; text-align:center; }
+  #post p.note { font-size:14px; color:#6b7280; line-height:1.75; }
+  #post p.url { font-size:14px; color:#2563eb; line-height:1.75; word-break:break-all; }
+  #post p.tags {
+    font-size:14px; line-height:1.9; color:#0b7a3b; margin:22px 0 24px;
+    padding-top:16px; border-top:1px dashed #d1d5db; word-break:keep-all;
+  }
+  #post .callout {
+    margin:16px 0 20px; padding:14px 18px; background:#eff6ff; border-left:5px solid #2563eb;
+    border-radius:10px; font-size:16px; line-height:1.7; font-weight:700; color:#0f172a;
+  }
+  #post hr.sep {
+    border:0; border-top:2px dashed #cbd5e1; margin:28px 0;
+  }
+  #toast {
+    position:fixed; left:50%; bottom:26px; transform:translateX(-50%);
+    background:#111827; color:#fff; font-size:13px; padding:10px 16px; border-radius:999px;
+    opacity:0; pointer-events:none; transition:opacity .18s; z-index:30;
+    -webkit-user-select:none; user-select:none;
+  }
+  #toast.on { opacity:1; }
+  @media print { #toolbar, #toast { display:none; } body { background:#fff; } #post { border:0; } }
+</style>
+</head>
+<body>
+
+<div id="toolbar">
+  <div class="wrap">
+    <div class="tag">네이버 블로그 붙여넣기 · 서울형 병원 무직비용 환급, 한 번에 끝내는 절차 4단계 · seoul-hospital-fee-refund-2027-4step-0102</div>
+    <h1>서울형 병원 무직비용 환급, 한 번에 끝내는 절차 4단계</h1>
+    <p class="how">
+      <b>1</b> <b>본문+태그 전체 복사</b> 버튼 &nbsp;→&nbsp; <b>2</b> 네이버 스마트에디터에서 <b>Cmd</b>+<b>V</b>
+      &nbsp;(버튼 없이 하려면 본문 클릭 후 <b>Cmd</b>+<b>A</b> → <b>Cmd</b>+<b>C</b>, Windows는 <b>Ctrl</b>)
+    </p>
+    <div class="btns">
+      <button class="primary" id="copyPost">본문+태그 전체 복사</button>
+      <button id="copyTitle">제목 복사</button>
+      <button id="copyTags">태그만 복사</button>
+    </div>
+    <p class="note">
+      본문 맨 끝 <b>#태그</b>까지 함께 복사됩니다. 붙여넣은 뒤 태그 줄은 네이버 태그 입력칸에 넣고 본문에서는 지우면 됩니다.<br>      이미지는 공개 HTTPS PNG 주소로 들어가고, 위 안내·버튼은 복사되지 않습니다.
+    </p>
+  </div>
+</div>
+
+<main>
+<article id="post">
+<p>2027년 <strong>1월 1일 시행</strong>을 앞둔 서울형 병원 무직비용 환급은 무직·저소득 서울 거주자의 병원비 부담을 줄이는 제도다. 핵심은 ①소득·가구 확인 ②최근 1년 진료비 집계 ③환급 신청 ④지급 확인의 4단계다. 아래는 실제 시행 기준과 예시(가정) 계산을 차례로 정리한다.</p>
+<p class="shot"><img src="https://david7645.github.io/tax-calculator-kr/preview/seoul-hospital-fee-refund-2027-4step-0102/img/seoul-hospital-fee-refund-2027-4step-0102-01.png" alt="서울형 병원비 환급 4단계 절차 인포그래픽" width="1200" height="675" style="max-width:100%;height:auto"></p>
+<p class="cap">환급 4단계 한눈에 보기</p>
+<div class="callout">요약: 월 소득 120만 원 1인 가구가 외래비 30만 원, 입원비 150만 원을 썼다면 지원 비율에 따라 자기부담금 일부를 돌려받는 구조다. 단, 정확한 환급액은 개인별 소득·진료 내역에 따라 달라진다.</div>
+<h2>📌 1단계 — 내가 대상인지 3분 점검</h2>
+<p>서울 거주 무직자·저소득자는 소득 기준과 가구 기준을 함께 본다. 1인 가구는 기준 중위소득 100% 이하가 대표적 참고선인데, 2027년 기준 중위소득 금액은 국민건강보험공단 고시로 확정된다.</p>
+<p class="num">1. 주민등록상 서울 거주 여부를 확인한다.</p>
+<p class="gap">&nbsp;</p>
+<p class="gap">&nbsp;</p>
+<p class="num">2. 최근 3개월 소득·재산 자료를 준비한다.</p>
+<p class="gap">&nbsp;</p>
+<p class="gap">&nbsp;</p>
+<p class="num">3. 1인 가구 여부와 부양가족을 정리한다.</p>
+<p class="gap">&nbsp;</p>
+<p class="gap">&nbsp;</p>
+<p class="num">4. 건강보험 자격·피부양자 상태를 조회한다.</p>
+<div class="callout">병원비 환급은 신청 없이 자동 지급되는 경우가 많지만, 무직·저소득 특례는 별도 신청이 필요한 항목이 있으므로 공식 공지를 먼저 확인하는 편이 안전하다.</div>
+<h2>💡 2단계 — 최근 1년 병원비 집계</h2>
+<p>환급 대상은 외래·입원·약제비 중 본인이 실제 부담한 금액이다. 비급여·미용·건강검진은 대부분 제외되므로 진료비 영수증과 요양급여 내역을 구분해 합산한다.</p>
+<p class="num">1. 병원에서 진료비 영수증을 받는다.</p>
+<p class="gap">&nbsp;</p>
+<p class="gap">&nbsp;</p>
+<p class="num">2. 건강보험공단 앱·홈페이지에서 진료 내역을 확인한다.</p>
+<p class="gap">&nbsp;</p>
+<p class="gap">&nbsp;</p>
+<p class="num">3. 급여 항목과 비급여 항목을 나눠 표시한다.</p>
+<p class="gap">&nbsp;</p>
+<p class="gap">&nbsp;</p>
+<p class="num">4. 연간 합계를 적어 둔다.</p>
+<p class="note">※ ⚠️ 비급여 항목은 환급 대상에서 빠지는 경우가 많으니 반드시 급여 내역만 따로 계산하세요.</p>
+<h2>📌 3단계 — 예시(가정)로 자기부담금 계산</h2>
+<p>아래는 월 소득 120만 원 1인 가구가 1년간 외래비 30만 원, 입원비 150만 원을 쓴 상황을 가정한 계산 예시다. 본인부담상한제는 2026년 진료분 기준 일반 상한액이 <strong>90만 원~843만 원</strong> 구간으로 소득별 차등 적용된다. 소득이 낮을수록 상한액이 낮아 환급 여지가 커진다.</p>
+<p class="num">1. 1인 가구 기준 중위소득 100% 이하에 해당하는지 본다.</p>
+<p class="gap">&nbsp;</p>
+<p class="gap">&nbsp;</p>
+<p class="num">2. 급여 본인부담금 합계를 구한다(예시: 180만 원).</p>
+<p class="gap">&nbsp;</p>
+<p class="gap">&nbsp;</p>
+<p class="num">3. 적용 상한액을 확인한다(예시: 저소득 구간 90만 원).</p>
+<p class="gap">&nbsp;</p>
+<p class="gap">&nbsp;</p>
+<p class="num">4. 상한액 초과분을 환급액으로 잡는다(180만 원 − 90만 원 = 90만 원).</p>
+<div class="callout">위 90만 원은 예시(가정)이며 실제 환급액은 소득 구간·진료 유형·요양병원 120일 초과 여부에 따라 달라진다.</div>
+<p class="shot"><img src="https://david7645.github.io/tax-calculator-kr/preview/seoul-hospital-fee-refund-2027-4step-0102/img/seoul-hospital-fee-refund-2027-4step-0102-02.png" alt="병원비 환급 4단계" width="1200" height="675" style="max-width:100%;height:auto"></p>
+<p class="cap">예시로 계산한 자기부담금</p>
+<h2>💡 4단계 — 신청·지급 순서와 절차</h2>
+<p class="num">1. 공단 홈페이지 또는 앱에서 환급 대상자 조회를 한다.</p>
+<p class="gap">&nbsp;</p>
+<p class="gap">&nbsp;</p>
+<p class="num">2. 안내문·문자에 적힌 지급 계좌를 확인한다.</p>
+<p class="gap">&nbsp;</p>
+<p class="gap">&nbsp;</p>
+<p class="num">3. 계좌 정보가 다르면 공단 콜센터 또는 지사에 정정을 요청한다.</p>
+<p class="gap">&nbsp;</p>
+<p class="gap">&nbsp;</p>
+<p class="num">4. 지급 예정일 이후 입금 내역을 확인한다.</p>
+<p class="note">※ ⚠️ 신청 후 지급까지 통상 수개월이 걸릴 수 있고, 계좌 오류 시 지급이 지연될 수 있습니다.</p>
+<p class="shot"><img src="https://david7645.github.io/tax-calculator-kr/preview/seoul-hospital-fee-refund-2027-4step-0102/img/seoul-hospital-fee-refund-2027-4step-0102-cap1.png" alt="서울형 병원 무직비용 환급, 한 번에 끝내는 절차 4단계" width="1200" height="675" style="max-width:100%;height:auto"></p>
+<p class="cap">서울형 병원 무직비용 환급, 한 번에 끝내는 절차 4단계</p>
+<h2>📌 2027년 1월 달라지는 점</h2>
+<p>2027년 진료분은 2027년 개인별 상한액이 확정된 뒤 이듬해 지급 절차가 진행되는 구조다. 2025년 진료분은 2026년에, 2026년 진료분은 2027년에 지급 절차가 이어지므로 연도별로 조회 시점이 다르다.</p>
+<div class="callout">2025년 일반 상한액은 89만~826만 원, 2026년은 90만~843만 원으로 매년 조금씩 오른다. 요양병원 120일 초과는 별도 상한이 적용된다.</div>
+<hr class="sep">
+<h2>✅ 신청 전 체크리스트</h2>
+<p class="num">1. 서울 거주·소득·가구 요건을 확인했다.</p>
+<p class="gap">&nbsp;</p>
+<p class="gap">&nbsp;</p>
+<p class="num">2. 급여와 비급여를 구분해 합산했다.</p>
+<p class="gap">&nbsp;</p>
+<p class="gap">&nbsp;</p>
+<p class="num">3. 지급 계좌를 최신 정보로 바꿨다.</p>
+<p class="gap">&nbsp;</p>
+<p class="gap">&nbsp;</p>
+<p class="num">4. 안내문·문자 수신 여부를 확인했다.</p>
+<hr class="sep">
+<h2>📌 자주 묻는 질문</h2>
+<p>Q. 무직이면 무조건 받을 수 있나? A. 소득·가구 기준을 함께 보므로 무직만으로는 부족하다.</p>
+<p>Q. 병원에 따로 신청해야 하나? A. 대부분 공단 지급 절차를 따르며 병원 신청은 필요 없다.</p>
+<p>Q. 예시 계산이 실제와 다른 이유는? A. 소득 구간과 진료 유형에 따라 상한액이 달라지기 때문이다.</p>
+<p>기준일 2027년 1월 2일, 공식 출처는 국민건강보험공단 안내이며 개인별 환급액은 다를 수 있다.</p>
+<p class="url">https://www.nhis.or.kr</p>
+<p class="url">https://blog.naver.com/haechiseoul/224535535038</p>
+<p>제도는 매년 기준이 조금씩 바뀌니 신청 전 공단 공지를 한 번 더 확인하는 습관이 안전합니다. 병원비는 한 번에 몰려 나오는 경우가 많아 미리 내역을 정리해 두면 환급 시점에 훨씬 수월합니다.</p>
+<p class="tags">#서울형병원무직비용환급 #병원비환급 #본인부담상한제 #서울형의료비지원 #무직의료비 #저소득병원비 #2027서울의료 #환급신청절차 #1인가구병원비 #서울거주무직 #건강보험환급 #병원비절약 #서울형환급 #2027제도변화</p>
+</article>
+</main>
+
+<div id="toast"></div>
+
+<script>
+(function () {
+  var post = document.getElementById('post');
+  var toastEl = document.getElementById('toast');
+  var timer = null;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('on');
+    clearTimeout(timer);
+    timer = setTimeout(function () { toastEl.classList.remove('on'); }, 3200);
+  }
+  function postHtml() { return '<div>' + post.innerHTML + '</div>'; }
+  function postText() { return post.innerText || post.textContent || ''; }
+
+  document.addEventListener('copy', function (e) {
+    var sel = window.getSelection();
+    if (!sel || sel.rangeCount === 0 || sel.isCollapsed) return;
+    var r = sel.getRangeAt(0);
+    if (!r.intersectsNode(post)) return;
+    if (post.contains(r.startContainer) && post.contains(r.endContainer)) return;
+    if (!e.clipboardData) return;
+    e.clipboardData.setData('text/html', postHtml());
+    e.clipboardData.setData('text/plain', postText());
+    e.preventDefault();
+    toast('본문+태그를 복사했습니다. 네이버 블로그에 붙여넣으세요.');
+  });
+
+  function fallbackCopy(el) {
+    var r = document.createRange();
+    r.selectNodeContents(el);
+    var s = window.getSelection();
+    s.removeAllRanges();
+    s.addRange(r);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+    s.removeAllRanges();
+    return ok;
+  }
+
+  function copyRich(htmlStr, plainStr, okMsg) {
+    if (navigator.clipboard && window.ClipboardItem) {
+      try {
+        var item = new ClipboardItem({
+          'text/html': new Blob([htmlStr], { type: 'text/html' }),
+          'text/plain': new Blob([plainStr], { type: 'text/plain' })
+        });
+        navigator.clipboard.write([item]).then(function () {
+          toast(okMsg);
+        }).catch(function () {
+          if (fallbackCopy(post)) toast(okMsg);
+          else toast('복사가 막혔습니다. 본문을 직접 Cmd+A, Cmd+C 해 주세요.');
+        });
+        return;
+      } catch (err) { }
+    }
+    if (fallbackCopy(post)) toast(okMsg);
+    else toast('복사가 막혔습니다. 본문을 직접 Cmd+A, Cmd+C 해 주세요.');
+  }
+
+  function copyPlain(text, okMsg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { toast(okMsg); })
+        .catch(function () { toast('직접 복사해 주세요'); });
+      return;
+    }
+    var ta = document.createElement('textarea');
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); toast(okMsg); } catch (err) {}
+    document.body.removeChild(ta);
+  }
+
+  document.getElementById('copyPost').addEventListener('click', function () {
+    copyRich(postHtml(), postText(), '본문+태그를 복사했습니다. 네이버 블로그에 붙여넣으세요.');
+  });
+  document.getElementById('copyTitle').addEventListener('click', function () {
+    copyPlain("서울형 병원 무직비용 환급, 한 번에 끝내는 절차 4단계", '제목을 복사했습니다.');
+  });
+  document.getElementById('copyTags').addEventListener('click', function () {
+    copyPlain("#서울형병원무직비용환급 #병원비환급 #본인부담상한제 #서울형의료비지원 #무직의료비 #저소득병원비 #2027서울의료 #환급신청절차 #1인가구병원비 #서울거주무직 #건강보험환급 #병원비절약 #서울형환급 #2027제도변화", '태그를 복사했습니다. 태그 입력칸에 붙여넣으세요.');
+  });
+})();
+</script>
+</body>
+</html>
