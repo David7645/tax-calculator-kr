@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>상속세 계산기 2027｜기초공제·일괄공제·배우자 공제·세율·신고세액공제 3% 계산</title>
+  <meta name="description" content="2027년 상속세를 기초공제 2억·일괄공제 5억·배우자 상속공제(5억~30억)·금융재산 상속공제·미성년 자녀 공제·누진세율(10~50%)·세대생략 할증·신고세액공제 3%까지 반영해 계산합니다." />
+  <link rel="canonical" href="https://david7645.github.io/tax-calculator-kr/tools/inheritance-tax-2027/" />
+  <meta property="og:title" content="상속세 계산기 2027｜기초공제·일괄공제·배우자 공제·세율·신고세액공제 3% 계산" />
+  <meta property="og:description" content="2027년 상속세를 기초공제 2억·일괄공제 5억·배우자 상속공제(5억~30억)·금융재산 상속공제·미성년 자녀 공제·누진세율(10~50%)·세대생략 할증·신고세액공제 3%까지 반영해 계산합니다." />
+  <meta property="og:type" content="website" />
+  <style>
+    :root {
+      --navy: #111f3a;
+      --blue: #2563eb;
+      --blue-l: #e8f0ff;
+      --ink: #182330;
+      --muted: #627080;
+      --line: #d8e1ed;
+      --bg: #f7fafd;
+      --green: #0c7a50;
+      --soft: #f0f5fb;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    header {
+      background: var(--navy);
+      color: #fff;
+      padding: 28px 20px;
+      border-bottom: 4px solid var(--blue);
+    }
+
+    .header-inner {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    header p {
+      margin: 0;
+      color: #cfe0ff;
+      font-size: 0.95rem;
+    }
+
+    .wrap {
+      max-width: 920px;
+      margin: 24px auto 48px;
+      padding: 0 16px;
+      display: grid;
+      gap: 18px;
+    }
+
+    section {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 2px 8px rgba(17, 31, 58, 0.04);
+    }
+
+    section h2 {
+      margin: 0 0 14px;
+      font-size: 1.15rem;
+      color: var(--navy);
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 8px;
+    }
+
+    section h3 {
+      margin: 18px 0 8px;
+      font-size: 1rem;
+      color: var(--navy);
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .field input[type="text"] {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font-size: 0.98rem;
+      color: var(--ink);
+      background: #fff;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .field input[type="text"]:focus {
+      outline: none;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px var(--blue-l);
+    }
+
+    .hint {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .checks {
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+      padding: 12px 14px;
+      background: var(--soft);
+      border-radius: 8px;
+      border: 1px solid var(--line);
+    }
+
+    .check {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.92rem;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .check input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--blue);
+      cursor: pointer;
+      flex: 0 0 auto;
+    }
+
+    .btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    button {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    button:hover {
+      background: var(--soft);
+    }
+
+    button.primary {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #fff;
+    }
+
+    button.primary:hover {
+      background: #1d4ed8;
+    }
+
+    button.chip {
+      background: var(--blue-l);
+      border-color: #bfd4ff;
+      color: var(--navy);
+      padding: 8px 13px;
+      font-size: 0.86rem;
+    }
+
+    button.chip:hover {
+      background: #d7e5ff;
+    }
+
+    .big {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding: 16px 18px;
+      border-radius: 10px;
+      background: var(--soft);
+      border: 1px solid var(--line);
+      margin-bottom: 14px;
+    }
+
+    .big .k {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .big .v {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--green);
+      letter-spacing: -0.02em;
+      text-align: right;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 12px;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--soft);
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    td.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .note {
+      margin-top: 10px;
+      padding: 11px 14px;
+      border-radius: 8px;
+      background: var(--soft);
+      border-left: 4px solid var(--blue);
+      color: var(--ink);
+      font-size: 0.88rem;
+    }
+
+    .warn {
+      display: none;
+      margin-top: 10px;
+      padding: 11px 14px;
+      border-radius: 8px;
+      background: #fff7ed;
+      border: 1px solid #fdba74;
+      border-left: 4px solid #ea580c;
+      color: #7c2d12;
+      font-size: 0.88rem;
+      white-space: pre-line;
+    }
+
+    ul.guide-list {
+      margin: 10px 0 14px;
+      padding-left: 20px;
+      color: var(--ink);
+      font-size: 0.92rem;
+    }
+
+    ul.guide-list li {
+      margin-bottom: 6px;
+    }
+
+    details {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      margin-bottom: 8px;
+      background: #fff;
+      overflow: hidden;
+    }
+
+    summary {
+      padding: 12px 14px;
+      font-weight: 600;
+      color: var(--navy);
+      background: var(--soft);
+      cursor: pointer;
+      list-style: none;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details > p {
+      margin: 0;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      color: var(--ink);
+      border-top: 1px solid var(--line);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.84rem;
+      padding: 8px 12px 20px;
+    }
+
+    @media (max-width: 600px) {
+      .row {
+        grid-template-columns: 1fr;
+      }
+
+      .big {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .big .v {
+        font-size: 1.4rem;
+        text-align: left;
+      }
+
+      th, td {
+        padding: 8px 9px;
+        font-size: 0.86rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <h1>상속세 계산기 2027</h1>
+      <p>기초공제·일괄공제·배우자 상속공제·금융재산 공제·누진세율·신고세액공제 3% 반영</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section aria-labelledby="inputTitle">
+      <h2 id="inputTitle">1. 상속재산 및 공제 항목 입력</h2>
+      <div class="row">
+        <div class="field">
+          <label for="estateAmt">총 상속재산가액(원)</label>
+          <input id="estateAmt" type="text" inputmode="numeric" value="1000000000" />
+        </div>
+        <div class="field">
+          <label for="debtAmt">공과금·장례비·채무(원)</label>
+          <input id="debtAmt" type="text" inputmode="numeric" value="0" />
+        </div>
+        <div class="field">
+          <label for="priorGiftAmt">10년 이내 사전증여재산(원)</label>
+          <input id="priorGiftAmt" type="text" inputmode="numeric" value="0" />
+          <span class="hint">상속인에게 10년 내 증여한 재산가액(과세가액에 가산)</span>
+        </div>
+        <div class="field">
+          <label for="spouseActual">배우자가 실제 상속받는 금액(원)</label>
+          <input id="spouseActual" type="text" inputmode="numeric" value="0" />
+          <span class="hint">0이거나 5억원 미만이면 5억원 공제(한도금액 내)</span>
+        </div>
+        <div class="field">
+          <label for="childrenCnt">자녀 수(명)</label>
+          <input id="childrenCnt" type="text" inputmode="numeric" value="2" />
+        </div>
+        <div class="field">
+          <label for="minorAges">미성년 자녀 만 나이(쉼표 구분)</label>
+          <input id="minorAges" type="text" value="" />
+          <span class="hint">예: 5, 9 (만 19세 미만 자녀만)</span>
+        </div>
+        <div class="field">
+          <label for="elderlyCnt">65세 이상 상속인 수(명)</label>
+          <input id="elderlyCnt" type="text" inputmode="numeric" value="0" />
+        </div>
+        <div class="field">
+          <label for="financialAmt">순금융재산(원)</label>
+          <input id="financialAmt" type="text" inputmode="numeric" value="0" />
+          <span class="hint">예금·주식 등 금융재산에서 금융채무를 뺀 금액</span>
+        </div>
+      </div>
+
+      <div class="checks">
+        <label class="check">
+          <input id="hasSpouse" type="checkbox" checked />
+          <span>배우자 있음</span>
+        </label>
+        <label class="check">
+          <input id="genSkip" type="checkbox" />
+          <span>세대생략 상속(손자녀 등 피상속인의 자녀가 아닌 직계비속)</span>
+        </label>
+        <label class="check">
+          <input id="filed" type="checkbox" checked />
+          <span>기한 내 신고</span>
+        </label>
+      </div>
+
+      <div class="btns">
+        <button id="calcBtn" type="button" class="primary">계산</button>
+        <button id="resetBtn" type="button">초기화</button>
+        <button id="ex1Btn" type="button" class="chip">예시 1</button>
+        <button id="ex2Btn" type="button" class="chip">예시 2</button>
+        <button id="ex3Btn" type="button" class="chip">예시 3</button>
+      </div>
+    </section>
+
+    <section aria-labelledby="resultTitle">
+      <h2 id="resultTitle">2. 계산 결과</h2>
+      <div class="big">
+        <span class="k">최종 납부세액</span>
+        <span id="resFinal" class="v">0원</span>
+      </div>
+
+      <table>
+        <tbody>
+          <tr>
+            <th>상속세 과세가액</th>
+            <td id="resTaxableEstate" class="num">0원</td>
+          </tr>
+          <tr>
+            <th>기초공제·인적공제(일괄공제 비교)</th>
+            <td id="resBasic" class="num">0원</td>
+          </tr>
+          <tr>
+            <th>배우자 상속공제</th>
+            <td id="resSpouse" class="num">0원</td>
+          </tr>
+          <tr>
+            <th>금융재산 상속공제</th>
+            <td id="resFinancial" class="num">0원</td>
+          </tr>
+          <tr>
+            <th>공제 합계(제24조 한도 적용)</th>
+            <td id="resDeductTotal" class="num">0원</td>
+          </tr>
+          <tr>
+            <th>상속세 과세표준</th>
+            <td id="resTaxBase" class="num">0원</td>
+          </tr>
+          <tr>
+            <th>적용 세율·누진공제</th>
+            <td id="resRate" class="num">-</td>
+          </tr>
+          <tr>
+            <th>산출세액</th>
+            <td id="resGrossTax" class="num">0원</td>
+          </tr>
+          <tr>
+            <th>세대생략 할증</th>
+            <td id="resSurcharge" class="num">0원</td>
+          </tr>
+          <tr>
+            <th>신고세액공제(3%)</th>
+            <td id="resFilingCredit" class="num">0원</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div id="resNote" class="note">신고기한은 상속개시일이 속하는 달의 말일부터 6개월입니다.</div>
+      <div id="resWarn" class="warn"></div>
+    </section>
+
+    <section aria-labelledby="guideTitle">
+      <h2 id="guideTitle">2027년 상속세 주요 기준 안내</h2>
+
+      <h3>표 1. 상속공제 주요 한도</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>공제 항목</th>
+            <th>기준·한도</th>
+            <th>근거</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>기초공제</td>
+            <td>2억원</td>
+            <td>제18조</td>
+          </tr>
+          <tr>
+            <td>자녀 공제</td>
+            <td>자녀 1명당 5,000만원</td>
+            <td>제20조</td>
+          </tr>
+          <tr>
+            <td>미성년자 공제</td>
+            <td>1인당 1,000만원 × (19세까지 연수)</td>
+            <td>제20조</td>
+          </tr>
+          <tr>
+            <td>연로자 공제</td>
+            <td>65세 이상 상속인 1명당 5,000만원</td>
+            <td>제20조</td>
+          </tr>
+          <tr>
+            <td>일괄공제</td>
+            <td>5억원(기초공제+그 밖의 인적공제 합계와 큰 금액 선택)</td>
+            <td>제21조</td>
+          </tr>
+          <tr>
+            <td>배우자 상속공제</td>
+            <td>최소 5억원 ~ 최대 30억원(실제 상속액·법정상속분 한도 내)</td>
+            <td>제19조</td>
+          </tr>
+          <tr>
+            <td>금융재산 상속공제</td>
+            <td>순금융재산의 20%(2,000만원 초과 시, 최소 2,000만원~최대 2억원)</td>
+            <td>제22조</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>표 2. 상속세 세율표</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>과세표준</th>
+            <th>세율</th>
+            <th>누진공제</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1억원 이하</td>
+            <td>10%</td>
+            <td>0원</td>
+          </tr>
+          <tr>
+            <td>5억원 이하</td>
+            <td>20%</td>
+            <td>1,000만원</td>
+          </tr>
+          <tr>
+            <td>10억원 이하</td>
+            <td>30%</td>
+            <td>6,000만원</td>
+          </tr>
+          <tr>
+            <td>30억원 이하</td>
+            <td>40%</td>
+            <td>1억 6,000만원</td>
+          </tr>
+          <tr>
+            <td>30억원 초과</td>
+            <td>50%</td>
+            <td>4억 6,000만원</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <ul class="guide-list">
+        <li>신고기한: 상속개시일이 속하는 달의 말일부터 6개월(피상속인·상속인이 외국에 주소를 둔 경우 9개월, 제67조).</li>
+        <li>신고세액공제: 기한 내 신고 시 산출세액(세대생략 할증 포함)의 3%(제69조).</li>
+        <li>세대생략 할증: 산출세액의 30%(미성년자가 20억원 초과 상속 시 40%, 제27조).</li>
+        <li>연부연납: 납부세액 2,000만원 초과 시 신청 가능, 상속세는 최대 10년(제71조).</li>
+        <li>물납: 부동산·유가증권이 상속재산의 1/2 초과이고 납부세액 2,000만원 초과 시 요건 충족 후 신청(제73조).</li>
+        <li>법령 기준: 2027년에도 기초공제·일괄공제·배우자공제·세율은 2026년과 동일합니다(2026.12.22. 공포 법률 제22150호).</li>
+        <li>가업상속공제 개편 사항은 2027.7.1. 이후 상속 개시분부터 적용됩니다.</li>
+      </ul>
+
+      <details>
+        <summary>① 배우자 상속공제는 얼마인가요?</summary>
+        <p>배우자가 실제 상속받은 금액을 기준으로 하되, 최소 5억원부터 최대 30억원까지 공제됩니다. 단, 배우자 법정상속분 한도(자녀가 있으면 1.5/(자녀수+1.5), 단독상속이면 1)와 30억원 한도 중 적은 금액을 넘을 수 없습니다.</p>
+      </details>
+      <details>
+        <summary>② 일괄공제 5억과 인적공제 중 무엇을 선택하나요?</summary>
+        <p>배우자 단독상속이 아닌 경우 기초공제(2억원)와 그 밖의 인적공제(자녀·미성년·연로자) 합계 중 큰 금액이 적용됩니다. 배우자 단독상속인 경우에는 일괄공제를 적용하지 않습니다.</p>
+      </details>
+      <details>
+        <summary>③ 미성년 자녀 공제는 어떻게 계산하나요?</summary>
+        <p>상속개시일 기준 만 19세 미만 자녀에 대해 1,000만원에 19세까지 남은 연수(19 - 만 나이)를 곱해 계산합니다. 예컨대 만 9세 자녀는 (19 - 9) × 1,000만원 = 1억원입니다.</p>
+      </details>
+      <details>
+        <summary>④ 이 계산기에 반영되지 않은 공제는 무엇인가요?</summary>
+        <p>가업상속공제, 영농상속공제, 동거주택 상속공제, 재해손실공제, 장애인 공제, 감정평가수수료, 사전증여재산의 증여세액 공제(제28조) 등은 반영되지 않았으므로 실제 신고 전 세무 전문가 확인이 필요합니다.</p>
+      </details>
+
+      <div class="note">출처: 국가법령정보센터 상속세 및 증여세법 제18조·제19조·제20조·제21조·제22조·제24조·제26조·제27조·제67조·제69조·제71조·제73조, 국세청 상속세 안내.</div>
+    </section>
+  </main>
+
+  <footer>
+    참고용 간이 계산기이며 세무 자문이 아닙니다. 최종 세액은 홈택스·세무 전문가로 확인하세요. 기준 2027.01.01. (법률 제22150호, 2027.1.1. 시행)
+  </footer>
+
+  <script>
+    (function () {
+      const ids = [
+        "estateAmt",
+        "debtAmt",
+        "priorGiftAmt",
+        "hasSpouse",
+        "spouseActual",
+        "childrenCnt",
+        "minorAges",
+        "elderlyCnt",
+        "financialAmt",
+        "genSkip",
+        "filed"
+      ];
+
+      const DEFAULT_STATE = {
+        estateAmt: "1000000000",
+        debtAmt: "0",
+        priorGiftAmt: "0",
+        hasSpouse: true,
+        spouseActual: "0",
+        childrenCnt: "2",
+        minorAges: "",
+        elderlyCnt: "0",
+        financialAmt: "0",
+        genSkip: false,
+        filed: true
+      };
+
+      const EXAMPLES = {
+        ex1: DEFAULT_STATE,
+        ex2: {
+          estateAmt: "3000000000",
+          debtAmt: "500000000",
+          priorGiftAmt: "0",
+          hasSpouse: true,
+          spouseActual: "1500000000",
+          childrenCnt: "2",
+          minorAges: "5, 9",
+          elderlyCnt: "0",
+          financialAmt: "300000000",
+          genSkip: false,
+          filed: true
+        },
+        ex3: {
+          estateAmt: "6000000000",
+          debtAmt: "0",
+          priorGiftAmt: "0",
+          hasSpouse: true,
+          spouseActual: "2000000000",
+          childrenCnt: "1",
+          minorAges: "",
+          elderlyCnt: "1",
+          financialAmt: "0",
+          genSkip: true,
+          filed: true
+        }
+      };
+
+      function parseIntStrict(val) {
+        const digits = String(val ?? "").replace(/[^0-9]/g, "");
+        if (!digits) return 0;
+        const n = Number(digits);
+        return Number.isFinite(n) && n > 0 ? Math.floor(n) : 0;
+      }
+
+      function fmtWon(n) {
+        return Math.floor(Number.isFinite(n) ? n : 0).toLocaleString("ko-KR") + "원";
+      }
+
+      function getBracket(taxBase) {
+        if (taxBase <= 100000000) return { rate: 0.1, ded: 0, label: "10% · 누진공제 0원" };
+        if (taxBase <= 500000000) return { rate: 0.2, ded: 10000000, label: "20% · 누진공제 10,000,000원" };
+        if (taxBase <= 1000000000) return { rate: 0.3, ded: 60000000, label: "30% · 누진공제 60,000,000원" };
+        if (taxBase <= 3000000000) return { rate: 0.4, ded: 160000000, label: "40% · 누진공제 160,000,000원" };
+        return { rate: 0.5, ded: 460000000, label: "50% · 누진공제 460,000,000원" };
+      }
+
+      function parseMinorAges(raw) {
+        const tokens = String(raw ?? "").split(/[\s,]+/).filter(Boolean);
+        const validAges = [];
+        let hasOver18 = false;
+        for (const t of tokens) {
+          if (!/^-?\d+$/.test(t)) continue;
+          const age = Number(t);
+          if (age >= 0 && age <= 18) {
+            validAges.push(age);
+          } else if (age >= 19) {
+            hasOver18 = true;
+          }
+        }
+        return { validAges, hasOver18 };
+      }
+
+      function applyState(state) {
+        document.getElementById("estateAmt").value = state.estateAmt;
+        document.getElementById("debtAmt").value = state.debtAmt;
+        document.getElementById("priorGiftAmt").value = state.priorGiftAmt;
+        document.getElementById("hasSpouse").checked = Boolean(state.hasSpouse);
+        document.getElementById("spouseActual").value = state.spouseActual;
+        document.getElementById("childrenCnt").value = state.childrenCnt;
+        document.getElementById("minorAges").value = state.minorAges;
+        document.getElementById("elderlyCnt").value = state.elderlyCnt;
+        document.getElementById("financialAmt").value = state.financialAmt;
+        document.getElementById("genSkip").checked = Boolean(state.genSkip);
+        document.getElementById("filed").checked = Boolean(state.filed);
+        calculate();
+      }
+
+      function calculate() {
+        const estateAmt = parseIntStrict(document.getElementById("estateAmt").value);
+        const debtAmt = parseIntStrict(document.getElementById("debtAmt").value);
+        const priorGiftAmt = parseIntStrict(document.getElementById("priorGiftAmt").value);
+        const hasSpouse = document.getElementById("hasSpouse").checked;
+        const spouseActual = parseIntStrict(document.getElementById("spouseActual").value);
+        const rawChildren = parseIntStrict(document.getElementById("childrenCnt").value);
+        const children = Math.min(20, Math.max(0, rawChildren));
+        const minorParsed = parseMinorAges(document.getElementById("minorAges").value);
+        const elderlyCnt = parseIntStrict(document.getElementById("elderlyCnt").value);
+        const financialAmt = parseIntStrict(document.getElementById("financialAmt").value);
+        const genSkip = document.getElementById("genSkip").checked;
+        const filed = document.getElementById("filed").checked;
+
+        const netEstate = Math.max(0, estateAmt - debtAmt);
+        const taxableEstate = netEstate + priorGiftAmt;
+
+        const minorDed = minorParsed.validAges.reduce(
+          (sum, age) => sum + (19 - age) * 10000000,
+          0
+        );
+        const childDed = 50000000 * children;
+        const elderlyDed = 50000000 * elderlyCnt;
+        const basicDed = 200000000 + childDed + minorDed + elderlyDed;
+
+        const spouseOnly = hasSpouse && children === 0;
+        const basicApplied = spouseOnly ? basicDed : Math.max(basicDed, 500000000);
+
+        let spouseDed = 0;
+        let spouseLimit = 0;
+        let legalShare = 0;
+        if (hasSpouse) {
+          legalShare = children > 0 ? 1.5 / (children + 1.5) : 1;
+          spouseLimit = Math.min(
+            Math.floor((netEstate + priorGiftAmt) * legalShare),
+            3000000000
+          );
+          spouseDed = Math.min(
+            Math.max(spouseActual, 500000000),
+            spouseLimit,
+            3000000000
+          );
+        }
+
+        let finDed = 0;
+        if (financialAmt > 0) {
+          finDed =
+            financialAmt > 20000000
+              ? Math.max(Math.floor(financialAmt * 0.2), 20000000)
+              : financialAmt;
+          finDed = Math.min(finDed, 200000000);
+        }
+
+        const deductRaw = basicApplied + spouseDed + finDed;
+        const deductCap = taxableEstate - (taxableEstate > 500000000 ? priorGiftAmt : 0);
+        const deductTotal = Math.max(0, Math.min(deductRaw, deductCap));
+
+        const taxBase = Math.max(0, taxableEstate - deductTotal);
+
+        let rateLabel = "-";
+        let grossTax = 0;
+        let surcharge = 0;
+        let totalTax = 0;
+        let filingCredit = 0;
+        let finalTax = 0;
+        let zeroBaseNote = "";
+
+        if (taxBase === 0) {
+          zeroBaseNote = "상속세 과세표준이 0원이므로 납부할 상속세가 없습니다. ";
+        } else {
+          const bracket = getBracket(taxBase);
+          rateLabel = bracket.label;
+          grossTax = Math.max(0, Math.floor(taxBase * bracket.rate - bracket.ded));
+
+          if (genSkip) {
+            const hasMinorOver2B =
+              minorParsed.validAges.length >= 1 && taxableEstate > 2000000000;
+            const surchargeRate = hasMinorOver2B ? 0.4 : 0.3;
+            surcharge = Math.floor(grossTax * surchargeRate);
+          }
+
+          totalTax = grossTax + surcharge;
+          filingCredit = filed ? Math.floor(totalTax * 0.03) : 0;
+          finalTax = Math.max(0, totalTax - filingCredit);
+        }
+
+        document.getElementById("resFinal").textContent = fmtWon(finalTax);
+        document.getElementById("resTaxableEstate").textContent = fmtWon(taxableEstate);
+        document.getElementById("resBasic").textContent = fmtWon(basicApplied);
+        document.getElementById("resSpouse").textContent = fmtWon(spouseDed);
+        document.getElementById("resFinancial").textContent = fmtWon(finDed);
+        document.getElementById("resDeductTotal").textContent = fmtWon(deductTotal);
+        document.getElementById("resTaxBase").textContent = fmtWon(taxBase);
+        document.getElementById("resRate").textContent = rateLabel;
+        document.getElementById("resGrossTax").textContent = fmtWon(grossTax);
+        document.getElementById("resSurcharge").textContent = fmtWon(surcharge);
+        document.getElementById("resFilingCredit").textContent = fmtWon(filingCredit);
+
+        const basicModeMemo = spouseOnly
+          ? "배우자 단독상속으로 인적공제(기초+기타)가 적용되었습니다."
+          : basicDed > 500000000
+          ? "기초·인적공제 합계가 일괄공제(5억원)보다 커서 인적공제가 반영되었습니다."
+          : "일괄공제(5억원)가 반영되었습니다.";
+
+        const spouseMemo = hasSpouse
+          ? `배우자 법정상속분 한도 기준 공제 ${fmtWon(spouseDed)} 반영.`
+          : "배우자 미적용.";
+
+        document.getElementById("resNote").textContent =
+          zeroBaseNote +
+          "신고기한은 상속개시일이 속하는 달의 말일부터 6개월입니다. " +
+          basicModeMemo +
+          " " +
+          spouseMemo;
+
+        const warnings = [];
+        if (!hasSpouse && spouseActual > 0) {
+          warnings.push("배우자 없음으로 처리되어 배우자 상속공제는 0원입니다.");
+        }
+        if (!spouseOnly && basicDed > 500000000) {
+          warnings.push("기초공제+인적공제 합계가 일괄공제 5억원보다 커서 인적공제를 적용했습니다.");
+        }
+        if (spouseOnly) {
+          warnings.push("배우자 단독상속은 일괄공제를 적용하지 않습니다.");
+        }
+        if (deductRaw > deductCap) {
+          warnings.push("상속공제 종합한도(제24조)로 공제액이 일부 제한되었습니다.");
+        }
+        if (priorGiftAmt > 0) {
+          warnings.push("사전증여재산의 증여세액 공제(제28조)는 이 간이 계산기에 반영되지 않았습니다.");
+        }
+        if (minorParsed.hasOver18) {
+          warnings.push("만 19세 이상은 미성년 공제 대상이 아니어서 제외했습니다.");
+        }
+
+        const warnEl = document.getElementById("resWarn");
+        if (warnings.length > 0) {
+          warnEl.textContent = warnings.join("\n");
+          warnEl.style.display = "block";
+        } else {
+          warnEl.textContent = "";
+          warnEl.style.display = "none";
+        }
+      }
+
+      ids.forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener("input", calculate);
+        el.addEventListener("change", calculate);
+      });
+
+      document.getElementById("calcBtn").addEventListener("click", calculate);
+      document.getElementById("resetBtn").addEventListener("click", () => applyState(DEFAULT_STATE));
+      document.getElementById("ex1Btn").addEventListener("click", () => applyState(EXAMPLES.ex1));
+      document.getElementById("ex2Btn").addEventListener("click", () => applyState(EXAMPLES.ex2));
+      document.getElementById("ex3Btn").addEventListener("click", () => applyState(EXAMPLES.ex3));
+
+      calculate();
+    })();
+  </script>
+</body>
+</html>
